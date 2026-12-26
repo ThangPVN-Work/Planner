@@ -1,0 +1,1177 @@
+{
+  "users": [
+    {
+      "_id": {
+        "$oid": "000000000000000000000001"
+      },
+      "firebaseUid": "DEMO_FIREBASE_UID_1",
+      "email": "thang@example.com",
+      "displayName": "Thang",
+      "role": "user",
+      "status": "active",
+      "workspace_owner": [
+        {
+          "$oid": "000000000000000000000064"
+        }
+      ],
+      "workspace_member": [
+        {
+          "$oid": "000000000000000000000064"
+        }
+      ],
+      "createdAt": {
+        "$date": "2026-11-01T00:00:00Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-19T03:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000002"
+      },
+      "firebaseUid": "DEMO_FIREBASE_UID_2",
+      "email": "linh@example.com",
+      "displayName": "Linh",
+      "role": "user",
+      "status": "active",
+      "workspace_owner": [],
+      "workspace_member": [
+        {
+          "$oid": "000000000000000000000064"
+        }
+      ],
+      "createdAt": {
+        "$date": "2026-11-01T00:00:00Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-19T03:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000003"
+      },
+      "firebaseUid": "DEMO_FIREBASE_UID_3",
+      "email": "minh@example.com",
+      "displayName": "Minh",
+      "role": "user",
+      "status": "active",
+      "workspace_owner": [],
+      "workspace_member": [
+        {
+          "$oid": "000000000000000000000064"
+        }
+      ],
+      "createdAt": {
+        "$date": "2026-11-01T00:00:00Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-19T03:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000004"
+      },
+      "firebaseUid": "DEMO_FIREBASE_UID_4",
+      "email": "an@example.com",
+      "displayName": "An",
+      "role": "user",
+      "status": "active",
+      "workspace_owner": [],
+      "workspace_member": [
+        {
+          "$oid": "000000000000000000000064"
+        }
+      ],
+      "createdAt": {
+        "$date": "2026-11-01T00:00:00Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-19T03:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000009"
+      },
+      "firebaseUid": "DEMO_FIREBASE_UID_9",
+      "email": "admin@example.com",
+      "displayName": "Admin",
+      "role": "admin",
+      "status": "active",
+      "workspace_owner": [],
+      "workspace_member": [],
+      "createdAt": {
+        "$date": "2026-11-01T00:00:00Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-19T03:00:00Z"
+      }
+    }
+  ],
+  "workspaces": [
+    {
+      "_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "name": "Planner Team",
+      "taskPrefix": "PLN",
+      "joinCode": "PLN7K9M2QX",
+      "joinCodeExpiresAt": {
+        "$date": "2026-11-26T00:00:00Z"
+      },
+      "nextTaskNumber": 6,
+      "version": 1,
+      "repositories": [
+        {
+          "githubId": "DEMO_BACKEND",
+          "fullName": "example/planner-backend",
+          "installationId": "DEMO_INSTALLATION"
+        },
+        {
+          "githubId": "DEMO_FLUTTER",
+          "fullName": "example/planner-flutter",
+          "installationId": "DEMO_INSTALLATION"
+        }
+      ],
+      "createdAt": {
+        "$date": "2026-11-01T00:00:00Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-19T03:00:00Z"
+      }
+    }
+  ],
+  "workspace_invitations": [
+    {
+      "_id": {
+        "$oid": "000000000000000000000078"
+      },
+      "workspaceId": {
+        "$oid": "000000000000000000000064"
+      },
+      "email": "tester@example.com",
+      "tokenHash": "DEMO_ONLY_not_a_real_hash",
+      "creator": {
+        "$oid": "000000000000000000000001"
+      },
+      "status": "pending",
+      "expiresAt": {
+        "$date": "2026-11-26T00:00:00Z"
+      },
+      "createdAt": {
+        "$date": "2026-11-19T00:00:00Z"
+      }
+    }
+  ],
+  "topics": [
+    {
+      "_id": {
+        "$oid": "00000000000000000000012d"
+      },
+      "workspaceId": {
+        "$oid": "000000000000000000000064"
+      },
+      "title": "Authentication",
+      "position": {
+        "$numberDecimal": "1000"
+      },
+      "creator": {
+        "$oid": "000000000000000000000001"
+      },
+      "createdAt": {
+        "$date": "2026-11-01T00:00:00Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-19T03:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "00000000000000000000012e"
+      },
+      "workspaceId": {
+        "$oid": "000000000000000000000064"
+      },
+      "title": "Task tracking",
+      "position": {
+        "$numberDecimal": "2000"
+      },
+      "creator": {
+        "$oid": "000000000000000000000001"
+      },
+      "createdAt": {
+        "$date": "2026-11-01T00:00:00Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-19T03:00:00Z"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "_id": {
+        "$oid": "000000000000000000000191"
+      },
+      "workspaceId": {
+        "$oid": "000000000000000000000064"
+      },
+      "key": "PLN-1",
+      "title": "Google sign-in",
+      "description": {
+        "format": "disnote-document",
+        "schemaVersion": 1,
+        "id": "planner-task-PLN-1-description",
+        "blocks": [
+          {
+            "id": "pln1-body",
+            "type": "paragraph",
+            "version": 1,
+            "props": {},
+            "content": [
+              {
+                "type": "text",
+                "text": "Task demo."
+              }
+            ]
+          }
+        ],
+        "metadata": {
+          "createdAt": "2026-11-15T00:00:00Z",
+          "updatedAt": "2026-11-19T03:00:00Z",
+          "locale": "vi"
+        }
+      },
+      "creator": {
+        "$oid": "000000000000000000000001"
+      },
+      "assignee": [
+        {
+          "$oid": "000000000000000000000002"
+        }
+      ],
+      "mentions": [],
+      "status": "done",
+      "progress": 100,
+      "dueAt": {
+        "$date": "2026-11-18T10:00:00Z"
+      },
+      "position": {
+        "$numberDecimal": "1000"
+      },
+      "version": 4,
+      "createdAt": {
+        "$date": "2026-11-15T00:00:00Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-19T03:00:00Z"
+      },
+      "topicId": {
+        "$oid": "00000000000000000000012d"
+      },
+      "currentUpdateId": {
+        "$oid": "0000000000000000000001f5"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000192"
+      },
+      "workspaceId": {
+        "$oid": "000000000000000000000064"
+      },
+      "key": "PLN-2",
+      "title": "Progress timeline",
+      "description": {
+        "format": "disnote-document",
+        "schemaVersion": 1,
+        "id": "planner-task-PLN-2-description",
+        "blocks": [
+          {
+            "id": "pln2-body",
+            "type": "paragraph",
+            "version": 1,
+            "props": {},
+            "content": [
+              {
+                "type": "text",
+                "text": "Task demo."
+              }
+            ]
+          }
+        ],
+        "metadata": {
+          "createdAt": "2026-11-15T00:00:00Z",
+          "updatedAt": "2026-11-19T03:00:00Z",
+          "locale": "vi"
+        }
+      },
+      "creator": {
+        "$oid": "000000000000000000000001"
+      },
+      "assignee": [
+        {
+          "$oid": "000000000000000000000002"
+        },
+        {
+          "$oid": "000000000000000000000003"
+        }
+      ],
+      "mentions": [],
+      "status": "in_progress",
+      "progress": 60,
+      "dueAt": {
+        "$date": "2026-11-18T10:00:00Z"
+      },
+      "position": {
+        "$numberDecimal": "2000"
+      },
+      "version": 5,
+      "createdAt": {
+        "$date": "2026-11-15T00:00:00Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-19T03:00:00Z"
+      },
+      "topicId": {
+        "$oid": "00000000000000000000012e"
+      },
+      "currentUpdateId": {
+        "$oid": "0000000000000000000001f7"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000193"
+      },
+      "workspaceId": {
+        "$oid": "000000000000000000000064"
+      },
+      "key": "PLN-3",
+      "title": "Drag task between topics",
+      "description": {
+        "format": "disnote-document",
+        "schemaVersion": 1,
+        "id": "planner-task-PLN-3-description",
+        "blocks": [
+          {
+            "id": "pln3-body",
+            "type": "paragraph",
+            "version": 1,
+            "props": {},
+            "content": [
+              {
+                "type": "text",
+                "text": "Task demo."
+              }
+            ]
+          }
+        ],
+        "metadata": {
+          "createdAt": "2026-11-15T00:00:00Z",
+          "updatedAt": "2026-11-19T03:00:00Z",
+          "locale": "vi"
+        }
+      },
+      "creator": {
+        "$oid": "000000000000000000000001"
+      },
+      "assignee": [
+        {
+          "$oid": "000000000000000000000003"
+        }
+      ],
+      "mentions": [],
+      "status": "in_review",
+      "progress": 100,
+      "dueAt": {
+        "$date": "2026-11-20T10:00:00Z"
+      },
+      "position": {
+        "$numberDecimal": "3000"
+      },
+      "version": 3,
+      "createdAt": {
+        "$date": "2026-11-15T00:00:00Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-19T03:00:00Z"
+      },
+      "topicId": {
+        "$oid": "00000000000000000000012e"
+      },
+      "currentUpdateId": {
+        "$oid": "0000000000000000000001f8"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000194"
+      },
+      "workspaceId": {
+        "$oid": "000000000000000000000064"
+      },
+      "key": "PLN-4",
+      "title": "Write onboarding guide",
+      "description": {
+        "format": "disnote-document",
+        "schemaVersion": 1,
+        "id": "planner-task-PLN-4-description",
+        "blocks": [
+          {
+            "id": "pln4-body",
+            "type": "paragraph",
+            "version": 1,
+            "props": {},
+            "content": [
+              {
+                "type": "text",
+                "text": "Task demo."
+              }
+            ]
+          }
+        ],
+        "metadata": {
+          "createdAt": "2026-11-15T00:00:00Z",
+          "updatedAt": "2026-11-19T03:00:00Z",
+          "locale": "vi"
+        }
+      },
+      "creator": {
+        "$oid": "000000000000000000000001"
+      },
+      "assignee": [],
+      "mentions": [],
+      "status": "todo",
+      "progress": 0,
+      "dueAt": {
+        "$date": "2026-11-22T10:00:00Z"
+      },
+      "position": {
+        "$numberDecimal": "4000"
+      },
+      "version": 1,
+      "createdAt": {
+        "$date": "2026-11-15T00:00:00Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-19T03:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000195"
+      },
+      "workspaceId": {
+        "$oid": "000000000000000000000064"
+      },
+      "key": "PLN-5",
+      "title": "Render image in task description",
+      "description": {
+        "format": "disnote-document",
+        "schemaVersion": 1,
+        "id": "planner-task-PLN-5-description",
+        "blocks": [
+          {
+            "id": "pln5-body",
+            "type": "paragraph",
+            "version": 1,
+            "props": {},
+            "content": [
+              {
+                "type": "text",
+                "text": "Image viewer with "
+              },
+              {
+                "type": "mention",
+                "entityType": "user",
+                "entityId": "000000000000000000000003",
+                "label": "Minh"
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "link",
+                "href": "https://disnote.app",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Reference"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "pln5-image",
+            "type": "image",
+            "version": 1,
+            "props": {
+              "assetId": "0000000000000000000002bd",
+              "alt": "Image preview"
+            },
+            "content": []
+          }
+        ],
+        "metadata": {
+          "createdAt": "2026-11-15T00:00:00Z",
+          "updatedAt": "2026-11-19T03:00:00Z",
+          "locale": "vi"
+        }
+      },
+      "creator": {
+        "$oid": "000000000000000000000001"
+      },
+      "assignee": [
+        {
+          "$oid": "000000000000000000000004"
+        }
+      ],
+      "mentions": [
+        {
+          "$oid": "000000000000000000000003"
+        }
+      ],
+      "status": "in_progress",
+      "progress": 80,
+      "dueAt": {
+        "$date": "2026-11-21T10:00:00Z"
+      },
+      "position": {
+        "$numberDecimal": "5000"
+      },
+      "version": 5,
+      "createdAt": {
+        "$date": "2026-11-15T00:00:00Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-19T03:00:00Z"
+      },
+      "topicId": {
+        "$oid": "00000000000000000000012e"
+      },
+      "currentUpdateId": {
+        "$oid": "0000000000000000000001f9"
+      }
+    }
+  ],
+  "task_updates": [
+    {
+      "_id": {
+        "$oid": "000000000000000000000320"
+      },
+      "taskId": {
+        "$oid": "000000000000000000000191"
+      },
+      "task_updater": {
+        "$oid": "000000000000000000000001"
+      },
+      "update_type": "created",
+      "status": "todo",
+      "progress": 0,
+      "summary": "Task created.",
+      "taskVersion": 1,
+      "mentions": [],
+      "createdAt": {
+        "$date": "2026-11-15T00:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000321"
+      },
+      "taskId": {
+        "$oid": "000000000000000000000191"
+      },
+      "task_updater": {
+        "$oid": "000000000000000000000002"
+      },
+      "update_type": "started",
+      "status": "in_progress",
+      "progress": 0,
+      "summary": "Assignee started work.",
+      "taskVersion": 2,
+      "mentions": [],
+      "createdAt": {
+        "$date": "2026-11-16T00:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "00000000000000000000032a"
+      },
+      "taskId": {
+        "$oid": "000000000000000000000192"
+      },
+      "task_updater": {
+        "$oid": "000000000000000000000001"
+      },
+      "update_type": "created",
+      "status": "todo",
+      "progress": 0,
+      "summary": "Task created.",
+      "taskVersion": 1,
+      "mentions": [],
+      "createdAt": {
+        "$date": "2026-11-15T00:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "00000000000000000000032b"
+      },
+      "taskId": {
+        "$oid": "000000000000000000000192"
+      },
+      "task_updater": {
+        "$oid": "000000000000000000000002"
+      },
+      "update_type": "started",
+      "status": "in_progress",
+      "progress": 0,
+      "summary": "Assignee started work.",
+      "taskVersion": 2,
+      "mentions": [],
+      "createdAt": {
+        "$date": "2026-11-16T00:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000334"
+      },
+      "taskId": {
+        "$oid": "000000000000000000000193"
+      },
+      "task_updater": {
+        "$oid": "000000000000000000000001"
+      },
+      "update_type": "created",
+      "status": "todo",
+      "progress": 0,
+      "summary": "Task created.",
+      "taskVersion": 1,
+      "mentions": [],
+      "createdAt": {
+        "$date": "2026-11-15T00:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000335"
+      },
+      "taskId": {
+        "$oid": "000000000000000000000193"
+      },
+      "task_updater": {
+        "$oid": "000000000000000000000003"
+      },
+      "update_type": "started",
+      "status": "in_progress",
+      "progress": 0,
+      "summary": "Assignee started work.",
+      "taskVersion": 2,
+      "mentions": [],
+      "createdAt": {
+        "$date": "2026-11-16T00:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "00000000000000000000033e"
+      },
+      "taskId": {
+        "$oid": "000000000000000000000194"
+      },
+      "task_updater": {
+        "$oid": "000000000000000000000001"
+      },
+      "update_type": "created",
+      "status": "todo",
+      "progress": 0,
+      "summary": "Task created.",
+      "taskVersion": 1,
+      "mentions": [],
+      "createdAt": {
+        "$date": "2026-11-15T00:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000348"
+      },
+      "taskId": {
+        "$oid": "000000000000000000000195"
+      },
+      "task_updater": {
+        "$oid": "000000000000000000000001"
+      },
+      "update_type": "created",
+      "status": "todo",
+      "progress": 0,
+      "summary": "Task created.",
+      "taskVersion": 1,
+      "mentions": [],
+      "createdAt": {
+        "$date": "2026-11-15T00:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000349"
+      },
+      "taskId": {
+        "$oid": "000000000000000000000195"
+      },
+      "task_updater": {
+        "$oid": "000000000000000000000004"
+      },
+      "update_type": "started",
+      "status": "in_progress",
+      "progress": 0,
+      "summary": "Assignee started work.",
+      "taskVersion": 2,
+      "mentions": [],
+      "createdAt": {
+        "$date": "2026-11-16T00:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000001f5"
+      },
+      "taskId": {
+        "$oid": "000000000000000000000191"
+      },
+      "task_updater": {
+        "$oid": "000000000000000000000002"
+      },
+      "update_type": "submission",
+      "status": "in_review",
+      "progress": 100,
+      "summary": "Google flow ready for review.",
+      "taskVersion": 3,
+      "mentions": [],
+      "createdAt": {
+        "$date": "2026-11-17T03:00:00Z"
+      },
+      "snapshot": {
+        "title": "Google sign-in",
+        "description": {
+          "format": "disnote-document",
+          "schemaVersion": 1,
+          "id": "planner-task-PLN-1-description",
+          "blocks": [
+            {
+              "id": "pln1-body",
+              "type": "paragraph",
+              "version": 1,
+              "props": {},
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Task demo."
+                }
+              ]
+            }
+          ],
+          "metadata": {
+            "createdAt": "2026-11-15T00:00:00Z",
+            "updatedAt": "2026-11-19T03:00:00Z",
+            "locale": "vi"
+          }
+        },
+        "assignee": [
+          {
+            "$oid": "000000000000000000000002"
+          }
+        ],
+        "mentions": []
+      },
+      "evidence": [
+        {
+          "type": "pull_request",
+          "github": {
+            "repositoryId": "DEMO_BACKEND",
+            "number": 12
+          },
+          "url": "https://github.com/example/planner-backend/pull/12"
+        }
+      ]
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000001f6"
+      },
+      "taskId": {
+        "$oid": "000000000000000000000192"
+      },
+      "task_updater": {
+        "$oid": "000000000000000000000002"
+      },
+      "update_type": "progress",
+      "status": "in_progress",
+      "progress": 30,
+      "summary": "Timeline API is ready.",
+      "taskVersion": 3,
+      "mentions": [],
+      "createdAt": {
+        "$date": "2026-11-17T04:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000001f7"
+      },
+      "taskId": {
+        "$oid": "000000000000000000000192"
+      },
+      "task_updater": {
+        "$oid": "000000000000000000000003"
+      },
+      "update_type": "progress",
+      "status": "in_progress",
+      "progress": 60,
+      "summary": "UI integration in progress.",
+      "taskVersion": 5,
+      "mentions": [],
+      "createdAt": {
+        "$date": "2026-11-19T03:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000001f8"
+      },
+      "taskId": {
+        "$oid": "000000000000000000000193"
+      },
+      "task_updater": {
+        "$oid": "000000000000000000000003"
+      },
+      "update_type": "submission",
+      "status": "in_review",
+      "progress": 100,
+      "summary": "Drag and drop ready for review.",
+      "taskVersion": 3,
+      "mentions": [],
+      "createdAt": {
+        "$date": "2026-11-19T02:00:00Z"
+      },
+      "snapshot": {
+        "title": "Drag task between topics",
+        "description": {
+          "format": "disnote-document",
+          "schemaVersion": 1,
+          "id": "planner-task-PLN-3-description",
+          "blocks": [
+            {
+              "id": "pln3-body",
+              "type": "paragraph",
+              "version": 1,
+              "props": {},
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Task demo."
+                }
+              ]
+            }
+          ],
+          "metadata": {
+            "createdAt": "2026-11-15T00:00:00Z",
+            "updatedAt": "2026-11-19T03:00:00Z",
+            "locale": "vi"
+          }
+        },
+        "assignee": [
+          {
+            "$oid": "000000000000000000000003"
+          }
+        ],
+        "mentions": []
+      },
+      "evidence": [
+        {
+          "type": "link",
+          "url": "https://example.com/review/pln-3"
+        }
+      ]
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000001fa"
+      },
+      "taskId": {
+        "$oid": "000000000000000000000195"
+      },
+      "task_updater": {
+        "$oid": "000000000000000000000004"
+      },
+      "update_type": "submission",
+      "status": "in_review",
+      "progress": 100,
+      "summary": "Image rendering submitted.",
+      "taskVersion": 3,
+      "mentions": [],
+      "createdAt": {
+        "$date": "2026-11-18T02:00:00Z"
+      },
+      "snapshot": {
+        "title": "Render image in task description",
+        "description": {
+          "format": "disnote-document",
+          "schemaVersion": 1,
+          "id": "planner-task-PLN-5-description",
+          "blocks": [
+            {
+              "id": "pln5-body",
+              "type": "paragraph",
+              "version": 1,
+              "props": {},
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Image viewer with "
+                },
+                {
+                  "type": "mention",
+                  "entityType": "user",
+                  "entityId": "000000000000000000000003",
+                  "label": "Minh"
+                },
+                {
+                  "type": "text",
+                  "text": ". "
+                },
+                {
+                  "type": "link",
+                  "href": "https://disnote.app",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Reference"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "pln5-image",
+              "type": "image",
+              "version": 1,
+              "props": {
+                "assetId": "0000000000000000000002bd",
+                "alt": "Image preview"
+              },
+              "content": []
+            }
+          ],
+          "metadata": {
+            "createdAt": "2026-11-15T00:00:00Z",
+            "updatedAt": "2026-11-19T03:00:00Z",
+            "locale": "vi"
+          }
+        },
+        "assignee": [
+          {
+            "$oid": "000000000000000000000004"
+          }
+        ],
+        "mentions": [
+          {
+            "$oid": "000000000000000000000003"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "type": "image",
+          "assetId": {
+            "$oid": "0000000000000000000002bd"
+          }
+        }
+      ]
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000001f9"
+      },
+      "taskId": {
+        "$oid": "000000000000000000000195"
+      },
+      "task_updater": {
+        "$oid": "000000000000000000000004"
+      },
+      "update_type": "progress",
+      "status": "in_progress",
+      "progress": 80,
+      "summary": "Fixing image zoom after review.",
+      "taskVersion": 5,
+      "mentions": [],
+      "createdAt": {
+        "$date": "2026-11-19T03:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000008ad"
+      },
+      "taskId": {
+        "$oid": "000000000000000000000191"
+      },
+      "task_updater": {
+        "$oid": "000000000000000000000001"
+      },
+      "update_type": "approved",
+      "status": "done",
+      "progress": 100,
+      "summary": "Google sign-in approved.",
+      "taskVersion": 4,
+      "mentions": [],
+      "createdAt": {
+        "$date": "2026-11-18T03:00:00Z"
+      },
+      "changes": {
+        "reviewId": {
+          "$oid": "0000000000000000000002d1"
+        }
+      }
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000008ae"
+      },
+      "taskId": {
+        "$oid": "000000000000000000000192"
+      },
+      "task_updater": {
+        "$oid": "000000000000000000000001"
+      },
+      "update_type": "review_commented",
+      "status": "in_progress",
+      "progress": 30,
+      "summary": "Please show the update author.",
+      "taskVersion": 4,
+      "mentions": [],
+      "createdAt": {
+        "$date": "2026-11-18T04:00:00Z"
+      },
+      "changes": {
+        "reviewId": {
+          "$oid": "0000000000000000000002d2"
+        }
+      }
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000008af"
+      },
+      "taskId": {
+        "$oid": "000000000000000000000195"
+      },
+      "task_updater": {
+        "$oid": "000000000000000000000001"
+      },
+      "update_type": "changes_requested",
+      "status": "in_progress",
+      "progress": 80,
+      "summary": "Image zoom is missing.",
+      "taskVersion": 4,
+      "mentions": [],
+      "createdAt": {
+        "$date": "2026-11-18T04:00:00Z"
+      },
+      "changes": {
+        "reviewId": {
+          "$oid": "0000000000000000000002d3"
+        }
+      }
+    }
+  ],
+  "task_reviews": [
+    {
+      "_id": {
+        "$oid": "0000000000000000000002d1"
+      },
+      "taskId": {
+        "$oid": "000000000000000000000191"
+      },
+      "updateId": {
+        "$oid": "0000000000000000000001f5"
+      },
+      "creator": {
+        "$oid": "000000000000000000000001"
+      },
+      "verdict": "approved",
+      "comment": "Google sign-in approved.",
+      "createdAt": {
+        "$date": "2026-11-18T03:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000002d2"
+      },
+      "taskId": {
+        "$oid": "000000000000000000000192"
+      },
+      "updateId": {
+        "$oid": "0000000000000000000001f6"
+      },
+      "creator": {
+        "$oid": "000000000000000000000001"
+      },
+      "verdict": "comment",
+      "comment": "Please show the update author.",
+      "createdAt": {
+        "$date": "2026-11-18T04:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000002d3"
+      },
+      "taskId": {
+        "$oid": "000000000000000000000195"
+      },
+      "updateId": {
+        "$oid": "0000000000000000000001fa"
+      },
+      "creator": {
+        "$oid": "000000000000000000000001"
+      },
+      "verdict": "changes_requested",
+      "comment": "Image zoom is missing.",
+      "createdAt": {
+        "$date": "2026-11-18T04:00:00Z"
+      }
+    }
+  ],
+  "assets": [
+    {
+      "_id": {
+        "$oid": "0000000000000000000002bd"
+      },
+      "taskId": {
+        "$oid": "000000000000000000000195"
+      },
+      "creator": {
+        "$oid": "000000000000000000000004"
+      },
+      "objectKey": "demo/tasks/405/screenshot.png",
+      "fileName": "image-preview.png",
+      "mimeType": "image/png",
+      "byteSize": {
+        "$numberLong": "123456"
+      },
+      "createdAt": {
+        "$date": "2026-11-17T00:00:00Z"
+      }
+    }
+  ]
+}

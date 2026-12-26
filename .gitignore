@@ -1,0 +1,12 @@
+# Deployment credentials stay on the server, outside the source tree.
+.env
+.env.*
+!.env.example
+/secrets/
+
+# Local workspace tooling and caches are not deployment source.
+/.flutter-sdk/
+/.pub-cache/
+/.appdata/
+/.idea/
+/tmp/

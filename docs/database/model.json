@@ -1,0 +1,872 @@
+{
+  "collections": {
+    "users": {
+      "bsonType": "object",
+      "properties": {
+        "_id": {
+          "bsonType": "objectId"
+        },
+        "firebaseUid": {
+          "bsonType": "string"
+        },
+        "email": {
+          "bsonType": "string"
+        },
+        "displayName": {
+          "bsonType": "string"
+        },
+        "role": {
+          "bsonType": "string",
+          "enum": [
+            "admin",
+            "user"
+          ]
+        },
+        "status": {
+          "bsonType": "string",
+          "enum": [
+            "active",
+            "suspended"
+          ]
+        },
+        "workspace_owner": {
+          "bsonType": "array",
+          "items": {
+            "bsonType": "objectId"
+          },
+          "uniqueItems": true
+        },
+        "workspace_member": {
+          "bsonType": "array",
+          "items": {
+            "bsonType": "objectId"
+          },
+          "uniqueItems": true
+        },
+        "createdAt": {
+          "bsonType": "date"
+        },
+        "updatedAt": {
+          "bsonType": "date"
+        }
+      },
+      "required": [
+        "_id",
+        "firebaseUid",
+        "email",
+        "displayName",
+        "role",
+        "status",
+        "workspace_owner",
+        "workspace_member",
+        "createdAt",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "workspaces": {
+      "bsonType": "object",
+      "properties": {
+        "_id": {
+          "bsonType": "objectId"
+        },
+        "name": {
+          "bsonType": "string"
+        },
+        "taskPrefix": {
+          "bsonType": "string"
+        },
+        "joinCode": {
+          "bsonType": "string",
+          "pattern": "^[A-HJ-NP-Z2-9]{10}$"
+        },
+        "joinCodeExpiresAt": {
+          "bsonType": "date"
+        },
+        "nextTaskNumber": {
+          "bsonType": "int",
+          "minimum": 1
+        },
+        "version": {
+          "bsonType": "int",
+          "minimum": 1
+        },
+        "repositories": {
+          "bsonType": "array",
+          "items": {
+            "bsonType": "object",
+            "properties": {
+              "githubId": {
+                "bsonType": "string",
+                "minLength": 1
+              },
+              "fullName": {
+                "bsonType": "string",
+                "minLength": 1
+              },
+              "installationId": {
+                "bsonType": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "githubId",
+              "fullName",
+              "installationId"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "createdAt": {
+          "bsonType": "date"
+        },
+        "updatedAt": {
+          "bsonType": "date"
+        }
+      },
+      "required": [
+        "_id",
+        "name",
+        "taskPrefix",
+        "nextTaskNumber",
+        "version",
+        "repositories",
+        "createdAt",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "workspace_invitations": {
+      "bsonType": "object",
+      "properties": {
+        "_id": {
+          "bsonType": "objectId"
+        },
+        "workspaceId": {
+          "bsonType": "objectId"
+        },
+        "email": {
+          "bsonType": "string"
+        },
+        "tokenHash": {
+          "bsonType": "string"
+        },
+        "creator": {
+          "bsonType": "objectId"
+        },
+        "status": {
+          "bsonType": "string",
+          "enum": [
+            "pending",
+            "accepted",
+            "revoked",
+            "expired"
+          ]
+        },
+        "expiresAt": {
+          "bsonType": "date"
+        },
+        "createdAt": {
+          "bsonType": "date"
+        }
+      },
+      "required": [
+        "_id",
+        "workspaceId",
+        "email",
+        "tokenHash",
+        "creator",
+        "status",
+        "expiresAt",
+        "createdAt"
+      ],
+      "additionalProperties": false
+    },
+    "topics": {
+      "bsonType": "object",
+      "properties": {
+        "_id": {
+          "bsonType": "objectId"
+        },
+        "workspaceId": {
+          "bsonType": "objectId"
+        },
+        "title": {
+          "bsonType": "string"
+        },
+        "position": {
+          "bsonType": "decimal"
+        },
+        "creator": {
+          "bsonType": "objectId"
+        },
+        "createdAt": {
+          "bsonType": "date"
+        },
+        "updatedAt": {
+          "bsonType": "date"
+        }
+      },
+      "required": [
+        "_id",
+        "workspaceId",
+        "title",
+        "position",
+        "creator",
+        "createdAt",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "tasks": {
+      "bsonType": "object",
+      "properties": {
+        "_id": {
+          "bsonType": "objectId"
+        },
+        "workspaceId": {
+          "bsonType": "objectId"
+        },
+        "topicId": {
+          "bsonType": "objectId"
+        },
+        "key": {
+          "bsonType": "string"
+        },
+        "title": {
+          "bsonType": "string"
+        },
+        "description": {
+          "bsonType": "object",
+          "properties": {
+            "format": {
+              "bsonType": "string",
+              "enum": [
+                "disnote-document"
+              ]
+            },
+            "schemaVersion": {
+              "bsonType": "int",
+              "enum": [
+                1
+              ]
+            },
+            "id": {
+              "bsonType": "string",
+              "minLength": 1
+            },
+            "blocks": {
+              "bsonType": "array",
+              "items": {
+                "bsonType": "object"
+              }
+            },
+            "metadata": {
+              "bsonType": "object",
+              "properties": {
+                "createdAt": {
+                  "bsonType": "string"
+                },
+                "updatedAt": {
+                  "bsonType": "string"
+                },
+                "title": {
+                  "bsonType": "string"
+                },
+                "description": {
+                  "bsonType": "string"
+                },
+                "locale": {
+                  "bsonType": "string",
+                  "enum": [
+                    "vi",
+                    "en"
+                  ]
+                },
+                "createdBy": {
+                  "bsonType": "string"
+                },
+                "tags": {
+                  "bsonType": "array",
+                  "items": {
+                    "bsonType": "string"
+                  }
+                },
+                "attributes": {
+                  "bsonType": "object"
+                }
+              },
+              "required": [
+                "createdAt",
+                "updatedAt"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "format",
+            "schemaVersion",
+            "id",
+            "blocks",
+            "metadata"
+          ],
+          "additionalProperties": false
+        },
+        "creator": {
+          "bsonType": "objectId"
+        },
+        "assignee": {
+          "bsonType": "array",
+          "items": {
+            "bsonType": "objectId"
+          },
+          "uniqueItems": true
+        },
+        "mentions": {
+          "bsonType": "array",
+          "items": {
+            "bsonType": "objectId"
+          },
+          "uniqueItems": true
+        },
+        "status": {
+          "bsonType": "string",
+          "enum": [
+            "todo",
+            "in_progress",
+            "in_review",
+            "done"
+          ]
+        },
+        "progress": {
+          "bsonType": "int",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "dueAt": {
+          "bsonType": "date"
+        },
+        "position": {
+          "bsonType": "decimal"
+        },
+        "version": {
+          "bsonType": "int",
+          "minimum": 1
+        },
+        "currentUpdateId": {
+          "bsonType": "objectId"
+        },
+        "createdAt": {
+          "bsonType": "date"
+        },
+        "updatedAt": {
+          "bsonType": "date"
+        }
+      },
+      "required": [
+        "_id",
+        "workspaceId",
+        "key",
+        "title",
+        "description",
+        "creator",
+        "assignee",
+        "mentions",
+        "status",
+        "progress",
+        "dueAt",
+        "position",
+        "version",
+        "createdAt",
+        "updatedAt"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "status": {
+              "enum": [
+                "todo"
+              ]
+            },
+            "progress": {
+              "enum": [
+                0
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "status": {
+              "enum": [
+                "in_review",
+                "done"
+              ]
+            },
+            "progress": {
+              "enum": [
+                100
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "status": {
+              "enum": [
+                "in_progress"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "task_updates": {
+      "bsonType": "object",
+      "properties": {
+        "_id": {
+          "bsonType": "objectId"
+        },
+        "taskId": {
+          "bsonType": "objectId"
+        },
+        "task_updater": {
+          "bsonType": "objectId"
+        },
+        "update_type": {
+          "bsonType": "string",
+          "enum": [
+            "created",
+            "started",
+            "progress",
+            "submission",
+            "review_commented",
+            "approved",
+            "changes_requested",
+            "edited",
+            "moved",
+            "assigned",
+            "reopened"
+          ]
+        },
+        "status": {
+          "bsonType": "string",
+          "enum": [
+            "todo",
+            "in_progress",
+            "in_review",
+            "done"
+          ]
+        },
+        "progress": {
+          "bsonType": "int",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "summary": {
+          "bsonType": "string",
+          "minLength": 1
+        },
+        "taskVersion": {
+          "bsonType": "int",
+          "minimum": 1
+        },
+        "mentions": {
+          "bsonType": "array",
+          "items": {
+            "bsonType": "objectId"
+          },
+          "uniqueItems": true
+        },
+        "evidence": {
+          "bsonType": "array",
+          "items": {
+            "bsonType": "object",
+            "oneOf": [
+              {
+                "bsonType": "object",
+                "properties": {
+                  "type": {
+                    "bsonType": "string",
+                    "enum": [
+                      "image"
+                    ]
+                  },
+                  "assetId": {
+                    "bsonType": "objectId"
+                  }
+                },
+                "required": [
+                  "type",
+                  "assetId"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "bsonType": "object",
+                "properties": {
+                  "type": {
+                    "bsonType": "string",
+                    "enum": [
+                      "link"
+                    ]
+                  },
+                  "url": {
+                    "bsonType": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "type",
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "bsonType": "object",
+                "properties": {
+                  "type": {
+                    "bsonType": "string",
+                    "enum": [
+                      "pull_request"
+                    ]
+                  },
+                  "url": {
+                    "bsonType": "string",
+                    "minLength": 1
+                  },
+                  "github": {
+                    "bsonType": "object",
+                    "properties": {
+                      "repositoryId": {
+                        "bsonType": "string"
+                      },
+                      "number": {
+                        "bsonType": "int",
+                        "minimum": 1
+                      }
+                    },
+                    "required": [
+                      "repositoryId",
+                      "number"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type",
+                  "url",
+                  "github"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "snapshot": {
+          "bsonType": "object",
+          "properties": {
+            "title": {
+              "bsonType": "string"
+            },
+            "description": {
+              "bsonType": "object",
+              "properties": {
+                "format": {
+                  "bsonType": "string",
+                  "enum": [
+                    "disnote-document"
+                  ]
+                },
+                "schemaVersion": {
+                  "bsonType": "int",
+                  "enum": [
+                    1
+                  ]
+                },
+                "id": {
+                  "bsonType": "string",
+                  "minLength": 1
+                },
+                "blocks": {
+                  "bsonType": "array",
+                  "items": {
+                    "bsonType": "object"
+                  }
+                },
+                "metadata": {
+                  "bsonType": "object",
+                  "properties": {
+                    "createdAt": {
+                      "bsonType": "string"
+                    },
+                    "updatedAt": {
+                      "bsonType": "string"
+                    },
+                    "title": {
+                      "bsonType": "string"
+                    },
+                    "description": {
+                      "bsonType": "string"
+                    },
+                    "locale": {
+                      "bsonType": "string",
+                      "enum": [
+                        "vi",
+                        "en"
+                      ]
+                    },
+                    "createdBy": {
+                      "bsonType": "string"
+                    },
+                    "tags": {
+                      "bsonType": "array",
+                      "items": {
+                        "bsonType": "string"
+                      }
+                    },
+                    "attributes": {
+                      "bsonType": "object"
+                    }
+                  },
+                  "required": [
+                    "createdAt",
+                    "updatedAt"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "format",
+                "schemaVersion",
+                "id",
+                "blocks",
+                "metadata"
+              ],
+              "additionalProperties": false
+            },
+            "assignee": {
+              "bsonType": "array",
+              "items": {
+                "bsonType": "objectId"
+              },
+              "uniqueItems": true
+            },
+            "mentions": {
+              "bsonType": "array",
+              "items": {
+                "bsonType": "objectId"
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "title",
+            "description",
+            "assignee",
+            "mentions"
+          ],
+          "additionalProperties": false
+        },
+        "changes": {
+          "bsonType": "object"
+        },
+        "createdAt": {
+          "bsonType": "date"
+        }
+      },
+      "required": [
+        "_id",
+        "taskId",
+        "task_updater",
+        "update_type",
+        "status",
+        "progress",
+        "summary",
+        "taskVersion",
+        "mentions",
+        "createdAt"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "update_type": {
+              "enum": [
+                "submission"
+              ]
+            },
+            "status": {
+              "enum": [
+                "in_review"
+              ]
+            },
+            "progress": {
+              "enum": [
+                100
+              ]
+            },
+            "evidence": {
+              "minItems": 1
+            }
+          },
+          "required": [
+            "snapshot",
+            "evidence"
+          ]
+        },
+        {
+          "properties": {
+            "update_type": {
+              "enum": [
+                "created",
+                "started",
+                "progress",
+                "review_commented",
+                "approved",
+                "changes_requested",
+                "edited",
+                "moved",
+                "assigned",
+                "reopened"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "task_reviews": {
+      "bsonType": "object",
+      "properties": {
+        "_id": {
+          "bsonType": "objectId"
+        },
+        "taskId": {
+          "bsonType": "objectId"
+        },
+        "updateId": {
+          "bsonType": "objectId"
+        },
+        "creator": {
+          "bsonType": "objectId"
+        },
+        "verdict": {
+          "bsonType": "string",
+          "enum": [
+            "comment",
+            "approved",
+            "changes_requested"
+          ]
+        },
+        "comment": {
+          "bsonType": "string",
+          "minLength": 1
+        },
+        "createdAt": {
+          "bsonType": "date"
+        }
+      },
+      "required": [
+        "_id",
+        "taskId",
+        "updateId",
+        "creator",
+        "verdict",
+        "comment",
+        "createdAt"
+      ],
+      "additionalProperties": false
+    },
+    "assets": {
+      "bsonType": "object",
+      "properties": {
+        "_id": {
+          "bsonType": "objectId"
+        },
+        "taskId": {
+          "bsonType": "objectId"
+        },
+        "creator": {
+          "bsonType": "objectId"
+        },
+        "objectKey": {
+          "bsonType": "string"
+        },
+        "fileName": {
+          "bsonType": "string"
+        },
+        "mimeType": {
+          "bsonType": "string"
+        },
+        "byteSize": {
+          "bsonType": "long",
+          "minimum": 0
+        },
+        "createdAt": {
+          "bsonType": "date"
+        }
+      },
+      "required": [
+        "_id",
+        "taskId",
+        "creator",
+        "objectKey",
+        "fileName",
+        "mimeType",
+        "byteSize",
+        "createdAt"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "references": {
+    "users": {
+      "workspace_owner[]": "workspaces",
+      "workspace_member[]": "workspaces"
+    },
+    "workspace_invitations": {
+      "workspaceId": "workspaces",
+      "creator": "users"
+    },
+    "topics": {
+      "workspaceId": "workspaces",
+      "creator": "users"
+    },
+    "tasks": {
+      "workspaceId": "workspaces",
+      "topicId": "topics",
+      "creator": "users",
+      "assignee[]": "users",
+      "mentions[]": "users",
+      "currentUpdateId": "task_updates"
+    },
+    "task_updates": {
+      "taskId": "tasks",
+      "task_updater": "users",
+      "mentions[]": "users",
+      "evidence[].assetId": "assets",
+      "snapshot.assignee[]": "users",
+      "snapshot.mentions[]": "users",
+      "changes.reviewId": "task_reviews"
+    },
+    "task_reviews": {
+      "taskId": "tasks",
+      "updateId": "task_updates",
+      "creator": "users"
+    },
+    "assets": {
+      "taskId": "tasks",
+      "creator": "users"
+    }
+  },
+  "embedded": [
+    "users.workspace_owner",
+    "users.workspace_member",
+    "tasks.assignee",
+    "tasks.mentions",
+    "task_updates.mentions",
+    "task_updates.evidence",
+    "workspaces.repositories"
+  ]
+}

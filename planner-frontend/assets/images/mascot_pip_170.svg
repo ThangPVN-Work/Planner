@@ -1,0 +1,51 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="170" height="170" viewBox="0 0 170 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Penguin-Mascot-170">
+<g id="Ellipse">
+<ellipse cx="63.75" cy="150.167" rx="15.5833" ry="8.5" fill="#FFF2A8"/>
+<mask id="stroke0_0_188" fill="white">
+<path d="M79.3333 150.167C79.3333 154.861 72.3564 158.667 63.75 158.667C55.1436 158.667 48.1667 154.861 48.1667 150.167C48.1667 145.472 55.1436 141.667 63.75 141.667C72.3564 141.667 79.3333 145.472 79.3333 150.167Z"/>
+</mask>
+<ellipse cx="63.75" cy="150.167" rx="15.5833" ry="8.5" stroke-width="2.83333" stroke="#E07361" stroke-opacity="0.4" mask="url(#stroke0_0_188)"/>
+</g>
+<g id="Ellipse_2">
+<ellipse cx="106.25" cy="150.167" rx="15.5833" ry="8.5" fill="#FFF2A8"/>
+<mask id="stroke1_0_188" fill="white">
+<path d="M121.833 150.167C121.833 154.861 114.856 158.667 106.25 158.667C97.6436 158.667 90.6667 154.861 90.6667 150.167C90.6667 145.472 97.6436 141.667 106.25 141.667C114.856 141.667 121.833 145.472 121.833 150.167Z"/>
+</mask>
+<ellipse cx="106.25" cy="150.167" rx="15.5833" ry="8.5" stroke-width="2.83333" stroke="#E07361" stroke-opacity="0.4" mask="url(#stroke1_0_188)"/>
+</g>
+<path id="Vector" d="M85 20C116 20 136 40 139 71C142 96 150 122 139 145C128 156 108 156 85 156C62 156 43 156 31 145C20 122 28 96 31 71C34 40 54 20 85 20Z" fill="#2E6161" stroke-width="2.125" stroke="#1E293B" stroke-opacity="0.15"/>
+<path id="Vector_2" d="M34 74C20 85 17 108 26 122C31 128 37 122 37 108C37 94 40 82 34 74Z" fill="#2E6161" stroke-width="1.41667" stroke="#1E293B" stroke-opacity="0.15"/>
+<path id="Vector_3" d="M136 77C150 68 164 60 167 71C167 85 153 102 139 108L136 77Z" fill="#2E6161" stroke-width="1.41667" stroke="#1E293B" stroke-opacity="0.15"/>
+<path id="Vector_4" d="M85 45C74 34 51 34 45 57C43 71 45 91 40 113C37 136 57 150 85 150C113 150 133 136 130 113C125 91 128 71 125 57C119 34 96 34 85 45Z" fill="#FFEFD3" stroke="black"/>
+<ellipse id="Ellipse_3" cx="67.2917" cy="63.0417" rx="7.79167" ry="9.20833" fill="#1E293B"/>
+<circle id="Ellipse_4" cx="65.5208" cy="59.1458" r="3.1875" fill="white"/>
+<circle id="Ellipse_5" cx="70.125" cy="66.5833" r="1.41667" fill="white"/>
+<ellipse id="Ellipse_6" cx="102.708" cy="63.0417" rx="7.79167" ry="9.20833" fill="#1E293B"/>
+<circle id="Ellipse_7" cx="100.938" cy="59.1458" r="3.1875" fill="white"/>
+<circle id="Ellipse_8" cx="105.542" cy="66.5833" r="1.41667" fill="white"/>
+<ellipse id="Ellipse_9" cx="58.0833" cy="75.4375" rx="8.5" ry="4.60417" fill="#F4A89B" fill-opacity="0.65"/>
+<ellipse id="Ellipse_10" cx="111.917" cy="75.4375" rx="8.5" ry="4.60417" fill="#F4A89B" fill-opacity="0.65"/>
+<path id="Vector_5" d="M75 68C78 65 92 65 95 68C96 77 89 85 85 85C81 85 74 77 75 68Z" fill="#FFF2A8" stroke-width="1.77083" stroke="#E07361" stroke-opacity="0.6"/>
+<ellipse id="Ellipse_11" cx="85" cy="70.8333" rx="2.83333" ry="1.41667" fill="white" fill-opacity="0.7"/>
+<path id="Vector_6" d="M43 88C60 95 111 95 128 88C130 101 113 109 85 109C57 109 40 101 43 88Z" fill="#F4A89B" stroke-width="1.77083" stroke="#E07361" stroke-opacity="0.8"/>
+<path id="Vector_7" d="M54 102L62 133L45 130V102H54Z" fill="#F4A89B" stroke-width="1.41667" stroke="#E07361" stroke-opacity="0.6"/>
+<path id="Vector_8" d="M47 125L61 126V132L45 130L47 125Z" fill="#FFF2A8" stroke="black"/>
+<g id="Ellipse_12" filter="url(#filter0_d_0_188)">
+<circle cx="85" cy="107.667" r="9.03125" fill="#FFF2A8" stroke-width="1.77083" stroke="#E07361"/>
+</g>
+<path id="Vector_9" d="M81 113V102C88 102 89 108 81 108" stroke-width="2.47917" stroke-linecap="round" stroke="#2E6161"/>
+<path id="Vector_10" d="M79 21C79 10 91 9 91 20M85 21C89 13 99 14 94 23" stroke-width="2.83333" stroke-linecap="round" stroke="#2E6161"/>
+</g>
+<defs>
+<filter id="filter0_d_0_188" x="73.0833" y="96.75" width="23.8333" height="23.8333" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1"/>
+<feGaussianBlur stdDeviation="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0.15 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_188"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_188" result="shape"/>
+</filter>
+</defs>
+</svg>

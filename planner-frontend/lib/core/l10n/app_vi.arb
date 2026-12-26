@@ -1,0 +1,4008 @@
+{
+  "@@locale": "vi",
+  "appPlannerSprintDevPlatform": "Planner — Sprint & Dev Platform",
+  "@appPlannerSprintDevPlatform": {
+    "description": "Display copy from lib/app/app.dart"
+  },
+  "appKhongTheKhoiTaoCauHinhUng": "Không thể khởi tạo cấu hình ứng dụng",
+  "@appKhongTheKhoiTaoCauHinhUng": {
+    "description": "Display copy from lib/app/bootstrap.dart"
+  },
+  "appVuiLongKiemTraBienMoiTruong": "Vui lòng kiểm tra biến môi trường APP_ENV và API_BASE_URL (phải kết thúc bằng /api/v1 và dùng HTTPS trên môi trường production).",
+  "@appVuiLongKiemTraBienMoiTruong": {
+    "description": "Display copy from lib/app/bootstrap.dart"
+  },
+  "appAppconfigMustBeOverriddenAtBootstrap": "AppConfig must be overridden at bootstrap.",
+  "@appAppconfigMustBeOverriddenAtBootstrap": {
+    "description": "Display copy from lib/app/di/core_providers.dart"
+  },
+  "appThangPhan": "Thắng Phan",
+  "@appThangPhan": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appQuocBao": "Quốc Bảo",
+  "@appQuocBao": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appAuthentication": "Authentication",
+  "@appAuthentication": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appNhomTinhNangXacThucVaQuan": "Nhóm tính năng xác thực và quản lý phiên đăng nhập.",
+  "@appNhomTinhNangXacThucVaQuan": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "navigationDashboard": "Dashboard",
+  "@navigationDashboard": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appGiaoDienVaCongViecCuaNhom": "Giao diện và công việc của nhóm.",
+  "@appGiaoDienVaCongViecCuaNhom": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appHaTang": "Hạ tầng",
+  "@appHaTang": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appHoSo": "Hồ sơ",
+  "@appHoSo": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appMarcus": "Marcus",
+  "@appMarcus": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appThang": "Thắng",
+  "@appThang": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appKhoiTaoRepoVaCauHinhOauth": "Khởi tạo repo và cấu hình OAuth Client Credentials",
+  "@appKhoiTaoRepoVaCauHinhOauth": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appTaoButtonGoogleSignInVaTest": "Tạo button Google Sign-in và test luồng token refresh",
+  "@appTaoButtonGoogleSignInVaTest": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appHoanTatTichHopPrSanSang": "Hoàn tất tích hợp PR #{p0} sẵn sàng review.",
+  "@appHoanTatTichHopPrSanSang": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart",
+    "placeholders": {
+      "p0": {
+        "description": "prNumber"
+      }
+    }
+  },
+  "appDangNhapBangGoogleFirebase": "Đăng nhập bằng Google (Firebase)",
+  "@appDangNhapBangGoogleFirebase": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appLaNguoiDungToiCoTheDang": "Là người dùng tôi có thể đăng ký và đăng nhập chỉ thông qua phương thức sử dụng Google. Hệ thống lưu Firebase token và phân quyền WO / WM.",
+  "@appLaNguoiDungToiCoTheDang": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appThietKeSchemaChoTaskVaTopic": "Thiết kế schema cho task và topic",
+  "@appThietKeSchemaChoTaskVaTopic": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appXoaSachScopeCacheKhiDangXuat": "Xóa sạch scope cache khi đăng xuất hoặc thu hồi phiên Firebase.",
+  "@appXoaSachScopeCacheKhiDangXuat": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appVerifyFirebaseIdTokenOBackend": "Verify Firebase ID token ở backend",
+  "@appVerifyFirebaseIdTokenOBackend": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appKetNoiNhieuRepositoryTrongMotWorkspace": "Kết nối nhiều repository trong một workspace để kiểm tra bằng chứng PR.",
+  "@appKetNoiNhieuRepositoryTrongMotWorkspace": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appCalendarViewTheoThang": "Calendar view theo tháng",
+  "@appCalendarViewTheoThang": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appTaoOneTimeInvitationTokenGuiCho": "Tạo one-time invitation token gửi cho thành viên xác nhận.",
+  "@appTaoOneTimeInvitationTokenGuiCho": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appApiLayTaskTheoKhoangNgay": "API lấy task theo khoảng ngày",
+  "@appApiLayTaskTheoKhoangNgay": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appHoTroLocTheoPillTopicVa": "Hỗ trợ lọc theo pill Topic và hiển thị bảng phân cấp.",
+  "@appHoTroLocTheoPillTopicVa": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appGanttChartTheoTopic": "Gantt chart theo topic",
+  "@appGanttChartTheoTopic": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appDoiLinhHoatGiuaKanbanBoardVa": "Đổi linh hoạt giữa Kanban Board và Hierarchical List View cùng bộ lọc.",
+  "@appDoiLinhHoatGiuaKanbanBoardVa": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appKanbanBoardKeoThaTask": "Kanban board kéo thả task",
+  "@appKanbanBoardKeoThaTask": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appChoPhepCapNhatDisplayNameVa": "Cho phép cập nhật Display Name và giữ nguyên email Google OAuth2.",
+  "@appChoPhepCapNhatDisplayNameVa": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appDeadlineHienThiLechMuiGio": "Deadline hiển thị lệch múi giờ",
+  "@appDeadlineHienThiLechMuiGio": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appBoSungBoLocCongViec": "Bổ sung bộ lọc công việc",
+  "@appBoSungBoLocCongViec": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appThietLapCiChoPlannerWeb": "Thiết lập CI cho planner-web",
+  "@appThietLapCiChoPlannerWeb": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appChinhSuaHoSoCaNhan": "Chỉnh sửa hồ sơ cá nhân",
+  "@appChinhSuaHoSoCaNhan": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appMoiThanhVienQuaEmail": "Mời thành viên qua email",
+  "@appMoiThanhVienQuaEmail": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appQuanTriVienKhongTheTuKhoa": "Quản trị viên không thể tự khóa tài khoản của chính mình.",
+  "@appQuanTriVienKhongTheTuKhoa": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appThanhVien": "Thành viên #{p0}",
+  "@appThanhVien": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart",
+    "placeholders": {
+      "p0": {
+        "description": "userId"
+      }
+    }
+  },
+  "appKhongTimThayWorkspace": "Không tìm thấy workspace.",
+  "@appKhongTimThayWorkspace": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appMaThamGiaKhongHopLeHoac": "Mã tham gia không hợp lệ hoặc đã hết hạn.",
+  "@appMaThamGiaKhongHopLeHoac": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appWorkspaceOwnerCanChuyenQuyenSoHuu": "Workspace Owner cần chuyển quyền sở hữu cho thành viên khác trước khi rời khỏi workspace.",
+  "@appWorkspaceOwnerCanChuyenQuyenSoHuu": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appKhongTimThayTopic": "Không tìm thấy topic.",
+  "@appKhongTimThayTopic": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appKhongTimThayCongViec": "Không tìm thấy công việc.",
+  "@appKhongTimThayCongViec": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appKhongTimThayTask": "Không tìm thấy task.",
+  "@appKhongTimThayTask": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appMaNgoaiDaTonTai": "Mã ngoài đã tồn tại.",
+  "@appMaNgoaiDaTonTai": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appKhoiTaoCongViecMoi": "Khởi tạo công việc mới",
+  "@appKhoiTaoCongViecMoi": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appTaskKhongTonTai": "Task không tồn tại.",
+  "@appTaskKhongTonTai": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appTaskDangOTrangThaiInReview": "Task đang ở trạng thái In Review hoặc Completed nên cần mở lại trước khi chỉnh sửa.",
+  "@appTaskDangOTrangThaiInReview": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appViTriKhongHopLe": "Vị trí không hợp lệ.",
+  "@appViTriKhongHopLe": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appTaskDaThayDoiHayTaiLai": "Task đã thay đổi. Hãy tải lại.",
+  "@appTaskDaThayDoiHayTaiLai": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appBanKhongTheThucHienThaoTac": "Bạn không thể thực hiện thao tác này trong trạng thái hiện tại.",
+  "@appBanKhongTheThucHienThaoTac": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appVuiLongNhapGhiChu": "Vui lòng nhập ghi chú.",
+  "@appVuiLongNhapGhiChu": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appKiemTraTienDoSauKhiChuyen": "Kiểm tra tiến độ sau khi chuyển trạng thái.",
+  "@appKiemTraTienDoSauKhiChuyen": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appKhongTimThayBanNopCoMinh": "Không tìm thấy bản nộp có minh chứng để mở lại.",
+  "@appKhongTimThayBanNopCoMinh": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appKhongTimThayBanNop": "Không tìm thấy bản nộp.",
+  "@appKhongTimThayBanNop": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appTaskDaThayDoi": "Task đã thay đổi.",
+  "@appTaskDaThayDoi": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appKhongTheDuyetBanNopNay": "Không thể duyệt bản nộp này.",
+  "@appKhongTheDuyetBanNopNay": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appNguoiThucHienKhongTheTuPhe": "Người thực hiện không thể tự phê duyệt bài nộp của chính mình.",
+  "@appNguoiThucHienKhongTheTuPhe": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "fieldTopic": "Topic",
+  "@fieldTopic": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appChuaPhanNhom": "Chưa phân nhóm",
+  "@appChuaPhanNhom": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appStandalone": "Standalone",
+  "@appStandalone": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appLoImportDaThayDoiHayTai": "Lô import đã thay đổi. Hãy tải lại.",
+  "@appLoImportDaThayDoiHayTai": {
+    "description": "Display copy from lib/app/di/demo_repositories.dart"
+  },
+  "appTaiKhoanCuaBanHienDangBi": "Tài khoản của bạn hiện đang bị tạm ngưng hoạt động.",
+  "@appTaiKhoanCuaBanHienDangBi": {
+    "description": "Display copy from lib/app/di/session_provider.dart"
+  },
+  "appChuaDangNhap": "Chưa đăng nhập.",
+  "@appChuaDangNhap": {
+    "description": "Display copy from lib/app/di/session_provider.dart"
+  },
+  "appTrangKhongTonTai404": "Trang không tồn tại (404)",
+  "@appTrangKhongTonTai404": {
+    "description": "Display copy from lib/app/router/app_router.dart"
+  },
+  "appDuongDanBanTruyCapKhongTon": "Đường dẫn bạn truy cập không tồn tại hoặc không thuộc quyền truy cập hiện tại.",
+  "@appDuongDanBanTruyCapKhongTon": {
+    "description": "Display copy from lib/app/router/app_router.dart"
+  },
+  "appVeDanhSachWorkspace": "Về danh sách Workspace",
+  "@appVeDanhSachWorkspace": {
+    "description": "Display copy from lib/app/router/app_router.dart"
+  },
+  "navigationBoard": "Board",
+  "@navigationBoard": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "navigationList": "List",
+  "@navigationList": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "navigationCalendar": "Calendar",
+  "@navigationCalendar": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "navigationGantt": "Gantt",
+  "@navigationGantt": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "navigationMyTasks": "My tasks",
+  "@navigationMyTasks": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "appTrungTamDuyet": "Trung tâm duyệt",
+  "@appTrungTamDuyet": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "appYeuCauCuaToi": "Yêu cầu của tôi",
+  "@appYeuCauCuaToi": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "appName": "Planner",
+  "@appName": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "appDangXuatTaiKhoan": "Đăng xuất tài khoản?",
+  "@appDangXuatTaiKhoan": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "appBanCoMuonDangXuatKhoiPlanner": "Bạn có muốn đăng xuất khỏi Planner?",
+  "@appBanCoMuonDangXuatKhoiPlanner": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "commonSignOut": "Đăng xuất",
+  "@commonSignOut": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "appWorkspaceCuaBan": "Workspace của bạn",
+  "@appWorkspaceCuaBan": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "appCaiDatChung": "Cài đặt chung",
+  "@appCaiDatChung": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "appThanhVienQuyen": "Thành viên & quyền",
+  "@appThanhVienQuyen": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "navigationRepositories": "Repositories",
+  "@navigationRepositories": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "appThongBao": "Thông báo",
+  "@appThongBao": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "appHoSoCaNhan": "Hồ sơ cá nhân",
+  "@appHoSoCaNhan": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "appQuanLyNguoiDung": "Quản lý người dùng",
+  "@appQuanLyNguoiDung": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "appQuanLyWorkspace": "Quản lý workspace",
+  "@appQuanLyWorkspace": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "appTaiKhoan": "Tài khoản",
+  "@appTaiKhoan": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "appP": "P",
+  "@appP": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "appChuyenWorkspace": "Chuyển workspace",
+  "@appChuyenWorkspace": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "appDemoDuLieuMau": "DEMO · Dữ liệu mẫu",
+  "@appDemoDuLieuMau": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "appCheDoDemoMauDuLieuXem": "CHẾ ĐỘ DEMO MẪU · Dữ liệu xem trước, không ghi lên máy chủ thật.",
+  "@appCheDoDemoMauDuLieuXem": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "appThoatDemo": "Thoát Demo",
+  "@appThoatDemo": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "navigationWorkspace": "Workspace",
+  "@navigationWorkspace": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "appDuyetCongViec": "Duyệt công việc",
+  "@appDuyetCongViec": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "appTaoTaskMoi": "Tạo task mới",
+  "@appTaoTaskMoi": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "appChiTietTask": "Chi tiết task",
+  "@appChiTietTask": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "commonBack": "Quay lại",
+  "@commonBack": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "appLich": "Lịch",
+  "@appLich": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "appCaNhan": "Cá nhân",
+  "@appCaNhan": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "appThanhVien2": "{p0} thành viên",
+  "@appThanhVien2": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart",
+    "placeholders": {
+      "p0": {
+        "description": "ref.watch(workspaceMembersProvider(workspace)).value?.length ?? 0"
+      }
+    }
+  },
+  "appTrungTamDuyet2": "Trung tâm duyệt · {p0}",
+  "@appTrungTamDuyet2": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart",
+    "placeholders": {
+      "p0": {
+        "description": "pending"
+      }
+    }
+  },
+  "appImportTask": "Import task",
+  "@appImportTask": {
+    "description": "Display copy from lib/app/shell/planner_shell.dart"
+  },
+  "appApiBaseUrlMustBeAnAbsolute": "API_BASE_URL must be an absolute HTTP(S) URL ending with /api/v1.",
+  "@appApiBaseUrlMustBeAnAbsolute": {
+    "description": "Display copy from lib/core/config/app_config.dart"
+  },
+  "appHttpsIsRequiredForNonDevelopmentEnvironments": "HTTPS is required for non-development environments.",
+  "@appHttpsIsRequiredForNonDevelopmentEnvironments": {
+    "description": "Display copy from lib/core/config/app_config.dart"
+  },
+  "appConfigJsonMustBeAnObject": "Config JSON must be an object.",
+  "@appConfigJsonMustBeAnObject": {
+    "description": "Display copy from lib/core/config/app_config.dart"
+  },
+  "appInvalidAppEnv": "Invalid APP_ENV: \"{p0}\"",
+  "@appInvalidAppEnv": {
+    "description": "Display copy from lib/core/config/app_environment.dart",
+    "placeholders": {
+      "p0": {
+        "description": "raw"
+      }
+    }
+  },
+  "appYeuCauQuaThoiGianPhanHoi": "Yêu cầu quá thời gian phản hồi. Vui lòng tải lại để kiểm tra trạng thái mới nhất trước khi thử lại.",
+  "@appYeuCauQuaThoiGianPhanHoi": {
+    "description": "Display copy from lib/core/network/api_error_mapper.dart"
+  },
+  "appYeuCauDaDuocHuy": "Yêu cầu đã được hủy.",
+  "@appYeuCauDaDuocHuy": {
+    "description": "Display copy from lib/core/network/api_error_mapper.dart"
+  },
+  "appKhongTheKetNoiDenMayChu": "Không thể kết nối đến máy chủ Planner. Vui lòng kiểm tra kết nối mạng.",
+  "@appKhongTheKetNoiDenMayChu": {
+    "description": "Display copy from lib/core/network/api_error_mapper.dart"
+  },
+  "appDuLieuPhanHoiKhongDungDinh": "Dữ liệu phản hồi không đúng định dạng hợp đồng: {p0}",
+  "@appDuLieuPhanHoiKhongDungDinh": {
+    "description": "Display copy from lib/core/network/api_error_mapper.dart",
+    "placeholders": {
+      "p0": {
+        "description": "error.message"
+      }
+    }
+  },
+  "appDaXayRaLoiNgoaiDuKien": "Đã xảy ra lỗi ngoài dự kiến. Vui lòng thử lại.",
+  "@appDaXayRaLoiNgoaiDuKien": {
+    "description": "Display copy from lib/core/network/api_error_mapper.dart"
+  },
+  "appHeThongChiHoTroDangNhap": "Hệ thống chỉ hỗ trợ đăng nhập bằng tài khoản Google đã xác minh email.",
+  "@appHeThongChiHoTroDangNhap": {
+    "description": "Display copy from lib/core/network/api_error_mapper.dart"
+  },
+  "appThaoTacBaoMatYeuCauXac": "Thao tác bảo mật yêu cầu xác thực Google gần đây (trong 5 phút). Vui lòng đăng nhập lại rồi thực hiện.",
+  "@appThaoTacBaoMatYeuCauXac": {
+    "description": "Display copy from lib/core/network/api_error_mapper.dart"
+  },
+  "appCongViecDaDuocCapNhatBoi": "Công việc đã được cập nhật bởi thành viên khác. Bản nháp của bạn được giữ lại — vui lòng tải lại dữ liệu mới nhất trước khi lưu.",
+  "@appCongViecDaDuocCapNhatBoi": {
+    "description": "Display copy from lib/core/network/api_error_mapper.dart"
+  },
+  "appThongTinWorkspaceVuaThayDoiVui": "Thông tin Workspace vừa thay đổi. Vui lòng làm mới trước khi lưu.",
+  "@appThongTinWorkspaceVuaThayDoiVui": {
+    "description": "Display copy from lib/core/network/api_error_mapper.dart"
+  },
+  "appBanNopReviewNayKhongConLa": "Bản nộp review này không còn là phiên bản hiện hành của task.",
+  "@appBanNopReviewNayKhongConLa": {
+    "description": "Display copy from lib/core/network/api_error_mapper.dart"
+  },
+  "appChuyenDoiTrangThaiCongViecKhong": "Chuyển đổi trạng thái công việc không hợp lệ theo quy trình (ví dụ task đang In Review hoặc Done cần mở lại trước khi chỉnh sửa).",
+  "@appChuyenDoiTrangThaiCongViecKhong": {
+    "description": "Display copy from lib/core/network/api_error_mapper.dart"
+  },
+  "appDinhDangTaiLieuMoTaDisnotedocument": "Định dạng tài liệu mô tả (DisNoteDocument) không tương thích hoặc không hợp lệ.",
+  "@appDinhDangTaiLieuMoTaDisnotedocument": {
+    "description": "Display copy from lib/core/network/api_error_mapper.dart"
+  },
+  "appDungLuongTaiLieuHoacTepDinh": "Dung lượng tài liệu hoặc tệp đính kèm vượt quá giới hạn cho phép.",
+  "@appDungLuongTaiLieuHoacTepDinh": {
+    "description": "Display copy from lib/core/network/api_error_mapper.dart"
+  },
+  "appChuaXacMinhDuocQuyenCaiDat": "Chưa xác minh được quyền cài đặt GitHub App cho Workspace này.",
+  "@appChuaXacMinhDuocQuyenCaiDat": {
+    "description": "Display copy from lib/core/network/api_error_mapper.dart"
+  },
+  "appBanThaoTacQuaNhanhVuiLong": "Bạn thao tác quá nhanh. Vui lòng thử lại{p0}.",
+  "@appBanThaoTacQuaNhanhVuiLong": {
+    "description": "Display copy from lib/core/network/api_error_mapper.dart",
+    "placeholders": {
+      "p0": {
+        "description": "wait"
+      }
+    }
+  },
+  "appKhongTimThayTaiNguyenHoacBan": "Không tìm thấy tài nguyên hoặc bạn không có quyền truy cập.",
+  "@appKhongTimThayTaiNguyenHoacBan": {
+    "description": "Display copy from lib/core/network/api_error_mapper.dart"
+  },
+  "appBanKhongCoQuyenThucHienThao": "Bạn không có quyền thực hiện thao tác này.",
+  "@appBanKhongCoQuyenThucHienThao": {
+    "description": "Display copy from lib/core/network/api_error_mapper.dart"
+  },
+  "appDichVuTamThoiGianDoanVui": "Dịch vụ tạm thời gián đoạn. Vui lòng thử lại sau giây lát.",
+  "@appDichVuTamThoiGianDoanVui": {
+    "description": "Display copy from lib/core/network/api_error_mapper.dart"
+  },
+  "appKhongTheHoanTatYeuCauVui": "Không thể hoàn tất yêu cầu. Vui lòng thử lại.",
+  "@appKhongTheHoanTatYeuCauVui": {
+    "description": "Display copy from lib/core/network/api_error_mapper.dart"
+  },
+  "appExcelJson": "Excel / JSON",
+  "@appExcelJson": {
+    "description": "Display copy from lib/core/platform/file_selection_gateway.dart"
+  },
+  "appDungLuongToiDa10Mb": "Dung lượng tối đa 10 MB.",
+  "@appDungLuongToiDa10Mb": {
+    "description": "Display copy from lib/core/platform/file_selection_gateway.dart"
+  },
+  "appImagesPngJpegWebp": "Images (PNG, JPEG, WEBP)",
+  "@appImagesPngJpegWebp": {
+    "description": "Display copy from lib/core/platform/file_selection_gateway.dart"
+  },
+  "appFirebaseChuaDuocCauHinhChoAndroid": "Firebase chưa được cấu hình cho Android.",
+  "@appFirebaseChuaDuocCauHinhChoAndroid": {
+    "description": "Display copy from lib/core/platform/google_sign_in_android.dart"
+  },
+  "appFirebaseChuaDuocKhoiTaoTrenMoi": "Firebase chưa được khởi tạo trên môi trường Web.",
+  "@appFirebaseChuaDuocKhoiTaoTrenMoi": {
+    "description": "Display copy from lib/core/platform/google_sign_in_web.dart"
+  },
+  "appSensitiveTokensMustNeverBeStoredIn": "Sensitive tokens must never be stored in preferences.",
+  "@appSensitiveTokensMustNeverBeStoredIn": {
+    "description": "Display copy from lib/core/storage/shared_preferences_store.dart"
+  },
+  "adminExpectedUserObjectFromPatchStatus": "Expected user object from PATCH status",
+  "@adminExpectedUserObjectFromPatchStatus": {
+    "description": "Display copy from lib/features/admin/data/data_sources/admin_remote_data_source.dart"
+  },
+  "adminMongoUserIdPhaiGomDung24": "Mongo User ID phải gồm đúng 24 ký tự thập lục phân (hex).",
+  "@adminMongoUserIdPhaiGomDung24": {
+    "description": "Display copy from lib/features/admin/presentation/views/user_admin_view.dart"
+  },
+  "adminQuanTriTaiKhoanHeThong": "Quản trị tài khoản hệ thống",
+  "@adminQuanTriTaiKhoanHeThong": {
+    "description": "Display copy from lib/features/admin/presentation/views/user_admin_view.dart"
+  },
+  "adminDanhRiengChoSystemAdminVaiTro": "Dành riêng cho System Admin. Vai trò Admin không cấp quyền truy cập trái phép vào nội dung riêng tư của các Workspace.",
+  "@adminDanhRiengChoSystemAdminVaiTro": {
+    "description": "Display copy from lib/features/admin/presentation/views/user_admin_view.dart"
+  },
+  "adminTrangThaiHopDongApiBackendEndpoint": "Trạng thái hợp đồng API Backend: Endpoint PATCH /admin/users/:userId/status đã hoạt động. Endpoint GET /admin/users (danh sách toàn hệ thống) hiện chưa được mở trên UsersController nên không giả lập danh sách.",
+  "@adminTrangThaiHopDongApiBackendEndpoint": {
+    "description": "Display copy from lib/features/admin/presentation/views/user_admin_view.dart"
+  },
+  "adminCapNhatTrangThaiNguoiDung": "Cập nhật trạng thái người dùng",
+  "@adminCapNhatTrangThaiNguoiDung": {
+    "description": "Display copy from lib/features/admin/presentation/views/user_admin_view.dart"
+  },
+  "adminMongoUserId24CharObjectid": "Mongo User ID (24-char ObjectId)",
+  "@adminMongoUserId24CharObjectid": {
+    "description": "Display copy from lib/features/admin/presentation/views/user_admin_view.dart"
+  },
+  "adminViDu674000000000000000000002": "Ví dụ: 674000000000000000000002",
+  "@adminViDu674000000000000000000002": {
+    "description": "Display copy from lib/features/admin/presentation/views/user_admin_view.dart"
+  },
+  "adminTrangThaiMoi": "Trạng thái mới",
+  "@adminTrangThaiMoi": {
+    "description": "Display copy from lib/features/admin/presentation/views/user_admin_view.dart"
+  },
+  "adminActiveHoatDong": "Active (Hoạt động)",
+  "@adminActiveHoatDong": {
+    "description": "Display copy from lib/features/admin/presentation/views/user_admin_view.dart"
+  },
+  "adminSuspendedTamNgung": "Suspended (Tạm ngưng)",
+  "@adminSuspendedTamNgung": {
+    "description": "Display copy from lib/features/admin/presentation/views/user_admin_view.dart"
+  },
+  "adminApDungTrangThai": "Áp dụng trạng thái",
+  "@adminApDungTrangThai": {
+    "description": "Display copy from lib/features/admin/presentation/views/user_admin_view.dart"
+  },
+  "adminDaCapNhat": "Đã cập nhật: {p0} ({p1})",
+  "@adminDaCapNhat": {
+    "description": "Display copy from lib/features/admin/presentation/views/user_admin_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "state.lastUpdatedUser!.displayName"
+      },
+      "p1": {
+        "description": "state.lastUpdatedUser!.email"
+      }
+    }
+  },
+  "assetsInvalidAssetPayload": "Invalid Asset payload.",
+  "@assetsInvalidAssetPayload": {
+    "description": "Display copy from lib/features/assets/data/repositories/asset_repository_impl.dart"
+  },
+  "assetsInvalidUploadIntentJson": "Invalid upload-intent JSON.",
+  "@assetsInvalidUploadIntentJson": {
+    "description": "Display copy from lib/features/assets/data/repositories/asset_repository_impl.dart"
+  },
+  "assetsMissingUploadIntentFields": "Missing upload-intent fields.",
+  "@assetsMissingUploadIntentFields": {
+    "description": "Display copy from lib/features/assets/data/repositories/asset_repository_impl.dart"
+  },
+  "assetsInvalidCompleteJson": "Invalid complete JSON.",
+  "@assetsInvalidCompleteJson": {
+    "description": "Display copy from lib/features/assets/data/repositories/asset_repository_impl.dart"
+  },
+  "assetsInvalidAssetsPage": "Invalid assets page.",
+  "@assetsInvalidAssetsPage": {
+    "description": "Display copy from lib/features/assets/data/repositories/asset_repository_impl.dart"
+  },
+  "assetsInvalidAssetsItems": "Invalid assets items.",
+  "@assetsInvalidAssetsItems": {
+    "description": "Display copy from lib/features/assets/data/repositories/asset_repository_impl.dart"
+  },
+  "assetsInvalidDownloadUrlJson": "Invalid download-url JSON.",
+  "@assetsInvalidDownloadUrlJson": {
+    "description": "Display copy from lib/features/assets/data/repositories/asset_repository_impl.dart"
+  },
+  "assetsMissingDownloadUrlFields": "Missing download-url fields.",
+  "@assetsMissingDownloadUrlFields": {
+    "description": "Display copy from lib/features/assets/data/repositories/asset_repository_impl.dart"
+  },
+  "assetsAnhTaiLenPhaiLonHon0": "Ảnh tải lên phải lớn hơn 0 B và không vượt quá 10 MB.",
+  "@assetsAnhTaiLenPhaiLonHon0": {
+    "description": "Display copy from lib/features/assets/domain/use_cases/upload_task_asset.dart"
+  },
+  "assetsDangTaiAnhDinhKem": "Đang tải ảnh đính kèm...",
+  "@assetsDangTaiAnhDinhKem": {
+    "description": "Display copy from lib/features/assets/presentation/widgets/upload_panel.dart"
+  },
+  "assetsKhongTaiDuocAnh": "Không tải được ảnh ({p0}): {p1}",
+  "@assetsKhongTaiDuocAnh": {
+    "description": "Display copy from lib/features/assets/presentation/widgets/upload_panel.dart",
+    "placeholders": {
+      "p0": {
+        "description": "widget.alt"
+      },
+      "p1": {
+        "description": "_failure!.message"
+      }
+    }
+  },
+  "assetsTaiLaiUrl": "Tải lại URL",
+  "@assetsTaiLaiUrl": {
+    "description": "Display copy from lib/features/assets/presentation/widgets/upload_panel.dart"
+  },
+  "assetsAnhR2DaXacThucAssetid": "Ảnh R2 đã xác thực: {p0} (assetId: {p1})",
+  "@assetsAnhR2DaXacThucAssetid": {
+    "description": "Display copy from lib/features/assets/presentation/widgets/upload_panel.dart",
+    "placeholders": {
+      "p0": {
+        "description": "widget.alt"
+      },
+      "p1": {
+        "description": "widget.assetId"
+      }
+    }
+  },
+  "assetsUrlAnhDaHetHan": "URL ảnh đã hết hạn ({p0}).",
+  "@assetsUrlAnhDaHetHan": {
+    "description": "Display copy from lib/features/assets/presentation/widgets/upload_panel.dart",
+    "placeholders": {
+      "p0": {
+        "description": "widget.alt"
+      }
+    }
+  },
+  "assetsLamMoiUrl": "Làm mới URL",
+  "@assetsLamMoiUrl": {
+    "description": "Display copy from lib/features/assets/presentation/widgets/upload_panel.dart"
+  },
+  "assetsTaiAnhLenR2": "Tải ảnh lên R2",
+  "@assetsTaiAnhLenR2": {
+    "description": "Display copy from lib/features/assets/presentation/widgets/upload_panel.dart"
+  },
+  "assetsDangXuLy": "Đang xử lý {p0} ({p1}%)...",
+  "@assetsDangXuLy": {
+    "description": "Display copy from lib/features/assets/presentation/widgets/upload_panel.dart",
+    "placeholders": {
+      "p0": {
+        "description": "uploadState.fileName ?? ''"
+      },
+      "p1": {
+        "description": "(uploadState.progress * 100).round()"
+      }
+    }
+  },
+  "assetsDaTaiLen": "✓ Đã tải lên: {p0} ({p1})",
+  "@assetsDaTaiLen": {
+    "description": "Display copy from lib/features/assets/presentation/widgets/upload_panel.dart",
+    "placeholders": {
+      "p0": {
+        "description": "uploadState.completedAsset!.fileName"
+      },
+      "p1": {
+        "description": "ProgressFormatter.byteSize(uploadState.completedAsset!.byteSize)"
+      }
+    }
+  },
+  "assetsThuHoanTatLaiComplete": "Thử hoàn tất lại (Complete)",
+  "@assetsThuHoanTatLaiComplete": {
+    "description": "Display copy from lib/features/assets/presentation/widgets/upload_panel.dart"
+  },
+  "authKhongNhanDuocThongTinNguoiDung": "Không nhận được thông tin người dùng từ Google.",
+  "@authKhongNhanDuocThongTinNguoiDung": {
+    "description": "Display copy from lib/features/auth/data/data_sources/firebase_auth_data_source.dart"
+  },
+  "authExpectedJsonObjectFromAuthBootstrap": "Expected JSON object from /auth/bootstrap",
+  "@authExpectedJsonObjectFromAuthBootstrap": {
+    "description": "Display copy from lib/features/auth/data/data_sources/planner_session_data_source.dart"
+  },
+  "authExpectedJsonObjectFromUsersMe": "Expected JSON object from /users/me",
+  "@authExpectedJsonObjectFromUsersMe": {
+    "description": "Display copy from lib/features/auth/data/data_sources/planner_session_data_source.dart"
+  },
+  "authInvalidSessionUserPayload": "Invalid session user payload.",
+  "@authInvalidSessionUserPayload": {
+    "description": "Display copy from lib/features/auth/data/dtos/session_user_dto.dart"
+  },
+  "authBanDaDongCuaSoDangNhap": "Bạn đã đóng cửa sổ đăng nhập Google.",
+  "@authBanDaDongCuaSoDangNhap": {
+    "description": "Display copy from lib/features/auth/data/repositories/auth_repository_impl.dart"
+  },
+  "authDangNhapGoogleKhongThanhCong": "Đăng nhập Google không thành công.",
+  "@authDangNhapGoogleKhongThanhCong": {
+    "description": "Display copy from lib/features/auth/data/repositories/auth_repository_impl.dart"
+  },
+  "authUnknownUserRole": "Unknown user role: {p0}",
+  "@authUnknownUserRole": {
+    "description": "Display copy from lib/features/auth/domain/entities/planner_session.dart",
+    "placeholders": {
+      "p0": {
+        "description": "value"
+      }
+    }
+  },
+  "authUnknownUserStatus": "Unknown user status: {p0}",
+  "@authUnknownUserStatus": {
+    "description": "Display copy from lib/features/auth/domain/entities/planner_session.dart",
+    "placeholders": {
+      "p0": {
+        "description": "value"
+      }
+    }
+  },
+  "authBanCanDangNhapBangGoogleDe": "Bạn cần đăng nhập bằng Google để tiếp tục.",
+  "@authBanCanDangNhapBangGoogleDe": {
+    "description": "Display copy from lib/features/auth/domain/use_cases/bootstrap_session.dart"
+  },
+  "authTaiKhoanDangTamNgung": "Tài khoản đang tạm ngưng",
+  "@authTaiKhoanDangTamNgung": {
+    "description": "Display copy from lib/features/auth/presentation/views/auth_gate_view.dart"
+  },
+  "authTaiKhoanGoogleCuaBanDaBi": "Tài khoản Google của bạn đã bị tạm khóa bởi quản trị viên hệ thống. Mọi dữ liệu workspace cục bộ đã được dọn sạch.",
+  "@authTaiKhoanGoogleCuaBanDaBi": {
+    "description": "Display copy from lib/features/auth/presentation/views/auth_gate_view.dart"
+  },
+  "authDangXuatTaiKhoan": "Đăng xuất tài khoản",
+  "@authDangXuatTaiKhoan": {
+    "description": "Display copy from lib/features/auth/presentation/views/auth_gate_view.dart"
+  },
+  "authChuaTheKetNoiMayChuPlanner": "Chưa thể kết nối máy chủ Planner",
+  "@authChuaTheKetNoiMayChuPlanner": {
+    "description": "Display copy from lib/features/auth/presentation/views/auth_gate_view.dart"
+  },
+  "authPhienGoogleVanHopLeNhungChua": "Phiên Google vẫn hợp lệ nhưng chưa thể khởi tạo phiên làm việc với backend (/auth/bootstrap).",
+  "@authPhienGoogleVanHopLeNhungChua": {
+    "description": "Display copy from lib/features/auth/presentation/views/auth_gate_view.dart"
+  },
+  "authThuKetNoiLai": "Thử kết nối lại",
+  "@authThuKetNoiLai": {
+    "description": "Display copy from lib/features/auth/presentation/views/auth_gate_view.dart"
+  },
+  "authCongViecRoRangCaNhomCung": "Công việc rõ ràng.\nCả nhóm cùng tiến.",
+  "@authCongViecRoRangCaNhomCung": {
+    "description": "Display copy from lib/features/auth/presentation/views/login_view.dart"
+  },
+  "authMotNoiDeLapKeHoachTheo": "Một nơi để lập kế hoạch, theo dõi tiến độ và hoàn thành công việc cùng nhau.",
+  "@authMotNoiDeLapKeHoachTheo": {
+    "description": "Display copy from lib/features/auth/presentation/views/login_view.dart"
+  },
+  "authQuaHan09122026": "Quá hạn · 09/12/2026",
+  "@authQuaHan09122026": {
+    "description": "Display copy from lib/features/auth/presentation/views/login_view.dart"
+  },
+  "authAuthenticationBackend": "Authentication · backend",
+  "@authAuthenticationBackend": {
+    "description": "Display copy from lib/features/auth/presentation/views/login_view.dart"
+  },
+  "authAuthenticationBackendApi": "Authentication · backend · api",
+  "@authAuthenticationBackendApi": {
+    "description": "Display copy from lib/features/auth/presentation/views/login_view.dart"
+  },
+  "authBoardListCalendarGantt": "Board · List · Calendar · Gantt",
+  "@authBoardListCalendarGantt": {
+    "description": "Display copy from lib/features/auth/presentation/views/login_view.dart"
+  },
+  "authChaoMungDenPlanner": "Chào mừng đến Planner",
+  "@authChaoMungDenPlanner": {
+    "description": "Display copy from lib/features/auth/presentation/views/login_view.dart"
+  },
+  "authDangNhapDeTiepTucCongViec": "Đăng nhập để tiếp tục công việc của bạn.",
+  "@authDangNhapDeTiepTucCongViec": {
+    "description": "Display copy from lib/features/auth/presentation/views/login_view.dart"
+  },
+  "authDangDangNhap": "Đang đăng nhập…",
+  "@authDangDangNhap": {
+    "description": "Display copy from lib/features/auth/presentation/views/login_view.dart"
+  },
+  "authTiepTucVoiGoogle": "Tiếp tục với Google",
+  "@authTiepTucVoiGoogle": {
+    "description": "Display copy from lib/features/auth/presentation/views/login_view.dart"
+  },
+  "authSuDungTaiKhoanGoogleDeDang": "Sử dụng tài khoản Google để đăng nhập hoặc tham gia lần đầu.",
+  "@authSuDungTaiKhoanGoogleDeDang": {
+    "description": "Display copy from lib/features/auth/presentation/views/login_view.dart"
+  },
+  "authXemTruocGiaoDienMauDemoMode": "Xem trước giao diện mẫu (Demo Mode)",
+  "@authXemTruocGiaoDienMauDemoMode": {
+    "description": "Display copy from lib/features/auth/presentation/views/login_view.dart"
+  },
+  "authLapKeHoachTheoDoiTienDo": "Lập kế hoạch, theo dõi tiến độ và hoàn thành công việc trong một không gian chung.",
+  "@authLapKeHoachTheoDoiTienDo": {
+    "description": "Display copy from lib/features/auth/presentation/views/welcome_view.dart"
+  },
+  "authBatDau": "Bắt đầu",
+  "@authBatDau": {
+    "description": "Display copy from lib/features/auth/presentation/views/welcome_view.dart"
+  },
+  "authToiDaCoTaiKhoan": "Tôi đã có tài khoản",
+  "@authToiDaCoTaiKhoan": {
+    "description": "Display copy from lib/features/auth/presentation/views/welcome_view.dart"
+  },
+  "authDangNhapDuyNhatBangTaiKhoan": "Đăng nhập duy nhất bằng tài khoản Google.",
+  "@authDangNhapDuyNhatBangTaiKhoan": {
+    "description": "Display copy from lib/features/auth/presentation/views/welcome_view.dart"
+  },
+  "authMotNoiChoMoiCongViec": "Một nơi cho mọi công việc",
+  "@authMotNoiChoMoiCongViec": {
+    "description": "Display copy from lib/features/auth/presentation/views/welcome_view.dart"
+  },
+  "statusTodo": "To Do",
+  "@statusTodo": {
+    "description": "Display copy from lib/features/auth/presentation/views/welcome_view.dart"
+  },
+  "authLenKeHoachChoTuanMoi": "Lên kế hoạch cho tuần mới",
+  "@authLenKeHoachChoTuanMoi": {
+    "description": "Display copy from lib/features/auth/presentation/views/welcome_view.dart"
+  },
+  "statusInProgress": "In Progress",
+  "@statusInProgress": {
+    "description": "Display copy from lib/features/auth/presentation/views/welcome_view.dart"
+  },
+  "authCungNhomHoanThienYTuong": "Cùng nhóm hoàn thiện ý tưởng",
+  "@authCungNhomHoanThienYTuong": {
+    "description": "Display copy from lib/features/auth/presentation/views/welcome_view.dart"
+  },
+  "statusDone": "Done",
+  "@statusDone": {
+    "description": "Display copy from lib/features/auth/presentation/views/welcome_view.dart"
+  },
+  "authHoanThanhVaChiaSeKetQua": "Hoàn thành và chia sẻ kết quả",
+  "@authHoanThanhVaChiaSeKetQua": {
+    "description": "Display copy from lib/features/auth/presentation/views/welcome_view.dart"
+  },
+  "githubIntegrationsInvalidConnectedrepositoryPayload": "Invalid ConnectedRepository payload.",
+  "@githubIntegrationsInvalidConnectedrepositoryPayload": {
+    "description": "Display copy from lib/features/github_integrations/data/data_sources/github_integration_remote_data_source.dart"
+  },
+  "githubIntegrationsExpectedListOfConnectedrepository": "Expected list of ConnectedRepository.",
+  "@githubIntegrationsExpectedListOfConnectedrepository": {
+    "description": "Display copy from lib/features/github_integrations/data/data_sources/github_integration_remote_data_source.dart"
+  },
+  "githubIntegrationsInvalidInstallationLinkResponse": "Invalid installation-link response.",
+  "@githubIntegrationsInvalidInstallationLinkResponse": {
+    "description": "Display copy from lib/features/github_integrations/data/data_sources/github_integration_remote_data_source.dart"
+  },
+  "githubIntegrationsMissingFieldsInInstallationLink": "Missing fields in installation-link.",
+  "@githubIntegrationsMissingFieldsInInstallationLink": {
+    "description": "Display copy from lib/features/github_integrations/data/data_sources/github_integration_remote_data_source.dart"
+  },
+  "githubIntegrationsInvalidGithubSetupResponse": "Invalid /github/setup response.",
+  "@githubIntegrationsInvalidGithubSetupResponse": {
+    "description": "Display copy from lib/features/github_integrations/data/data_sources/github_integration_remote_data_source.dart"
+  },
+  "githubIntegrationsMissingWorkspaceidInSetupResponse": "Missing workspaceId in setup response.",
+  "@githubIntegrationsMissingWorkspaceidInSetupResponse": {
+    "description": "Display copy from lib/features/github_integrations/data/data_sources/github_integration_remote_data_source.dart"
+  },
+  "githubIntegrationsThieuThamSoStateHoacInstallationidTu": "Thiếu tham số state hoặc installationId từ GitHub callback.",
+  "@githubIntegrationsThieuThamSoStateHoacInstallationidTu": {
+    "description": "Display copy from lib/features/github_integrations/domain/use_cases/complete_installation.dart"
+  },
+  "githubIntegrationsDangXacMinhQuyenCaiDatGithub": "Đang xác minh quyền cài đặt GitHub App với máy chủ...",
+  "@githubIntegrationsDangXacMinhQuyenCaiDatGithub": {
+    "description": "Display copy from lib/features/github_integrations/presentation/views/github_callback_view.dart"
+  },
+  "githubIntegrationsKhongTheHoanTatLienKetGithub": "Không thể hoàn tất liên kết GitHub",
+  "@githubIntegrationsKhongTheHoanTatLienKetGithub": {
+    "description": "Display copy from lib/features/github_integrations/presentation/views/github_callback_view.dart"
+  },
+  "githubIntegrationsDaXacThucGithubApp": "Đã xác thực GitHub App!",
+  "@githubIntegrationsDaXacThucGithubApp": {
+    "description": "Display copy from lib/features/github_integrations/presentation/views/github_callback_view.dart"
+  },
+  "githubIntegrationsPhienCaiDatDaDuocXacNhan": "Phiên cài đặt đã được xác nhận. Bạn có thể chọn các kho mã nguồn (repositories) để gắn vào Workspace.",
+  "@githubIntegrationsPhienCaiDatDaDuocXacNhan": {
+    "description": "Display copy from lib/features/github_integrations/presentation/views/github_callback_view.dart"
+  },
+  "githubIntegrationsMoQuanLyGithubRepositories": "Mở quản lý GitHub Repositories",
+  "@githubIntegrationsMoQuanLyGithubRepositories": {
+    "description": "Display copy from lib/features/github_integrations/presentation/views/github_callback_view.dart"
+  },
+  "graphExpectedWorkspacegraphJsonObject": "Expected WorkspaceGraph JSON object.",
+  "@graphExpectedWorkspacegraphJsonObject": {
+    "description": "Display copy from lib/features/graph/data/data_sources/graph_remote_data_source.dart"
+  },
+  "graphSoDoLienKet": "Sơ đồ liên kết · {p0}",
+  "@graphSoDoLienKet": {
+    "description": "Display copy from lib/features/graph/presentation/views/workspace_graph_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "workspaceName"
+      }
+    }
+  },
+  "graphSoDoLienKetCongViec": "Sơ đồ liên kết công việc",
+  "@graphSoDoLienKetCongViec": {
+    "description": "Display copy from lib/features/graph/presentation/views/workspace_graph_view.dart"
+  },
+  "graphChuDe": "Chủ đề",
+  "@graphChuDe": {
+    "description": "Display copy from lib/features/graph/presentation/views/workspace_graph_view.dart"
+  },
+  "graphCongViec": "Công việc",
+  "@graphCongViec": {
+    "description": "Display copy from lib/features/graph/presentation/views/workspace_graph_view.dart"
+  },
+  "graphThanhVien": "Thành viên",
+  "@graphThanhVien": {
+    "description": "Display copy from lib/features/graph/presentation/views/workspace_graph_view.dart"
+  },
+  "graphQuaHan": "Quá hạn",
+  "@graphQuaHan": {
+    "description": "Display copy from lib/features/graph/presentation/views/workspace_graph_view.dart"
+  },
+  "graphTimTopicTaskThanhVien": "Tìm topic, task, thành viên...",
+  "@graphTimTopicTaskThanhVien": {
+    "description": "Display copy from lib/features/graph/presentation/views/workspace_graph_view.dart"
+  },
+  "graphTatCa": "Tất cả",
+  "@graphTatCa": {
+    "description": "Display copy from lib/features/graph/presentation/views/workspace_graph_view.dart"
+  },
+  "graphDangLam": "Đang làm",
+  "@graphDangLam": {
+    "description": "Display copy from lib/features/graph/presentation/views/workspace_graph_view.dart"
+  },
+  "graphChoDuyet": "Chờ duyệt",
+  "@graphChoDuyet": {
+    "description": "Display copy from lib/features/graph/presentation/views/workspace_graph_view.dart"
+  },
+  "graphHoanTat": "Hoàn tất",
+  "@graphHoanTat": {
+    "description": "Display copy from lib/features/graph/presentation/views/workspace_graph_view.dart"
+  },
+  "graphTaiLaiDuLieuDoThi": "Tải lại dữ liệu đồ thị",
+  "@graphTaiLaiDuLieuDoThi": {
+    "description": "Display copy from lib/features/graph/presentation/views/workspace_graph_view.dart"
+  },
+  "graphChuDeTopics": "CHỦ ĐỀ (TOPICS)",
+  "@graphChuDeTopics": {
+    "description": "Display copy from lib/features/graph/presentation/views/workspace_graph_view.dart"
+  },
+  "graphCongViecTasks": "CÔNG VIỆC (TASKS)",
+  "@graphCongViecTasks": {
+    "description": "Display copy from lib/features/graph/presentation/views/workspace_graph_view.dart"
+  },
+  "graphThanhVienMembers": "THÀNH VIÊN (MEMBERS)",
+  "@graphThanhVienMembers": {
+    "description": "Display copy from lib/features/graph/presentation/views/workspace_graph_view.dart"
+  },
+  "graphThuNho": "Thu nhỏ (-)",
+  "@graphThuNho": {
+    "description": "Display copy from lib/features/graph/presentation/views/workspace_graph_view.dart"
+  },
+  "formatPercent": "{p0}%",
+  "@formatPercent": {
+    "description": "Display copy from lib/features/graph/presentation/views/workspace_graph_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "percent"
+      }
+    }
+  },
+  "graphPhongTo": "Phóng to (+)",
+  "@graphPhongTo": {
+    "description": "Display copy from lib/features/graph/presentation/views/workspace_graph_view.dart"
+  },
+  "graphVuaKhungHinh0": "Vừa khung hình (0)",
+  "@graphVuaKhungHinh0": {
+    "description": "Display copy from lib/features/graph/presentation/views/workspace_graph_view.dart"
+  },
+  "graphFitView": "Fit view",
+  "@graphFitView": {
+    "description": "Display copy from lib/features/graph/presentation/views/workspace_graph_view.dart"
+  },
+  "graphDatLai100": "Đặt lại 100%",
+  "@graphDatLai100": {
+    "description": "Display copy from lib/features/graph/presentation/views/workspace_graph_view.dart"
+  },
+  "graphReset": "Reset",
+  "@graphReset": {
+    "description": "Display copy from lib/features/graph/presentation/views/workspace_graph_view.dart"
+  },
+  "graphDongEsc": "Đóng (Esc)",
+  "@graphDongEsc": {
+    "description": "Display copy from lib/features/graph/presentation/widgets/graph_inspector_panel.dart"
+  },
+  "graphLienKetTrucTiep": "LIÊN KẾT TRỰC TIẾP ({p0})",
+  "@graphLienKetTrucTiep": {
+    "description": "Display copy from lib/features/graph/presentation/widgets/graph_inspector_panel.dart",
+    "placeholders": {
+      "p0": {
+        "description": "connectedNodes.length"
+      }
+    }
+  },
+  "graphKhongCoLienKetNaoTrongBo": "Không có liên kết nào trong bộ lọc hiện tại.",
+  "@graphKhongCoLienKetNaoTrongBo": {
+    "description": "Display copy from lib/features/graph/presentation/widgets/graph_inspector_panel.dart"
+  },
+  "graphMoChiTietCongViec": "Mở chi tiết công việc",
+  "@graphMoChiTietCongViec": {
+    "description": "Display copy from lib/features/graph/presentation/widgets/graph_inspector_panel.dart"
+  },
+  "graphXemTrongKanbanBoard": "Xem trong Kanban Board",
+  "@graphXemTrongKanbanBoard": {
+    "description": "Display copy from lib/features/graph/presentation/widgets/graph_inspector_panel.dart"
+  },
+  "graphChuDeTopic": "Chủ đề (Topic)",
+  "@graphChuDeTopic": {
+    "description": "Display copy from lib/features/graph/presentation/widgets/graph_inspector_panel.dart"
+  },
+  "graphCongViecTask": "Công việc (Task)",
+  "@graphCongViecTask": {
+    "description": "Display copy from lib/features/graph/presentation/widgets/graph_inspector_panel.dart"
+  },
+  "graphTienDo": "Tiến độ",
+  "@graphTienDo": {
+    "description": "Display copy from lib/features/graph/presentation/widgets/graph_inspector_panel.dart"
+  },
+  "graphSoCongViec": "Số công việc",
+  "@graphSoCongViec": {
+    "description": "Display copy from lib/features/graph/presentation/widgets/graph_inspector_panel.dart"
+  },
+  "graphTrangThai": "Trạng thái",
+  "@graphTrangThai": {
+    "description": "Display copy from lib/features/graph/presentation/widgets/graph_inspector_panel.dart"
+  },
+  "graphHanChot": "Hạn chót",
+  "@graphHanChot": {
+    "description": "Display copy from lib/features/graph/presentation/widgets/graph_inspector_panel.dart"
+  },
+  "graphQuaHan2": "{p0} (Quá hạn)",
+  "@graphQuaHan2": {
+    "description": "Display copy from lib/features/graph/presentation/widgets/graph_inspector_panel.dart",
+    "placeholders": {
+      "p0": {
+        "description": "formatted"
+      }
+    }
+  },
+  "graphDangThucHien": "Đang thực hiện",
+  "@graphDangThucHien": {
+    "description": "Display copy from lib/features/graph/presentation/widgets/graph_inspector_panel.dart"
+  },
+  "graphTopic": "TOPIC",
+  "@graphTopic": {
+    "description": "Display copy from lib/features/graph/presentation/widgets/graph_node_card.dart"
+  },
+  "graphTask": "TASK",
+  "@graphTask": {
+    "description": "Display copy from lib/features/graph/presentation/widgets/graph_node_card.dart"
+  },
+  "graphCongViec2": "{p0} công việc",
+  "@graphCongViec2": {
+    "description": "Display copy from lib/features/graph/presentation/widgets/graph_node_card.dart",
+    "placeholders": {
+      "p0": {
+        "description": "taskCount"
+      }
+    }
+  },
+  "graphChuDeDangLam": "Chủ đề / Đang làm",
+  "@graphChuDeDangLam": {
+    "description": "Display copy from lib/features/graph/presentation/widgets/graph_state_views.dart"
+  },
+  "graphThuocGiaoCho": "Thuộc / Giao cho",
+  "@graphThuocGiaoCho": {
+    "description": "Display copy from lib/features/graph/presentation/widgets/graph_state_views.dart"
+  },
+  "graphNhacToiMention": "Nhắc tới (@mention)",
+  "@graphNhacToiMention": {
+    "description": "Display copy from lib/features/graph/presentation/widgets/graph_state_views.dart"
+  },
+  "graphKhongTimThayLienKetPhuHop": "Không tìm thấy liên kết phù hợp",
+  "@graphKhongTimThayLienKetPhuHop": {
+    "description": "Display copy from lib/features/graph/presentation/widgets/graph_state_views.dart"
+  },
+  "graphChuaCoDuLieuDoThiCong": "Chưa có dữ liệu đồ thị công việc",
+  "@graphChuaCoDuLieuDoThiCong": {
+    "description": "Display copy from lib/features/graph/presentation/widgets/graph_state_views.dart"
+  },
+  "graphThuDoiTuKhoaTimKiemHoac": "Thử đổi từ khoá tìm kiếm hoặc xoá bộ lọc trạng thái để xem toàn bộ sơ đồ.",
+  "@graphThuDoiTuKhoaTimKiemHoac": {
+    "description": "Display copy from lib/features/graph/presentation/widgets/graph_state_views.dart"
+  },
+  "graphHayTaoChuDeVaCongViec": "Hãy tạo chủ đề và công việc đầu tiên để hệ thống tự động dựng sơ đồ liên kết.",
+  "@graphHayTaoChuDeVaCongViec": {
+    "description": "Display copy from lib/features/graph/presentation/widgets/graph_state_views.dart"
+  },
+  "graphXoaBoLoc": "Xoá bộ lọc",
+  "@graphXoaBoLoc": {
+    "description": "Display copy from lib/features/graph/presentation/widgets/graph_state_views.dart"
+  },
+  "graphTaoCongViecDauTien": "Tạo công việc đầu tiên",
+  "@graphTaoCongViecDauTien": {
+    "description": "Display copy from lib/features/graph/presentation/widgets/graph_state_views.dart"
+  },
+  "graphKhongTheTaiSoDoWorkspace": "Không thể tải sơ đồ Workspace",
+  "@graphKhongTheTaiSoDoWorkspace": {
+    "description": "Display copy from lib/features/graph/presentation/widgets/graph_state_views.dart"
+  },
+  "profileExpectedObjectFromGetUsersMe": "Expected object from GET /users/me",
+  "@profileExpectedObjectFromGetUsersMe": {
+    "description": "Display copy from lib/features/profile/data/data_sources/profile_remote_data_source.dart"
+  },
+  "profileExpectedObjectFromPatchUsersMe": "Expected object from PATCH /users/me",
+  "@profileExpectedObjectFromPatchUsersMe": {
+    "description": "Display copy from lib/features/profile/data/data_sources/profile_remote_data_source.dart"
+  },
+  "profileTenHienThiPhaiTu1Den": "Tên hiển thị phải từ 1 đến 100 ký tự.",
+  "@profileTenHienThiPhaiTu1Den": {
+    "description": "Display copy from lib/features/profile/presentation/view_models/profile_view_model.dart"
+  },
+  "profileDaLuuTenHienThiMoi": "Đã lưu tên hiển thị mới.",
+  "@profileDaLuuTenHienThiMoi": {
+    "description": "Display copy from lib/features/profile/presentation/view_models/profile_view_model.dart"
+  },
+  "profileTenHienThi": "Tên hiển thị *",
+  "@profileTenHienThi": {
+    "description": "Display copy from lib/features/profile/presentation/views/profile_view.dart"
+  },
+  "profileDangNhapBangGoogle": "Đăng nhập bằng Google",
+  "@profileDangNhapBangGoogle": {
+    "description": "Display copy from lib/features/profile/presentation/views/profile_view.dart"
+  },
+  "profileEmailVaAnhDaiDienDuocDong": "Email và ảnh đại diện được đồng bộ từ Google.",
+  "@profileEmailVaAnhDaiDienDuocDong": {
+    "description": "Display copy from lib/features/profile/presentation/views/profile_view.dart"
+  },
+  "profileLuuHoSo": "Lưu hồ sơ",
+  "@profileLuuHoSo": {
+    "description": "Display copy from lib/features/profile/presentation/views/profile_view.dart"
+  },
+  "profileCongViecCuaToi": "Công việc của tôi",
+  "@profileCongViecCuaToi": {
+    "description": "Display copy from lib/features/profile/presentation/views/profile_view.dart"
+  },
+  "profileDoiWorkspace": "Đổi workspace",
+  "@profileDoiWorkspace": {
+    "description": "Display copy from lib/features/profile/presentation/views/profile_view.dart"
+  },
+  "profileDangXuat": "Đăng xuất?",
+  "@profileDangXuat": {
+    "description": "Display copy from lib/features/profile/presentation/views/profile_view.dart"
+  },
+  "commonOwner": "Owner",
+  "@commonOwner": {
+    "description": "Display copy from lib/features/profile/presentation/views/profile_view.dart"
+  },
+  "commonMember": "Member",
+  "@commonMember": {
+    "description": "Display copy from lib/features/profile/presentation/views/profile_view.dart"
+  },
+  "profileCongViecDangTheoDoi": "Công việc đang theo dõi",
+  "@profileCongViecDangTheoDoi": {
+    "description": "Display copy from lib/features/profile/presentation/views/profile_view.dart"
+  },
+  "profileTaskDuocGiaoTaskQuaHan": "{p0} task được giao · {p1} task quá hạn",
+  "@profileTaskDuocGiaoTaskQuaHan": {
+    "description": "Display copy from lib/features/profile/presentation/views/profile_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "tasks.length"
+      },
+      "p1": {
+        "description": "tasks.where((t) => t.isOverdueAt(DateTime.now().toUtc())).length"
+      }
+    }
+  },
+  "profileXemMyTasks": "Xem My tasks",
+  "@profileXemMyTasks": {
+    "description": "Display copy from lib/features/profile/presentation/views/profile_view.dart"
+  },
+  "profileQuanLyPhienDangNhap": "Quản lý phiên đăng nhập",
+  "@profileQuanLyPhienDangNhap": {
+    "description": "Display copy from lib/features/profile/presentation/views/profile_view.dart"
+  },
+  "profileDangXuatTrenTatCaThietBi": "Đăng xuất trên tất cả thiết bị",
+  "@profileDangXuatTrenTatCaThietBi": {
+    "description": "Display copy from lib/features/profile/presentation/views/profile_view.dart"
+  },
+  "profileDangXuatMoiThietBi": "Đăng xuất mọi thiết bị?",
+  "@profileDangXuatMoiThietBi": {
+    "description": "Display copy from lib/features/profile/presentation/views/profile_view.dart"
+  },
+  "profileCacThietBiCanDangNhapLai": "Các thiết bị cần đăng nhập lại để tiếp tục.",
+  "@profileCacThietBiCanDangNhapLai": {
+    "description": "Display copy from lib/features/profile/presentation/views/profile_view.dart"
+  },
+  "taskReviewsMissingAssetidInImageEvidence": "Missing assetId in image evidence.",
+  "@taskReviewsMissingAssetidInImageEvidence": {
+    "description": "Display copy from lib/features/task_reviews/data/dtos/evidence_dto.dart"
+  },
+  "taskReviewsMissingUrlInLinkEvidence": "Missing url in link evidence.",
+  "@taskReviewsMissingUrlInLinkEvidence": {
+    "description": "Display copy from lib/features/task_reviews/data/dtos/evidence_dto.dart"
+  },
+  "taskReviewsInvalidPullRequestEvidence": "Invalid pull_request evidence.",
+  "@taskReviewsInvalidPullRequestEvidence": {
+    "description": "Display copy from lib/features/task_reviews/data/dtos/evidence_dto.dart"
+  },
+  "taskReviewsInvalidPullRequestGithubMetadata": "Invalid pull_request github metadata.",
+  "@taskReviewsInvalidPullRequestGithubMetadata": {
+    "description": "Display copy from lib/features/task_reviews/data/dtos/evidence_dto.dart"
+  },
+  "taskReviewsInvalidSnapshotDescription": "Invalid snapshot description.",
+  "@taskReviewsInvalidSnapshotDescription": {
+    "description": "Display copy from lib/features/task_reviews/data/dtos/evidence_dto.dart"
+  },
+  "taskReviewsInvalidTaskreviewPayload": "Invalid TaskReview payload.",
+  "@taskReviewsInvalidTaskreviewPayload": {
+    "description": "Display copy from lib/features/task_reviews/data/dtos/evidence_dto.dart"
+  },
+  "taskReviewsExpectedJsonObject": "Expected JSON object.",
+  "@taskReviewsExpectedJsonObject": {
+    "description": "Display copy from lib/features/task_reviews/data/repositories/task_review_repository_impl.dart"
+  },
+  "taskReviewsExpectedReviewsItemsList": "Expected reviews items list.",
+  "@taskReviewsExpectedReviewsItemsList": {
+    "description": "Display copy from lib/features/task_reviews/data/repositories/task_review_repository_impl.dart"
+  },
+  "taskReviewsUnknownEvidenceType": "Unknown evidence type: {p0}",
+  "@taskReviewsUnknownEvidenceType": {
+    "description": "Display copy from lib/features/task_reviews/domain/entities/evidence.dart",
+    "placeholders": {
+      "p0": {
+        "description": "raw"
+      }
+    }
+  },
+  "taskReviewsNhanXet": "Nhận xét",
+  "@taskReviewsNhanXet": {
+    "description": "Display copy from lib/features/task_reviews/domain/entities/submission_snapshot.dart"
+  },
+  "taskReviewsPheDuyetHoanThanh": "Phê duyệt (Hoàn thành)",
+  "@taskReviewsPheDuyetHoanThanh": {
+    "description": "Display copy from lib/features/task_reviews/domain/entities/submission_snapshot.dart"
+  },
+  "taskReviewsYeuCauChinhSua": "Yêu cầu chỉnh sửa",
+  "@taskReviewsYeuCauChinhSua": {
+    "description": "Display copy from lib/features/task_reviews/domain/entities/submission_snapshot.dart"
+  },
+  "taskReviewsUnknownReviewVerdict": "Unknown review verdict: {p0}",
+  "@taskReviewsUnknownReviewVerdict": {
+    "description": "Display copy from lib/features/task_reviews/domain/entities/submission_snapshot.dart",
+    "placeholders": {
+      "p0": {
+        "description": "raw"
+      }
+    }
+  },
+  "taskReviewsVuiLongNhapTomTatNoiDung": "Vui lòng nhập tóm tắt nội dung nộp bài.",
+  "@taskReviewsVuiLongNhapTomTatNoiDung": {
+    "description": "Display copy from lib/features/task_reviews/domain/use_cases/submit_task.dart"
+  },
+  "taskReviewsVuiLongDinhKemItNhat1": "Vui lòng đính kèm ít nhất 1 bằng chứng (GitHub PR, liên kết HTTPS hoặc ảnh kết quả).",
+  "@taskReviewsVuiLongDinhKemItNhat1": {
+    "description": "Display copy from lib/features/task_reviews/domain/use_cases/submit_task.dart"
+  },
+  "taskReviewsVuiLongNhapNhanXetDanhGia": "Vui lòng nhập nhận xét đánh giá cho lần review này.",
+  "@taskReviewsVuiLongNhapNhanXetDanhGia": {
+    "description": "Display copy from lib/features/task_reviews/presentation/views/submission_review_view.dart"
+  },
+  "taskReviewsDaGhiNhanKetQuaReview": "Đã ghi nhận kết quả review: {p0}",
+  "@taskReviewsDaGhiNhanKetQuaReview": {
+    "description": "Display copy from lib/features/task_reviews/presentation/views/submission_review_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "verdict.label"
+      }
+    }
+  },
+  "taskReviewsTraTaskVeInProgressVaGhi": "Trả task về In Progress và ghi rõ phần cần hoàn thiện.",
+  "@taskReviewsTraTaskVeInProgressVaGhi": {
+    "description": "Display copy from lib/features/task_reviews/presentation/views/submission_review_view.dart"
+  },
+  "taskReviewsTienDoSauKhiTraVe0": "Tiến độ sau khi trả về (0–99%)",
+  "@taskReviewsTienDoSauKhiTraVe0": {
+    "description": "Display copy from lib/features/task_reviews/presentation/views/submission_review_view.dart"
+  },
+  "taskReviewsLyDoGhiChu": "Lý do / Ghi chú *",
+  "@taskReviewsLyDoGhiChu": {
+    "description": "Display copy from lib/features/task_reviews/presentation/views/submission_review_view.dart"
+  },
+  "commonCancel": "Hủy",
+  "@commonCancel": {
+    "description": "Display copy from lib/features/task_reviews/presentation/views/submission_review_view.dart"
+  },
+  "taskReviewsYeuCauSua": "Yêu cầu sửa",
+  "@taskReviewsYeuCauSua": {
+    "description": "Display copy from lib/features/task_reviews/presentation/views/submission_review_view.dart"
+  },
+  "taskReviewsNhapTienDo099VaLy": "Nhập tiến độ 0–99% và lý do yêu cầu sửa.",
+  "@taskReviewsNhapTienDo099VaLy": {
+    "description": "Display copy from lib/features/task_reviews/presentation/views/submission_review_view.dart"
+  },
+  "taskReviewsDangTaiBanNop": "Đang tải bản nộp...",
+  "@taskReviewsDangTaiBanNop": {
+    "description": "Display copy from lib/features/task_reviews/presentation/views/submission_review_view.dart"
+  },
+  "taskReviewsVeChiTietTask": "Về chi tiết task",
+  "@taskReviewsVeChiTietTask": {
+    "description": "Display copy from lib/features/task_reviews/presentation/views/submission_review_view.dart"
+  },
+  "taskReviewsNguoiThucHien": "Người thực hiện · {p0}",
+  "@taskReviewsNguoiThucHien": {
+    "description": "Display copy from lib/features/task_reviews/presentation/views/submission_review_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "snapshot?.assigneeIds.map(name).join(\", \") ?? \"—\""
+      }
+    }
+  },
+  "taskReviewsDeadline": "Deadline · {p0}",
+  "@taskReviewsDeadline": {
+    "description": "Display copy from lib/features/task_reviews/presentation/views/submission_review_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "DateTimeFormatter.dayMonthYear(task.dueAt)"
+      }
+    }
+  },
+  "taskReviewsMoTa": "Mô tả",
+  "@taskReviewsMoTa": {
+    "description": "Display copy from lib/features/task_reviews/presentation/views/submission_review_view.dart"
+  },
+  "taskReviewsTienDo": "Tiến độ · {p0}%",
+  "@taskReviewsTienDo": {
+    "description": "Display copy from lib/features/task_reviews/presentation/views/submission_review_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "update.progress"
+      }
+    }
+  },
+  "taskReviewsMinhChung": "Minh chứng",
+  "@taskReviewsMinhChung": {
+    "description": "Display copy from lib/features/task_reviews/presentation/views/submission_review_view.dart"
+  },
+  "taskReviewsKhongCoMinhChungTrongBanNop": "Không có minh chứng trong bản nộp này.",
+  "@taskReviewsKhongCoMinhChungTrongBanNop": {
+    "description": "Display copy from lib/features/task_reviews/presentation/views/submission_review_view.dart"
+  },
+  "formatSeparatedPair": "{p0} · {p1}",
+  "@formatSeparatedPair": {
+    "description": "Display copy from lib/features/task_reviews/presentation/views/submission_review_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "name(update.updaterId)"
+      },
+      "p1": {
+        "description": "DateTimeFormatter.stageLogTimestamp(update.createdAt)"
+      }
+    }
+  },
+  "taskReviewsTaskDaHoanThanhBanNopDuoc": "Task đã hoàn thành. Bản nộp được giữ nguyên để xem lại.",
+  "@taskReviewsTaskDaHoanThanhBanNopDuoc": {
+    "description": "Display copy from lib/features/task_reviews/presentation/views/submission_review_view.dart"
+  },
+  "taskReviewsDayLaBanNopLichSuCac": "Đây là bản nộp lịch sử. Các quyết định mới phải dùng bản nộp hiện hành.",
+  "@taskReviewsDayLaBanNopLichSuCac": {
+    "description": "Display copy from lib/features/task_reviews/presentation/views/submission_review_view.dart"
+  },
+  "taskReviewsBanLaNguoiThucHienChoWorkspace": "Bạn là người thực hiện. Chờ Workspace Owner kiểm tra và duyệt.",
+  "@taskReviewsBanLaNguoiThucHienChoWorkspace": {
+    "description": "Display copy from lib/features/task_reviews/presentation/views/submission_review_view.dart"
+  },
+  "taskReviewsGuiNhanXet": "Gửi nhận xét",
+  "@taskReviewsGuiNhanXet": {
+    "description": "Display copy from lib/features/task_reviews/presentation/views/submission_review_view.dart"
+  },
+  "taskReviewsNhatKyDanhGia": "Nhật ký đánh giá",
+  "@taskReviewsNhatKyDanhGia": {
+    "description": "Display copy from lib/features/task_reviews/presentation/views/submission_review_view.dart"
+  },
+  "taskReviewsDuyetHoanThanh": "Duyệt hoàn thành",
+  "@taskReviewsDuyetHoanThanh": {
+    "description": "Display copy from lib/features/task_reviews/presentation/views/submission_review_view.dart"
+  },
+  "taskReviewsDongYHoanThanhCongViec": "Đồng ý hoàn thành công việc.",
+  "@taskReviewsDongYHoanThanhCongViec": {
+    "description": "Display copy from lib/features/task_reviews/presentation/views/submission_review_view.dart"
+  },
+  "taskReviewsGithubPullRequest": "GitHub Pull Request #{p0} ({p1}) · {p2}",
+  "@taskReviewsGithubPullRequest": {
+    "description": "Display copy from lib/features/task_reviews/presentation/views/submission_review_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "prNumber"
+      },
+      "p1": {
+        "description": "repositoryId"
+      },
+      "p2": {
+        "description": "url"
+      }
+    }
+  },
+  "taskReviewsMoPr": "Mở PR",
+  "@taskReviewsMoPr": {
+    "description": "Display copy from lib/features/task_reviews/presentation/views/submission_review_view.dart"
+  },
+  "taskReviewsMoLink": "Mở Link",
+  "@taskReviewsMoLink": {
+    "description": "Display copy from lib/features/task_reviews/presentation/views/submission_review_view.dart"
+  },
+  "taskReviewsBangChungAnhNopBai": "Bằng chứng ảnh nộp bài",
+  "@taskReviewsBangChungAnhNopBai": {
+    "description": "Display copy from lib/features/task_reviews/presentation/views/submission_review_view.dart"
+  },
+  "taskUpdatesInvalidTaskupdatePayload": "Invalid TaskUpdate payload.",
+  "@taskUpdatesInvalidTaskupdatePayload": {
+    "description": "Display copy from lib/features/task_updates/data/dtos/task_update_dto.dart"
+  },
+  "taskUpdatesExpectedUpdatesItemsList": "Expected updates items list.",
+  "@taskUpdatesExpectedUpdatesItemsList": {
+    "description": "Display copy from lib/features/task_updates/data/repositories/task_update_repository_impl.dart"
+  },
+  "taskUpdatesKhoiTaoTask": "Khởi tạo task",
+  "@taskUpdatesKhoiTaoTask": {
+    "description": "Display copy from lib/features/task_updates/domain/entities/task_update.dart"
+  },
+  "taskUpdatesBatDauThucHien": "Bắt đầu thực hiện",
+  "@taskUpdatesBatDauThucHien": {
+    "description": "Display copy from lib/features/task_updates/domain/entities/task_update.dart"
+  },
+  "taskUpdatesCapNhatTienDo": "Cập nhật tiến độ",
+  "@taskUpdatesCapNhatTienDo": {
+    "description": "Display copy from lib/features/task_updates/domain/entities/task_update.dart"
+  },
+  "taskUpdatesNopBaiChoReview": "Nộp bài chờ Review",
+  "@taskUpdatesNopBaiChoReview": {
+    "description": "Display copy from lib/features/task_updates/domain/entities/task_update.dart"
+  },
+  "taskUpdatesNhanXetReview": "Nhận xét Review",
+  "@taskUpdatesNhanXetReview": {
+    "description": "Display copy from lib/features/task_updates/domain/entities/task_update.dart"
+  },
+  "taskUpdatesDaPheDuyetHoanThanh": "Đã phê duyệt hoàn thành",
+  "@taskUpdatesDaPheDuyetHoanThanh": {
+    "description": "Display copy from lib/features/task_updates/domain/entities/task_update.dart"
+  },
+  "taskUpdatesYeuCauChinhSuaLai": "Yêu cầu chỉnh sửa lại",
+  "@taskUpdatesYeuCauChinhSuaLai": {
+    "description": "Display copy from lib/features/task_updates/domain/entities/task_update.dart"
+  },
+  "taskUpdatesChinhSuaNoiDung": "Chỉnh sửa nội dung",
+  "@taskUpdatesChinhSuaNoiDung": {
+    "description": "Display copy from lib/features/task_updates/domain/entities/task_update.dart"
+  },
+  "taskUpdatesDiChuyenViTriTopic": "Di chuyển vị trí / Topic",
+  "@taskUpdatesDiChuyenViTriTopic": {
+    "description": "Display copy from lib/features/task_updates/domain/entities/task_update.dart"
+  },
+  "taskUpdatesCapNhatNguoiThucHien": "Cập nhật người thực hiện",
+  "@taskUpdatesCapNhatNguoiThucHien": {
+    "description": "Display copy from lib/features/task_updates/domain/entities/task_update.dart"
+  },
+  "taskUpdatesRutReview": "Rút review",
+  "@taskUpdatesRutReview": {
+    "description": "Display copy from lib/features/task_updates/domain/entities/task_update.dart"
+  },
+  "taskUpdatesYeuCauMoLai": "Yêu cầu mở lại",
+  "@taskUpdatesYeuCauMoLai": {
+    "description": "Display copy from lib/features/task_updates/domain/entities/task_update.dart"
+  },
+  "taskUpdatesDaHuyYeuCau": "Đã hủy yêu cầu",
+  "@taskUpdatesDaHuyYeuCau": {
+    "description": "Display copy from lib/features/task_updates/domain/entities/task_update.dart"
+  },
+  "taskUpdatesTuChoiMoLai": "Từ chối mở lại",
+  "@taskUpdatesTuChoiMoLai": {
+    "description": "Display copy from lib/features/task_updates/domain/entities/task_update.dart"
+  },
+  "taskUpdatesMoLaiCongViec": "Mở lại công việc",
+  "@taskUpdatesMoLaiCongViec": {
+    "description": "Display copy from lib/features/task_updates/domain/entities/task_update.dart"
+  },
+  "taskUpdatesUnknownUpdateType": "Unknown update_type: {p0}",
+  "@taskUpdatesUnknownUpdateType": {
+    "description": "Display copy from lib/features/task_updates/domain/entities/task_update.dart",
+    "placeholders": {
+      "p0": {
+        "description": "raw"
+      }
+    }
+  },
+  "taskUpdatesBoi": "bởi {p0}",
+  "@taskUpdatesBoi": {
+    "description": "Display copy from lib/features/task_updates/presentation/widgets/task_update_tile.dart",
+    "placeholders": {
+      "p0": {
+        "description": "updaterName"
+      }
+    }
+  },
+  "taskUpdatesDocSnapshot": "Đọc Snapshot →",
+  "@taskUpdatesDocSnapshot": {
+    "description": "Display copy from lib/features/task_updates/presentation/widgets/task_update_tile.dart"
+  },
+  "tasksInvalidTaskPayloadFromBackend": "Invalid Task payload from backend.",
+  "@tasksInvalidTaskPayloadFromBackend": {
+    "description": "Display copy from lib/features/tasks/data/mappers/task_mapper.dart"
+  },
+  "tasksExpectedTaskJsonObject": "Expected Task JSON object.",
+  "@tasksExpectedTaskJsonObject": {
+    "description": "Display copy from lib/features/tasks/data/repositories/task_repository_impl.dart"
+  },
+  "tasksExpectedItemsListInTaskPage": "Expected items list in task page.",
+  "@tasksExpectedItemsListInTaskPage": {
+    "description": "Display copy from lib/features/tasks/data/repositories/task_repository_impl.dart"
+  },
+  "tasksJsonSaiODongCot": "JSON sai ở dòng {p0}, cột {p1}.",
+  "@tasksJsonSaiODongCot": {
+    "description": "Display copy from lib/features/tasks/data/task_import_parser.dart",
+    "placeholders": {
+      "p0": {
+        "description": "lines.length"
+      },
+      "p1": {
+        "description": "lines.last.length + 1"
+      }
+    }
+  },
+  "tasksCanDanhSachTasksCoTu1": "Cần danh sách tasks có từ 1 đến 1000 dòng.",
+  "@tasksCanDanhSachTasksCoTu1": {
+    "description": "Display copy from lib/features/tasks/data/task_import_parser.dart"
+  },
+  "tasksMoiTaskPhaiLaMotDoiTuong": "Mỗi task phải là một đối tượng.",
+  "@tasksMoiTaskPhaiLaMotDoiTuong": {
+    "description": "Display copy from lib/features/tasks/data/task_import_parser.dart"
+  },
+  "tasksChiHoTroXlsxHoacJson": "Chỉ hỗ trợ .xlsx hoặc .json.",
+  "@tasksChiHoTroXlsxHoacJson": {
+    "description": "Display copy from lib/features/tasks/data/task_import_parser.dart"
+  },
+  "tasksDuLieuExcelQuaLon": "Dữ liệu Excel quá lớn.",
+  "@tasksDuLieuExcelQuaLon": {
+    "description": "Display copy from lib/features/tasks/data/task_import_parser.dart"
+  },
+  "tasksKhongCoDongDuLieuTrongFile": "Không có dòng dữ liệu trong file.",
+  "@tasksKhongCoDongDuLieuTrongFile": {
+    "description": "Display copy from lib/features/tasks/data/task_import_parser.dart"
+  },
+  "tasksThap": "Thấp",
+  "@tasksThap": {
+    "description": "Display copy from lib/features/tasks/domain/entities/planner_task.dart"
+  },
+  "tasksTrungBinh": "Trung bình",
+  "@tasksTrungBinh": {
+    "description": "Display copy from lib/features/tasks/domain/entities/planner_task.dart"
+  },
+  "tasksKhan": "Khẩn",
+  "@tasksKhan": {
+    "description": "Display copy from lib/features/tasks/domain/entities/planner_task.dart"
+  },
+  "tasksDaQuaDeadline": "Đã quá deadline",
+  "@tasksDaQuaDeadline": {
+    "description": "Display copy from lib/features/tasks/domain/entities/task_notification.dart"
+  },
+  "tasksThanhVienMoiThamGia": "Thành viên mới tham gia",
+  "@tasksThanhVienMoiThamGia": {
+    "description": "Display copy from lib/features/tasks/domain/entities/task_notification.dart"
+  },
+  "tasksDuocGiaoCongViec": "Được giao công việc",
+  "@tasksDuocGiaoCongViec": {
+    "description": "Display copy from lib/features/tasks/domain/entities/task_notification.dart"
+  },
+  "tasksBanNopChoDuyet": "Bản nộp chờ duyệt",
+  "@tasksBanNopChoDuyet": {
+    "description": "Display copy from lib/features/tasks/domain/entities/task_notification.dart"
+  },
+  "tasksDaDuyetHoanThanh": "Đã duyệt hoàn thành",
+  "@tasksDaDuyetHoanThanh": {
+    "description": "Display copy from lib/features/tasks/domain/entities/task_notification.dart"
+  },
+  "tasksCanChinhSua": "Cần chỉnh sửa",
+  "@tasksCanChinhSua": {
+    "description": "Display copy from lib/features/tasks/domain/entities/task_notification.dart"
+  },
+  "tasksDaMoLai": "Đã mở lại",
+  "@tasksDaMoLai": {
+    "description": "Display copy from lib/features/tasks/domain/entities/task_notification.dart"
+  },
+  "tasksDaRutReview": "Đã rút review",
+  "@tasksDaRutReview": {
+    "description": "Display copy from lib/features/tasks/domain/entities/task_notification.dart"
+  },
+  "tasksNhanXetMoi": "Nhận xét mới",
+  "@tasksNhanXetMoi": {
+    "description": "Display copy from lib/features/tasks/domain/entities/task_notification.dart"
+  },
+  "tasksCapNhatCongViec": "Cập nhật công việc",
+  "@tasksCapNhatCongViec": {
+    "description": "Display copy from lib/features/tasks/domain/entities/task_notification.dart"
+  },
+  "tasksCanLam": "Cần làm",
+  "@tasksCanLam": {
+    "description": "Display copy from lib/features/tasks/domain/entities/task_status.dart"
+  },
+  "statusInReview": "In Review",
+  "@statusInReview": {
+    "description": "Display copy from lib/features/tasks/domain/entities/task_status.dart"
+  },
+  "tasksChoReview": "Chờ Review",
+  "@tasksChoReview": {
+    "description": "Display copy from lib/features/tasks/domain/entities/task_status.dart"
+  },
+  "statusCompleted": "Completed",
+  "@statusCompleted": {
+    "description": "Display copy from lib/features/tasks/domain/entities/task_status.dart"
+  },
+  "tasksHoanThanh": "Hoàn thành",
+  "@tasksHoanThanh": {
+    "description": "Display copy from lib/features/tasks/domain/entities/task_status.dart"
+  },
+  "tasksUnsupportedTaskStatus": "Unsupported task status: \"{p0}\"",
+  "@tasksUnsupportedTaskStatus": {
+    "description": "Display copy from lib/features/tasks/domain/entities/task_status.dart",
+    "placeholders": {
+      "p0": {
+        "description": "raw"
+      }
+    }
+  },
+  "tasksVietTaiLieuOnboarding": "Viết tài liệu onboarding",
+  "@tasksVietTaiLieuOnboarding": {
+    "description": "Display copy from lib/features/tasks/domain/services/task_import_template.dart"
+  },
+  "tasksHuongDanBatDauLamViecCung": "Hướng dẫn bắt đầu làm việc cùng nhóm.",
+  "@tasksHuongDanBatDauLamViecCung": {
+    "description": "Display copy from lib/features/tasks/domain/services/task_import_template.dart"
+  },
+  "tasksTenViec": "Tên việc",
+  "@tasksTenViec": {
+    "description": "Display copy from lib/features/tasks/presentation/view_models/import_view_model.dart"
+  },
+  "tasksNguoiLam": "Người làm",
+  "@tasksNguoiLam": {
+    "description": "Display copy from lib/features/tasks/presentation/view_models/import_view_model.dart"
+  },
+  "tasksUuTien": "Ưu tiên",
+  "@tasksUuTien": {
+    "description": "Display copy from lib/features/tasks/presentation/view_models/import_view_model.dart"
+  },
+  "fieldDeadline": "Deadline",
+  "@fieldDeadline": {
+    "description": "Display copy from lib/features/tasks/presentation/view_models/import_view_model.dart"
+  },
+  "fieldLabel": "Label",
+  "@fieldLabel": {
+    "description": "Display copy from lib/features/tasks/presentation/view_models/import_view_model.dart"
+  },
+  "tasksMaNgoai": "Mã ngoài",
+  "@tasksMaNgoai": {
+    "description": "Display copy from lib/features/tasks/presentation/view_models/import_view_model.dart"
+  },
+  "tasksNgayCanDungDinhDang": "Ngày cần đúng định dạng {p0}.",
+  "@tasksNgayCanDungDinhDang": {
+    "description": "Display copy from lib/features/tasks/presentation/view_models/import_view_model.dart",
+    "placeholders": {
+      "p0": {
+        "description": "format"
+      }
+    }
+  },
+  "tasksNgayCanDangDdMmYyyyHoac": "Ngày cần dạng DD/MM/YYYY hoặc YYYY-MM-DD",
+  "@tasksNgayCanDangDdMmYyyyHoac": {
+    "description": "Display copy from lib/features/tasks/presentation/view_models/import_view_model.dart"
+  },
+  "tasksNgayKhongHopLe": "Ngày không hợp lệ",
+  "@tasksNgayKhongHopLe": {
+    "description": "Display copy from lib/features/tasks/presentation/view_models/import_view_model.dart"
+  },
+  "tasksKiemTraTieuDe": "Kiểm tra tiêu đề",
+  "@tasksKiemTraTieuDe": {
+    "description": "Display copy from lib/features/tasks/presentation/view_models/import_view_model.dart"
+  },
+  "tasksToiDa20LabelMoiLabelToi": "Tối đa 20 label, mỗi label tối đa 48 ký tự",
+  "@tasksToiDa20LabelMoiLabelToi": {
+    "description": "Display copy from lib/features/tasks/presentation/view_models/import_view_model.dart"
+  },
+  "tasksMaNgoaiHoacTopicQuaDai": "Mã ngoài hoặc topic quá dài",
+  "@tasksMaNgoaiHoacTopicQuaDai": {
+    "description": "Display copy from lib/features/tasks/presentation/view_models/import_view_model.dart"
+  },
+  "tasksEmailChuaThuocWorkspace": "Email chưa thuộc workspace",
+  "@tasksEmailChuaThuocWorkspace": {
+    "description": "Display copy from lib/features/tasks/presentation/view_models/import_view_model.dart"
+  },
+  "tasksDeadlineKhongHopLe": "Deadline không hợp lệ",
+  "@tasksDeadlineKhongHopLe": {
+    "description": "Display copy from lib/features/tasks/presentation/view_models/import_view_model.dart"
+  },
+  "tasksToDo0HoacInProgress0": "To Do 0% hoặc In Progress 0–99%",
+  "@tasksToDo0HoacInProgress0": {
+    "description": "Display copy from lib/features/tasks/presentation/view_models/import_view_model.dart"
+  },
+  "tasksTrungExternalId": "Trùng external_id",
+  "@tasksTrungExternalId": {
+    "description": "Display copy from lib/features/tasks/presentation/view_models/import_view_model.dart"
+  },
+  "tasksTieuDeCongViecPhaiTu1": "Tiêu đề công việc phải từ 1 đến 200 ký tự.",
+  "@tasksTieuDeCongViecPhaiTu1": {
+    "description": "Display copy from lib/features/tasks/presentation/views/create_task_view.dart"
+  },
+  "tasksNgayBatDauPhaiTruocDeadline": "Ngày bắt đầu phải trước deadline.",
+  "@tasksNgayBatDauPhaiTruocDeadline": {
+    "description": "Display copy from lib/features/tasks/presentation/views/create_task_view.dart"
+  },
+  "tasksDeadlineKhongTheTruocThoiDiemHien": "⚠️ Deadline không thể trước thời điểm hiện tại.",
+  "@tasksDeadlineKhongTheTruocThoiDiemHien": {
+    "description": "Display copy from lib/features/tasks/presentation/views/create_task_view.dart"
+  },
+  "tasksNguoiThucHien": "Người thực hiện",
+  "@tasksNguoiThucHien": {
+    "description": "Display copy from lib/features/tasks/presentation/views/create_task_view.dart"
+  },
+  "tasksChon": "Chọn",
+  "@tasksChon": {
+    "description": "Display copy from lib/features/tasks/presentation/views/create_task_view.dart"
+  },
+  "commonClose": "Đóng",
+  "@commonClose": {
+    "description": "Display copy from lib/features/tasks/presentation/views/create_task_view.dart"
+  },
+  "tasksThongTinRoRangGiupCaNhom": "Thông tin rõ ràng giúp cả nhóm theo dõi công việc dễ hơn.",
+  "@tasksThongTinRoRangGiupCaNhom": {
+    "description": "Display copy from lib/features/tasks/presentation/views/create_task_view.dart"
+  },
+  "tasksTieuDe": "Tiêu đề *",
+  "@tasksTieuDe": {
+    "description": "Display copy from lib/features/tasks/presentation/views/create_task_view.dart"
+  },
+  "tasksNhapTieuDeCongViec": "Nhập tiêu đề công việc",
+  "@tasksNhapTieuDeCongViec": {
+    "description": "Display copy from lib/features/tasks/presentation/views/create_task_view.dart"
+  },
+  "tasksChuaCoTopic": "Chưa có topic",
+  "@tasksChuaCoTopic": {
+    "description": "Display copy from lib/features/tasks/presentation/views/create_task_view.dart"
+  },
+  "tasksChonThanhVien": "Chọn thành viên",
+  "@tasksChonThanhVien": {
+    "description": "Display copy from lib/features/tasks/presentation/views/create_task_view.dart"
+  },
+  "fieldStatus": "Status",
+  "@fieldStatus": {
+    "description": "Display copy from lib/features/tasks/presentation/views/create_task_view.dart"
+  },
+  "tasksNgayBatDau": "Ngày bắt đầu",
+  "@tasksNgayBatDau": {
+    "description": "Display copy from lib/features/tasks/presentation/views/create_task_view.dart"
+  },
+  "tasksChonHoacTaoLabelPhanCachBang": "Chọn hoặc tạo label, phân cách bằng dấu phẩy",
+  "@tasksChonHoacTaoLabelPhanCachBang": {
+    "description": "Display copy from lib/features/tasks/presentation/views/create_task_view.dart"
+  },
+  "tasksNhapMucTieuYeuCauVaTieu": "Nhập mục tiêu, yêu cầu và tiêu chí hoàn thành...",
+  "@tasksNhapMucTieuYeuCauVaTieu": {
+    "description": "Display copy from lib/features/tasks/presentation/views/create_task_view.dart"
+  },
+  "tasksNhacDenThanhVien": "Nhắc đến thành viên",
+  "@tasksNhacDenThanhVien": {
+    "description": "Display copy from lib/features/tasks/presentation/views/create_task_view.dart"
+  },
+  "tasksFormatted": "@{p0}",
+  "@tasksFormatted": {
+    "description": "Display copy from lib/features/tasks/presentation/views/create_task_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "member.displayName"
+      }
+    }
+  },
+  "tasksTaoTask": "Tạo task",
+  "@tasksTaoTask": {
+    "description": "Display copy from lib/features/tasks/presentation/views/create_task_view.dart"
+  },
+  "tasksTruoc": "Trước",
+  "@tasksTruoc": {
+    "description": "Display copy from lib/features/tasks/presentation/views/schedule.dart"
+  },
+  "tasksFormatted2": "{p0} – {p1}",
+  "@tasksFormatted2": {
+    "description": "Display copy from lib/features/tasks/presentation/views/schedule.dart",
+    "placeholders": {
+      "p0": {
+        "description": "_date(first)"
+      },
+      "p1": {
+        "description": "_date(days.last)"
+      }
+    }
+  },
+  "tasksThang": "Tháng {p0}/{p1}",
+  "@tasksThang": {
+    "description": "Display copy from lib/features/tasks/presentation/views/schedule.dart",
+    "placeholders": {
+      "p0": {
+        "description": "first.month"
+      },
+      "p1": {
+        "description": "first.year"
+      }
+    }
+  },
+  "tasksSau": "Sau",
+  "@tasksSau": {
+    "description": "Display copy from lib/features/tasks/presentation/views/schedule.dart"
+  },
+  "tasksTuyChonLich": "Tùy chọn lịch",
+  "@tasksTuyChonLich": {
+    "description": "Display copy from lib/features/tasks/presentation/views/schedule.dart"
+  },
+  "tasksHomNay": "Hôm nay",
+  "@tasksHomNay": {
+    "description": "Display copy from lib/features/tasks/presentation/views/schedule.dart"
+  },
+  "tasksThang2": "Tháng",
+  "@tasksThang2": {
+    "description": "Display copy from lib/features/tasks/presentation/views/schedule.dart"
+  },
+  "tasksTuan": "Tuần",
+  "@tasksTuan": {
+    "description": "Display copy from lib/features/tasks/presentation/views/schedule.dart"
+  },
+  "tasksThangNam": "Tháng {p0} năm {p1}",
+  "@tasksThangNam": {
+    "description": "Display copy from lib/features/tasks/presentation/views/schedule.dart",
+    "placeholders": {
+      "p0": {
+        "description": "first.month"
+      },
+      "p1": {
+        "description": "first.year"
+      }
+    }
+  },
+  "tasksNgay": "Ngày",
+  "@tasksNgay": {
+    "description": "Display copy from lib/features/tasks/presentation/views/schedule.dart"
+  },
+  "tasksVuotNgangDeXemMocThoiGian": "Vuốt ngang để xem mốc thời gian · Chạm công việc để mở",
+  "@tasksVuotNgangDeXemMocThoiGian": {
+    "description": "Display copy from lib/features/tasks/presentation/views/schedule.dart"
+  },
+  "tasksFormatted3": "·",
+  "@tasksFormatted3": {
+    "description": "Display copy from lib/features/tasks/presentation/views/schedule.dart"
+  },
+  "tasksCongViecNgay": "Công việc ngày {p0}",
+  "@tasksCongViecNgay": {
+    "description": "Display copy from lib/features/tasks/presentation/views/schedule.dart",
+    "placeholders": {
+      "p0": {
+        "description": "_date(anchor)"
+      }
+    }
+  },
+  "tasksKhongCoCongViecTrongNgayNay": "Không có công việc trong ngày này.",
+  "@tasksKhongCoCongViecTrongNgayNay": {
+    "description": "Display copy from lib/features/tasks/presentation/views/schedule.dart"
+  },
+  "tasksFormatted4": "  {p0} · {p1}",
+  "@tasksFormatted4": {
+    "description": "Display copy from lib/features/tasks/presentation/views/schedule.dart",
+    "placeholders": {
+      "p0": {
+        "description": "t.key"
+      },
+      "p1": {
+        "description": "t.title"
+      }
+    }
+  },
+  "tasksFormatted5": "{p0} · {p1} – {p2}",
+  "@tasksFormatted5": {
+    "description": "Display copy from lib/features/tasks/presentation/views/schedule.dart",
+    "placeholders": {
+      "p0": {
+        "description": "t.title"
+      },
+      "p1": {
+        "description": "_date(start(t))"
+      },
+      "p2": {
+        "description": "_date(_day(t.dueAt))"
+      }
+    }
+  },
+  "tasksTheoNgayBatDauVaDeadlineGio": "Theo ngày bắt đầu và deadline · Giờ Việt Nam (UTC+7)",
+  "@tasksTheoNgayBatDauVaDeadlineGio": {
+    "description": "Display copy from lib/features/tasks/presentation/views/schedule.dart"
+  },
+  "tasksXemThemTask": "Xem thêm {p0} task",
+  "@tasksXemThemTask": {
+    "description": "Display copy from lib/features/tasks/presentation/views/schedule.dart",
+    "placeholders": {
+      "p0": {
+        "description": "tasks.length - 2"
+      }
+    }
+  },
+  "tasksBatDauThucHien": "Bắt đầu thực hiện {p0}",
+  "@tasksBatDauThucHien": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_board_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "task.displayKey"
+      }
+    }
+  },
+  "tasksGhiChuBatDauCongViecVi": "Ghi chú bắt đầu công việc (ví dụ: Khởi tạo nhánh feature...)",
+  "@tasksGhiChuBatDauCongViecVi": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_board_view.dart"
+  },
+  "tasksBatDauStart": "Bắt đầu (Start)",
+  "@tasksBatDauStart": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_board_view.dart"
+  },
+  "tasksChuyenDoiTrangThaiNayCanThuc": "Chuyển đổi trạng thái này cần thực hiện đúng quy trình Nộp bài / Review trong chi tiết công việc.",
+  "@tasksChuyenDoiTrangThaiNayCanThuc": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_board_view.dart"
+  },
+  "tasksBoThayDoiChuaLuu": "Bỏ thay đổi chưa lưu?",
+  "@tasksBoThayDoiChuaLuu": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksBanDangCoBanNhapTieuDe": "Bạn đang có bản nháp tiêu đề/mô tả chưa lưu. Bạn có chắc muốn đóng chi tiết task không?",
+  "@tasksBanDangCoBanNhapTieuDe": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksBoNhapDong": "Bỏ nháp & Đóng",
+  "@tasksBoNhapDong": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksCapNhatNguoiLam": "Cập nhật Người làm",
+  "@tasksCapNhatNguoiLam": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksLuuNguoiLam": "Lưu người làm",
+  "@tasksLuuNguoiLam": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksDangTaiChiTietCongViec": "Đang tải chi tiết công việc...",
+  "@tasksDangTaiChiTietCongViec": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksChiaSeLinkTask": "Chia sẻ link task",
+  "@tasksChiaSeLinkTask": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksDaSaoChepLienKet": "Đã sao chép liên kết",
+  "@tasksDaSaoChepLienKet": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksMoBanNopDeDuyet": "Mở bản nộp để duyệt",
+  "@tasksMoBanNopDeDuyet": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksXemLaiBanDaNop": "Xem lại bản đã nộp",
+  "@tasksXemLaiBanDaNop": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksChinhSua": "Chỉnh sửa",
+  "@tasksChinhSua": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksChuanBiNopReview": "Chuẩn bị nộp review",
+  "@tasksChuanBiNopReview": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksHayLuuTienDo100TruocKhi": "Hãy lưu tiến độ 100% trước khi nộp review.",
+  "@tasksHayLuuTienDo100TruocKhi": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksNhapGhiChuVaThemMinhChung": "Nhập ghi chú và thêm minh chứng trước khi nộp review.",
+  "@tasksNhapGhiChuVaThemMinhChung": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksNguoiGiao": "Người giao",
+  "@tasksNguoiGiao": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksChuaPhanCong": "Chưa phân công",
+  "@tasksChuaPhanCong": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "commonUnavailable": "—",
+  "@commonUnavailable": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksTieuDeCongViec": "Tiêu đề công việc",
+  "@tasksTieuDeCongViec": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksSuaNoiDung": "Sửa nội dung",
+  "@tasksSuaNoiDung": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksMoTaChiTiet": "Mô tả chi tiết",
+  "@tasksMoTaChiTiet": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksChonNgay": "Chọn ngày",
+  "@tasksChonNgay": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksBatDau": "Bắt đầu · {p0}",
+  "@tasksBatDau": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "_editStart == null ? AppStrings.tasksChonNgay : DateTimeFormatter.dayMonthYear(_editStart!)"
+      }
+    }
+  },
+  "commonSaveChanges": "Lưu thay đổi",
+  "@commonSaveChanges": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksChenAnhVaoMoTa": "Chèn ảnh vào mô tả",
+  "@tasksChenAnhVaoMoTa": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksTienDo": "Tiến độ (%)",
+  "@tasksTienDo": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksNhapSoNguyenTu0Den100": "Nhập số nguyên từ 0 đến 100",
+  "@tasksNhapSoNguyenTu0Den100": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksGhiChuGiaiDoan": "Ghi chú giai đoạn",
+  "@tasksGhiChuGiaiDoan": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksLuuTienDo": "Lưu tiến độ ({p0}%)",
+  "@tasksLuuTienDo": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "progressValue"
+      }
+    }
+  },
+  "tasksNhapTienDoHopLeVaGhi": "Nhập tiến độ hợp lệ và ghi chú giai đoạn.",
+  "@tasksNhapTienDoHopLeVaGhi": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksMoTrangCapNhatTienDo": "Mở trang cập nhật tiến độ (%)",
+  "@tasksMoTrangCapNhatTienDo": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksMinhChungDaNop": "Minh chứng đã nộp",
+  "@tasksMinhChungDaNop": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksChuaCoLienKetHoacPrNao": "Chưa có liên kết hoặc PR nào.",
+  "@tasksChuaCoLienKetHoacPrNao": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksThemLienKetPr": "Thêm liên kết / PR",
+  "@tasksThemLienKetPr": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksHttps": "https://...",
+  "@tasksHttps": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksDinhKemAnhMinhChung": "Đính kèm ảnh minh chứng",
+  "@tasksDinhKemAnhMinhChung": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksAnhSanSangDinhKem": "{p0} ảnh sẵn sàng đính kèm",
+  "@tasksAnhSanSangDinhKem": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "_pendingSubmissionAssetIds.length"
+      }
+    }
+  },
+  "tasksLuu100RoiThemMinhChungVa": "Lưu 100% rồi thêm minh chứng và nộp review. Task chỉ chuyển Done khi Owner duyệt.",
+  "@tasksLuu100RoiThemMinhChungVa": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksNopReview": "Nộp review",
+  "@tasksNopReview": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksLichSuCapNhatTienDoStage": "Lịch sử cập nhật tiến độ (Stage Logs · {p0}):",
+  "@tasksLichSuCapNhatTienDoStage": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "detailState.updates.length"
+      }
+    }
+  },
+  "tasksChuaCoBanGhiLichSuNao": "Chưa có bản ghi lịch sử nào.",
+  "@tasksChuaCoBanGhiLichSuNao": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_detail_view.dart"
+  },
+  "tasksHayChonTep": "Hãy chọn tệp {p0}.",
+  "@tasksHayChonTep": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "extension"
+      }
+    }
+  },
+  "tasksKhongDocDuocTepKiemTraDinh": "Không đọc được tệp. Kiểm tra định dạng và thử lại.",
+  "@tasksKhongDocDuocTepKiemTraDinh": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksThuLaiCacDongThatBai": "Thử lại các dòng thất bại?",
+  "@tasksThuLaiCacDongThatBai": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksChiCacDongChuaTaoThanhCong": "Chỉ các dòng chưa tạo thành công sẽ được gửi lại. Giữ nguyên mã dòng để tránh tạo trùng.",
+  "@tasksChiCacDongChuaTaoThanhCong": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "commonRetry": "Thử lại",
+  "@commonRetry": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksKhongLuuDuocKetQuaImportHay": "Không lưu được kết quả import. Hãy thử lại với cùng lô này.",
+  "@tasksKhongLuuDuocKetQuaImportHay": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksBoQuaDong": "Bỏ qua {p0} dòng?",
+  "@tasksBoQuaDong": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "skipped"
+      }
+    }
+  },
+  "tasksCacDongLoiHoacTrungSeDuoc": "Các dòng lỗi hoặc trùng sẽ được ghi trong báo cáo. Chỉ tạo task từ các dòng hợp lệ.",
+  "@tasksCacDongLoiHoacTrungSeDuoc": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksBoQuaVaTiepTuc": "Bỏ qua và tiếp tục",
+  "@tasksBoQuaVaTiepTuc": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksLoImp": "Lô IMP-{p0} · {p1}",
+  "@tasksLoImp": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "job.id.substring(16)"
+      },
+      "p1": {
+        "description": "job.fileName"
+      }
+    }
+  },
+  "tasksDaTaoBoQuaChuaTao": "{p0} đã tạo · {p1} bỏ qua · {p2} chưa tạo",
+  "@tasksDaTaoBoQuaChuaTao": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "job.saved"
+      },
+      "p1": {
+        "description": "job.skipped"
+      },
+      "p2": {
+        "description": "job.failed"
+      }
+    }
+  },
+  "tasksDaTao": "Đã tạo",
+  "@tasksDaTao": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksChuaTao": "Chưa tạo",
+  "@tasksChuaTao": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksTaiBaoCaoCsv": "Tải báo cáo CSV",
+  "@tasksTaiBaoCaoCsv": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksThuLaiDongLoi": "Thử lại dòng lỗi",
+  "@tasksThuLaiDongLoi": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksChonTep": "Chọn tệp",
+  "@tasksChonTep": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksGhepDuLieu": "Ghép dữ liệu",
+  "@tasksGhepDuLieu": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksKiemTra": "Kiểm tra",
+  "@tasksKiemTra": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksXemTruoc": "Xem trước",
+  "@tasksXemTruoc": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksLichSuImport": "Lịch sử import",
+  "@tasksLichSuImport": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksKiemTraDuLieu": "Kiểm tra dữ liệu",
+  "@tasksKiemTraDuLieu": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksKetQuaImport": "Kết quả import",
+  "@tasksKetQuaImport": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksImportFileMoi": "Import file mới",
+  "@tasksImportFileMoi": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksVeDanhSach": "Về danh sách",
+  "@tasksVeDanhSach": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksXemLaiKetQuaCauHinhVa": "Xem lại kết quả, cấu hình và báo cáo từng lần tạo hàng loạt.",
+  "@tasksXemLaiKetQuaCauHinhVa": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksOwnerTaoMoiHangLoatTaskVao": "Owner tạo mới hàng loạt task vào workspace. Không ghi đè task hiện có.",
+  "@tasksOwnerTaoMoiHangLoatTaskVao": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksTaiLaiLichSuImport": "Tải lại lịch sử import",
+  "@tasksTaiLaiLichSuImport": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksChuaCoLoImport": "Chưa có lô import.",
+  "@tasksChuaCoLoImport": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksImp": "IMP-{p0} · {p1}",
+  "@tasksImp": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "job.id.substring(16)"
+      },
+      "p1": {
+        "description": "job.fileName"
+      }
+    }
+  },
+  "tasksDaTaoBoQuaChuaTao2": "{p0} · {p1} đã tạo · {p2} bỏ qua · {p3} chưa tạo\n{p4}",
+  "@tasksDaTaoBoQuaChuaTao2": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "widget.members.where((m) => m.id == job.creator).firstOrNull?.displayName ?? AppStrings.commonOwner"
+      },
+      "p1": {
+        "description": "job.saved"
+      },
+      "p2": {
+        "description": "job.skipped"
+      },
+      "p3": {
+        "description": "job.failed"
+      },
+      "p4": {
+        "description": "job.createdAt.toLocal()"
+      }
+    }
+  },
+  "tasksChonFileExcelHoacJson": "Chọn file Excel hoặc JSON",
+  "@tasksChonFileExcelHoacJson": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksXlsxJsonToiDa10MbVa": ".xlsx / .json · Tối đa 10 MB và 1.000 task mỗi lần",
+  "@tasksXlsxJsonToiDa10MbVa": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksChonExcelXlsx": "Chọn Excel (.xlsx)",
+  "@tasksChonExcelXlsx": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksChonJsonJson": "Chọn JSON (.json)",
+  "@tasksChonJsonJson": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksXemMauExcel": "Xem mẫu Excel",
+  "@tasksXemMauExcel": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksMauBangExcel": "Mẫu bảng Excel",
+  "@tasksMauBangExcel": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksSheetTasksTenViecTopicNguoiLam": "Sheet Tasks\nTên việc · Topic · Người làm · Ưu tiên · Bắt đầu · Deadline · Label · Trạng thái · Tiến độ · Mã ngoài\n\nDùng email của thành viên trong workspace. Ngày theo YYYY-MM-DD hoặc DD/MM/YYYY.",
+  "@tasksSheetTasksTenViecTopicNguoiLam": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksTaiMauExcel": "Tải mẫu Excel",
+  "@tasksTaiMauExcel": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksXemMauJson": "Xem mẫu JSON",
+  "@tasksXemMauJson": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksMauTasksJson": "Mẫu tasks[] JSON",
+  "@tasksMauTasksJson": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksTaiMauJson": "Tải mẫu JSON",
+  "@tasksTaiMauJson": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksTruocKhiBatDau": "Trước khi bắt đầu",
+  "@tasksTruocKhiBatDau": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksTieuDeLaTruongBatBuocEmail": "Tiêu đề là trường bắt buộc. Email người làm phải thuộc workspace. In Review và Done cần quy trình duyệt riêng.",
+  "@tasksTieuDeLaTruongBatBuocEmail": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksSheetDuLieu": "Sheet dữ liệu",
+  "@tasksSheetDuLieu": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksDong": "{p0} · {p1} dòng",
+  "@tasksDong": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "name"
+      },
+      "p1": {
+        "description": "vm.sheets[name]!.length"
+      }
+    }
+  },
+  "tasksDinhDangNgay": "Định dạng ngày",
+  "@tasksDinhDangNgay": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksTuNhanDien": "Tự nhận diện",
+  "@tasksTuNhanDien": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksBoQua": "Bỏ qua",
+  "@tasksBoQua": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksNgayTheoDdMmYyyyHoacYyyy": "Ngày theo DD/MM/YYYY hoặc YYYY-MM-DD. Nếu thiếu deadline, mặc định cộng 3 ngày. Topic chưa có sẽ được tạo.",
+  "@tasksNgayTheoDdMmYyyyHoacYyyy": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksTongSo": "{p0} tổng số",
+  "@tasksTongSo": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "vm.rows.length"
+      }
+    }
+  },
+  "tasksHopLe": "{p0} hợp lệ",
+  "@tasksHopLe": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "valid.length"
+      }
+    }
+  },
+  "tasksBoQua2": "{p0} bỏ qua",
+  "@tasksBoQua2": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "skipped"
+      }
+    }
+  },
+  "tasksDaTao2": "{p0} đã tạo",
+  "@tasksDaTao2": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "saved"
+      }
+    }
+  },
+  "tasksDangTaoTaskGiuTrangNayMo": "Đang tạo task. Giữ trang này mở để theo dõi kết quả.",
+  "@tasksDangTaoTaskGiuTrangNayMo": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksFormatted6": "{p0} · {p1} · {p2}",
+  "@tasksFormatted6": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "row.values[\"topic\"]"
+      },
+      "p1": {
+        "description": "row.values[\"assignee_email\"]"
+      },
+      "p2": {
+        "description": "row.values[\"due_date\"]"
+      }
+    }
+  },
+  "tasksLoi": "Lỗi",
+  "@tasksLoi": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksHopLe2": "Hợp lệ",
+  "@tasksHopLe2": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksGhepLaiCot": "Ghép lại cột",
+  "@tasksGhepLaiCot": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksBoQuaDongVaXemTruoc": "Bỏ qua {p0} dòng và xem trước",
+  "@tasksBoQuaDongVaXemTruoc": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "skipped"
+      }
+    }
+  },
+  "tasksTaoTask2": "Tạo {p0} task",
+  "@tasksTaoTask2": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "valid.length"
+      }
+    }
+  },
+  "tasksThuLaiDongLoi2": "Thử lại {p0} dòng lỗi",
+  "@tasksThuLaiDongLoi2": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "valid.length - saved"
+      }
+    }
+  },
+  "tasksXemTaskDaTao": "Xem task đã tạo",
+  "@tasksXemTaskDaTao": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_import_view.dart"
+  },
+  "tasksKhongTaiDuocThongBao": "Không tải được thông báo.",
+  "@tasksKhongTaiDuocThongBao": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_notifications_view.dart"
+  },
+  "tasksDanhDauDaDoc": "Đánh dấu đã đọc",
+  "@tasksDanhDauDaDoc": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_notifications_view.dart"
+  },
+  "tasksTatCa": "Tất cả · {p0}",
+  "@tasksTatCa": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_notifications_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "items.length"
+      }
+    }
+  },
+  "tasksChuaDoc": "{p0} chưa đọc",
+  "@tasksChuaDoc": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_notifications_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "items.where((n) => !n.read).length"
+      }
+    }
+  },
+  "tasksKhongCoThongBaoTrongMucNay": "Không có thông báo trong mục này.",
+  "@tasksKhongCoThongBaoTrongMucNay": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_notifications_view.dart"
+  },
+  "tasksVuiLongNhapGhiChuGiaiDoan": "Vui lòng nhập ghi chú giai đoạn.",
+  "@tasksVuiLongNhapGhiChuGiaiDoan": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_progress_view.dart"
+  },
+  "tasksDaLuuTienDoVaNhatKy": "Đã lưu tiến độ và nhật ký hoạt động",
+  "@tasksDaLuuTienDoVaNhatKy": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_progress_view.dart"
+  },
+  "tasksCapNhatTienDo": "Cập nhật tiến độ (%)",
+  "@tasksCapNhatTienDo": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_progress_view.dart"
+  },
+  "tasksTienDoMoi": "Tiến độ mới",
+  "@tasksTienDoMoi": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_progress_view.dart"
+  },
+  "tasksGiaTriTu0Den100Luu": "Giá trị từ 0 đến 100. Lưu tiến độ không tự chuyển task sang Done.",
+  "@tasksGiaTriTu0Den100Luu": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_progress_view.dart"
+  },
+  "tasksGiamTienDo": "Giảm tiến độ",
+  "@tasksGiamTienDo": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_progress_view.dart"
+  },
+  "tasksNhapSoNguyen0100": "Nhập số nguyên 0–100",
+  "@tasksNhapSoNguyen0100": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_progress_view.dart"
+  },
+  "tasksTangTienDo": "Tăng tiến độ",
+  "@tasksTangTienDo": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_progress_view.dart"
+  },
+  "tasksFormatted7": "{p0}% → {p1}%",
+  "@tasksFormatted7": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_progress_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "task.progress"
+      },
+      "p1": {
+        "description": "valid ? n : \"—\""
+      }
+    }
+  },
+  "tasksGhiChuGiaiDoan2": "Ghi chú giai đoạn *",
+  "@tasksGhiChuGiaiDoan2": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_progress_view.dart"
+  },
+  "tasksCapNhatSeDuocGhiVaoNhat": "Cập nhật sẽ được ghi vào nhật ký. Đạt 100% rồi thêm minh chứng để gửi Owner duyệt.",
+  "@tasksCapNhatSeDuocGhiVaoNhat": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_progress_view.dart"
+  },
+  "tasksChiNguoiDuocGiaoMoiCoThe": "Chỉ người được giao mới có thể cập nhật tiến độ khi task đang thực hiện.",
+  "@tasksChiNguoiDuocGiaoMoiCoThe": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_progress_view.dart"
+  },
+  "tasksNhatKyHoatDong": "Nhật ký hoạt động",
+  "@tasksNhatKyHoatDong": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_progress_view.dart"
+  },
+  "tasksFormatted8": "{p0}% · {p1}",
+  "@tasksFormatted8": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_progress_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "update.progress"
+      },
+      "p1": {
+        "description": "update.summary"
+      }
+    }
+  },
+  "tasksThemMinhChungVaNopReview": "Thêm minh chứng và nộp review",
+  "@tasksThemMinhChungVaNopReview": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_progress_view.dart"
+  },
+  "tasksLuuTienDo2": "Lưu tiến độ",
+  "@tasksLuuTienDo2": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_progress_view.dart"
+  },
+  "tasksTaskChoReviewXemDuMinhChung": "{p0} task chờ review. Xem đủ minh chứng trước khi duyệt.",
+  "@tasksTaskChoReviewXemDuMinhChung": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_review_queue.dart",
+    "placeholders": {
+      "p0": {
+        "description": "reviews.length"
+      }
+    }
+  },
+  "tasksYeuCauMoLaiDangChoXu": "{p0} yêu cầu mở lại đang chờ xử lý.",
+  "@tasksYeuCauMoLaiDangChoXu": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_review_queue.dart",
+    "placeholders": {
+      "p0": {
+        "description": "requests.length"
+      }
+    }
+  },
+  "tasksKetQuaDuyetVaYeuCauDa": "Kết quả duyệt và yêu cầu đã được xử lý.",
+  "@tasksKetQuaDuyetVaYeuCauDa": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_review_queue.dart"
+  },
+  "tasksMoLai": "Mở lại · {p0}",
+  "@tasksMoLai": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_review_queue.dart",
+    "placeholders": {
+      "p0": {
+        "description": "requests.length"
+      }
+    }
+  },
+  "tasksDaXuLy": "Đã xử lý · {p0}",
+  "@tasksDaXuLy": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_review_queue.dart",
+    "placeholders": {
+      "p0": {
+        "description": "processed.length"
+      }
+    }
+  },
+  "tasksTimTheoMaTaskNguoiGui": "Tìm theo mã task / người gửi",
+  "@tasksTimTheoMaTaskNguoiGui": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_review_queue.dart"
+  },
+  "tasksTaiLaiLichSu": "Tải lại lịch sử",
+  "@tasksTaiLaiLichSu": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_review_queue.dart"
+  },
+  "tasksChuaCoKetQuaXuLy": "Chưa có kết quả xử lý.",
+  "@tasksChuaCoKetQuaXuLy": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_review_queue.dart"
+  },
+  "tasksKhongCoCongViecTrongMucNay": "Không có công việc trong mục này.",
+  "@tasksKhongCoCongViecTrongMucNay": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_review_queue.dart"
+  },
+  "tasksFormatted9": "{p0} · {p1}%",
+  "@tasksFormatted9": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_review_queue.dart",
+    "placeholders": {
+      "p0": {
+        "description": "widget.names(item)"
+      },
+      "p1": {
+        "description": "item.progress"
+      }
+    }
+  },
+  "tasksFormatted10": "{p0}\n{p1} · {p2}",
+  "@tasksFormatted10": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_review_queue.dart",
+    "placeholders": {
+      "p0": {
+        "description": "widget.names(item)"
+      },
+      "p1": {
+        "description": "item.reopenRequest!.target.englishLabel"
+      },
+      "p2": {
+        "description": "item.reopenRequest!.reason"
+      }
+    }
+  },
+  "tasksXemTaskVaNhatKy": "Xem task và nhật ký",
+  "@tasksXemTaskVaNhatKy": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_review_queue.dart"
+  },
+  "tasksChonMotMucDeXemChiTiet": "Chọn một mục để xem chi tiết",
+  "@tasksChonMotMucDeXemChiTiet": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_review_queue.dart"
+  },
+  "tasksXemTienDoMinhChungLyDo": "Xem tiến độ, minh chứng, lý do và lịch sử trước khi ra quyết định.",
+  "@tasksXemTienDoMinhChungLyDo": {
+    "description": "Display copy from lib/features/tasks/presentation/views/task_review_queue.dart"
+  },
+  "tasksTaiLaiTopicVaThanhVien": "Tải lại topic và thành viên",
+  "@tasksTaiLaiTopicVaThanhVien": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart"
+  },
+  "tasksTimCongViec": "Tìm công việc",
+  "@tasksTimCongViec": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart"
+  },
+  "tasksBoLoc": "Bộ lọc",
+  "@tasksBoLoc": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart"
+  },
+  "tasksTimTheoMaHoacTieuDe": "Tìm theo mã hoặc tiêu đề",
+  "@tasksTimTheoMaHoacTieuDe": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart"
+  },
+  "tasksMoiStatus": "Mọi status",
+  "@tasksMoiStatus": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart"
+  },
+  "tasksMoiTopic": "Mọi topic",
+  "@tasksMoiTopic": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart"
+  },
+  "tasksMoiNguoi": "Mọi người",
+  "@tasksMoiNguoi": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart"
+  },
+  "tasksMoiUuTien": "Mọi ưu tiên",
+  "@tasksMoiUuTien": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart"
+  },
+  "tasksMoiLabel": "Mọi label",
+  "@tasksMoiLabel": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart"
+  },
+  "tasksMoiLoNhap": "Mọi lô nhập",
+  "@tasksMoiLoNhap": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart"
+  },
+  "tasksTopicMoi": "Topic mới",
+  "@tasksTopicMoi": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart"
+  },
+  "tasksTaskMoi": "Task mới",
+  "@tasksTaskMoi": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart"
+  },
+  "tasksTienDoCongViec": "Tiến độ công việc",
+  "@tasksTienDoCongViec": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart"
+  },
+  "tasksLichCongViec": "Lịch công việc",
+  "@tasksLichCongViec": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart"
+  },
+  "tasksTatCaCongViec": "Tất cả công việc",
+  "@tasksTatCaCongViec": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart"
+  },
+  "tasksTaskTienDo": "{p0} task · Tiến độ {p1}%",
+  "@tasksTaskTienDo": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart",
+    "placeholders": {
+      "p0": {
+        "description": "filtered.length"
+      },
+      "p1": {
+        "description": "_percent(filtered)"
+      }
+    }
+  },
+  "tasksBoLocQuaHan": "Bỏ lọc quá hạn",
+  "@tasksBoLocQuaHan": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart"
+  },
+  "tasksQuaHan": "{p0} quá hạn",
+  "@tasksQuaHan": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart",
+    "placeholders": {
+      "p0": {
+        "description": "all.where((t) => t.isOverdueAt(now)).length"
+      }
+    }
+  },
+  "commonReload": "Tải lại",
+  "@commonReload": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart"
+  },
+  "tasksFormatted11": "{p0} ({p1})",
+  "@tasksFormatted11": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart",
+    "placeholders": {
+      "p0": {
+        "description": "statusName(s)"
+      },
+      "p1": {
+        "description": "filtered.where((t) => t.status == s).length"
+      }
+    }
+  },
+  "tasksChuaCoCongViec": "Chưa có công việc",
+  "@tasksChuaCoCongViec": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart"
+  },
+  "tasksKhongTimThayCongViec": "Không tìm thấy công việc",
+  "@tasksKhongTimThayCongViec": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart"
+  },
+  "tasksTaoTaskDauTien": "Tạo task đầu tiên",
+  "@tasksTaoTaskDauTien": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart"
+  },
+  "tasksXoaBoLoc": "Xóa bộ lọc",
+  "@tasksXoaBoLoc": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart"
+  },
+  "tasksThemTask": "Thêm task",
+  "@tasksThemTask": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart"
+  },
+  "tasksXemThemCongViec": "Xem thêm công việc",
+  "@tasksXemThemCongViec": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart"
+  },
+  "tasksLocTheoTrangThai": "Lọc theo trạng thái",
+  "@tasksLocTheoTrangThai": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart"
+  },
+  "tasksQuaHan2": "Quá hạn · ",
+  "@tasksQuaHan2": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart"
+  },
+  "tasksChoReview2": "Chờ review",
+  "@tasksChoReview2": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart"
+  },
+  "tasksSapToi": "Sắp tới",
+  "@tasksSapToi": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart"
+  },
+  "tasksMa": "Mã",
+  "@tasksMa": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart"
+  },
+  "tasksTieuDe2": "Tiêu đề",
+  "@tasksTieuDe2": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart"
+  },
+  "tasksTask": "{p0} task · {p1}%",
+  "@tasksTask": {
+    "description": "Display copy from lib/features/tasks/presentation/views/workspace_board.dart",
+    "placeholders": {
+      "p0": {
+        "description": "tasks.where((t) => t.topicId == group).length"
+      },
+      "p1": {
+        "description": "_percent(tasks.where((t) => t.topicId == group).toList())"
+      }
+    }
+  },
+  "tasksDangTaiDanhSachThanhVienWorkspace": "Đang tải danh sách thành viên Workspace...",
+  "@tasksDangTaiDanhSachThanhVienWorkspace": {
+    "description": "Display copy from lib/features/tasks/presentation/widgets/assignee_picker.dart"
+  },
+  "tasksChuaCoMoTaChiTietCho": "Chưa có mô tả chi tiết cho công việc này.",
+  "@tasksChuaCoMoTaChiTietCho": {
+    "description": "Display copy from lib/features/tasks/presentation/widgets/task_description_reader.dart"
+  },
+  "tasksDoiTenTopic": "Đổi tên Topic",
+  "@tasksDoiTenTopic": {
+    "description": "Display copy from lib/features/topics/presentation/view_models/topic_view_model.dart"
+  },
+  "tasksHuyYeuCau": "Hủy yêu cầu",
+  "@tasksHuyYeuCau": {
+    "description": "Display copy from lib/features/tasks/presentation/widgets/workflow_actions.dart"
+  },
+  "tasksDuyetMoLai": "Duyệt mở lại",
+  "@tasksDuyetMoLai": {
+    "description": "Display copy from lib/features/tasks/presentation/widgets/workflow_actions.dart"
+  },
+  "tasksTuChoi": "Từ chối",
+  "@tasksTuChoi": {
+    "description": "Display copy from lib/features/tasks/presentation/widgets/workflow_actions.dart"
+  },
+  "tasksMoLaiTrucTiep": "Mở lại trực tiếp",
+  "@tasksMoLaiTrucTiep": {
+    "description": "Display copy from lib/features/tasks/presentation/widgets/workflow_actions.dart"
+  },
+  "tasksChoDuyet": "Chờ duyệt · {p0} {p1}%\n{p2}",
+  "@tasksChoDuyet": {
+    "description": "Display copy from lib/features/tasks/presentation/widgets/workflow_actions.dart",
+    "placeholders": {
+      "p0": {
+        "description": "pending.target.englishLabel"
+      },
+      "p1": {
+        "description": "pending.progress"
+      },
+      "p2": {
+        "description": "pending.reason"
+      }
+    }
+  },
+  "tasksTaskVanGiuDoneChoDenKhi": "Task vẫn giữ Done cho đến khi Owner duyệt yêu cầu.",
+  "@tasksTaskVanGiuDoneChoDenKhi": {
+    "description": "Display copy from lib/features/tasks/presentation/widgets/workflow_actions.dart"
+  },
+  "tasksInReview100GiuNguyenMinhChung": "In Review · 100% · Giữ nguyên minh chứng đã nộp",
+  "@tasksInReview100GiuNguyenMinhChung": {
+    "description": "Display copy from lib/features/tasks/presentation/widgets/workflow_actions.dart"
+  },
+  "tasksTienDoSauKhiChuyen099": "Tiến độ sau khi chuyển (0–99%)",
+  "@tasksTienDoSauKhiChuyen099": {
+    "description": "Display copy from lib/features/tasks/presentation/widgets/workflow_actions.dart"
+  },
+  "tasksHuyYeuCauNayVaGiuNguyen": "Hủy yêu cầu này và giữ nguyên trạng thái Done?",
+  "@tasksHuyYeuCauNayVaGiuNguyen": {
+    "description": "Display copy from lib/features/tasks/presentation/widgets/workflow_actions.dart"
+  },
+  "tasksNhapSoNguyenTu0Den99": "Nhập số nguyên từ 0 đến 99.",
+  "@tasksNhapSoNguyenTu0Den99": {
+    "description": "Display copy from lib/features/tasks/presentation/widgets/workflow_actions.dart"
+  },
+  "tasksVuiLongNhapLyDo": "Vui lòng nhập lý do.",
+  "@tasksVuiLongNhapLyDo": {
+    "description": "Display copy from lib/features/tasks/presentation/widgets/workflow_actions.dart"
+  },
+  "commonConfirm": "Xác nhận",
+  "@commonConfirm": {
+    "description": "Display copy from lib/features/tasks/presentation/widgets/workflow_actions.dart"
+  },
+  "topicsInvalidTopicPayload": "Invalid Topic payload.",
+  "@topicsInvalidTopicPayload": {
+    "description": "Display copy from lib/features/topics/data/repositories/topic_repository_impl.dart"
+  },
+  "topicsInvalidTopicsPage": "Invalid topics page.",
+  "@topicsInvalidTopicsPage": {
+    "description": "Display copy from lib/features/topics/data/repositories/topic_repository_impl.dart"
+  },
+  "topicsInvalidTopicsItems": "Invalid topics items.",
+  "@topicsInvalidTopicsItems": {
+    "description": "Display copy from lib/features/topics/data/repositories/topic_repository_impl.dart"
+  },
+  "topicsInvalidTopicResponse": "Invalid Topic response.",
+  "@topicsInvalidTopicResponse": {
+    "description": "Display copy from lib/features/topics/data/repositories/topic_repository_impl.dart"
+  },
+  "topicsButter": "Butter",
+  "@topicsButter": {
+    "description": "Display copy from lib/features/topics/presentation/topic_colors.dart"
+  },
+  "topicsTeal": "Teal",
+  "@topicsTeal": {
+    "description": "Display copy from lib/features/topics/presentation/topic_colors.dart"
+  },
+  "topicsGreen": "Green",
+  "@topicsGreen": {
+    "description": "Display copy from lib/features/topics/presentation/topic_colors.dart"
+  },
+  "topicsCoral": "Coral",
+  "@topicsCoral": {
+    "description": "Display copy from lib/features/topics/presentation/topic_colors.dart"
+  },
+  "topicsRed": "Red",
+  "@topicsRed": {
+    "description": "Display copy from lib/features/topics/presentation/topic_colors.dart"
+  },
+  "topicsNeutral": "Neutral",
+  "@topicsNeutral": {
+    "description": "Display copy from lib/features/topics/presentation/topic_colors.dart"
+  },
+  "topicsPhienDangNhapDaThayDoi": "Phiên đăng nhập đã thay đổi.",
+  "@topicsPhienDangNhapDaThayDoi": {
+    "description": "Display copy from lib/features/topics/presentation/view_models/topic_settings_view_model.dart"
+  },
+  "topicsTaoTopicMoi": "Tạo Topic mới",
+  "@topicsTaoTopicMoi": {
+    "description": "Display copy from lib/features/topics/presentation/view_models/topic_view_model.dart"
+  },
+  "topicsTenTopicModuleNhomCongViec": "Tên Topic (Module / Nhóm công việc)",
+  "@topicsTenTopicModuleNhomCongViec": {
+    "description": "Display copy from lib/features/topics/presentation/view_models/topic_view_model.dart"
+  },
+  "topicsViDuAuthentication": "Ví dụ Authentication",
+  "@topicsViDuAuthentication": {
+    "description": "Display copy from lib/features/topics/presentation/view_models/topic_view_model.dart"
+  },
+  "topicsTaoTopic": "Tạo Topic",
+  "@topicsTaoTopic": {
+    "description": "Display copy from lib/features/topics/presentation/view_models/topic_view_model.dart"
+  },
+  "topicsTenTopicPhaiTu1Den200": "Tên Topic phải từ 1 đến 200 ký tự.",
+  "@topicsTenTopicPhaiTu1Den200": {
+    "description": "Display copy from lib/features/topics/presentation/view_models/topic_view_model.dart"
+  },
+  "topicsTenTopicPhaiTu1Den2002": "Tên topic phải từ 1 đến 200 ký tự.",
+  "@topicsTenTopicPhaiTu1Den2002": {
+    "description": "Display copy from lib/features/topics/presentation/views/topic_settings_view.dart"
+  },
+  "topicsDaLuuTopic": "Đã lưu topic",
+  "@topicsDaLuuTopic": {
+    "description": "Display copy from lib/features/topics/presentation/views/topic_settings_view.dart"
+  },
+  "topicsThemLabel": "Thêm label",
+  "@topicsThemLabel": {
+    "description": "Display copy from lib/features/topics/presentation/views/topic_settings_view.dart"
+  },
+  "topicsViDuFrontend": "Ví dụ frontend",
+  "@topicsViDuFrontend": {
+    "description": "Display copy from lib/features/topics/presentation/views/topic_settings_view.dart"
+  },
+  "topicsTask": "{p0} task",
+  "@topicsTask": {
+    "description": "Display copy from lib/features/topics/presentation/views/topic_settings_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "tasks.where((t) => t.topicId == topic.id).length"
+      }
+    }
+  },
+  "topicsTaoTopicMoi2": "Tạo topic mới",
+  "@topicsTaoTopicMoi2": {
+    "description": "Display copy from lib/features/topics/presentation/views/topic_settings_view.dart"
+  },
+  "topicsThongTinTopic": "Thông tin topic",
+  "@topicsThongTinTopic": {
+    "description": "Display copy from lib/features/topics/presentation/views/topic_settings_view.dart"
+  },
+  "topicsTenTopic": "Tên topic *",
+  "@topicsTenTopic": {
+    "description": "Display copy from lib/features/topics/presentation/views/topic_settings_view.dart"
+  },
+  "topicsMauHienThi": "Màu hiển thị",
+  "@topicsMauHienThi": {
+    "description": "Display copy from lib/features/topics/presentation/views/topic_settings_view.dart"
+  },
+  "topicsLabelTrongWorkspace": "Label trong workspace",
+  "@topicsLabelTrongWorkspace": {
+    "description": "Display copy from lib/features/topics/presentation/views/topic_settings_view.dart"
+  },
+  "topicsLuuTopic": "Lưu topic",
+  "@topicsLuuTopic": {
+    "description": "Display copy from lib/features/topics/presentation/views/topic_settings_view.dart"
+  },
+  "topicsTopicLabel": "Topic & Label",
+  "@topicsTopicLabel": {
+    "description": "Display copy from lib/features/topics/presentation/views/topic_settings_view.dart"
+  },
+  "topicsTaiLaiTopic": "Tải lại topic",
+  "@topicsTaiLaiTopic": {
+    "description": "Display copy from lib/features/topics/presentation/views/topic_settings_view.dart"
+  },
+  "workspacesExpectedItemsListInPageResponse": "Expected items list in page response.",
+  "@workspacesExpectedItemsListInPageResponse": {
+    "description": "Display copy from lib/features/workspaces/data/data_sources/workspace_remote_data_source.dart"
+  },
+  "workspacesInvalidNextcursorInPageResponse": "Invalid nextCursor in page response.",
+  "@workspacesInvalidNextcursorInPageResponse": {
+    "description": "Display copy from lib/features/workspaces/data/data_sources/workspace_remote_data_source.dart"
+  },
+  "workspacesInvalidInvitationPayload": "Invalid invitation payload.",
+  "@workspacesInvalidInvitationPayload": {
+    "description": "Display copy from lib/features/workspaces/data/dtos/invitation_dto.dart"
+  },
+  "workspacesInvalidCreateinvitationResponse": "Invalid createInvitation response.",
+  "@workspacesInvalidCreateinvitationResponse": {
+    "description": "Display copy from lib/features/workspaces/data/dtos/invitation_dto.dart"
+  },
+  "workspacesInvalidWorkspacePayload": "Invalid workspace payload.",
+  "@workspacesInvalidWorkspacePayload": {
+    "description": "Display copy from lib/features/workspaces/data/dtos/workspace_dto.dart"
+  },
+  "workspacesInvalidWorkspaceMemberPayload": "Invalid workspace member payload.",
+  "@workspacesInvalidWorkspaceMemberPayload": {
+    "description": "Display copy from lib/features/workspaces/data/dtos/workspace_dto.dart"
+  },
+  "workspacesInvalidJoinCodeResponse": "Invalid join-code response.",
+  "@workspacesInvalidJoinCodeResponse": {
+    "description": "Display copy from lib/features/workspaces/data/dtos/workspace_dto.dart"
+  },
+  "workspacesChoXacNhan": "Chờ xác nhận",
+  "@workspacesChoXacNhan": {
+    "description": "Display copy from lib/features/workspaces/domain/entities/invitation.dart"
+  },
+  "workspacesDaChapNhan": "Đã chấp nhận",
+  "@workspacesDaChapNhan": {
+    "description": "Display copy from lib/features/workspaces/domain/entities/invitation.dart"
+  },
+  "workspacesDaThuHoi": "Đã thu hồi",
+  "@workspacesDaThuHoi": {
+    "description": "Display copy from lib/features/workspaces/domain/entities/invitation.dart"
+  },
+  "workspacesDaHetHan": "Đã hết hạn",
+  "@workspacesDaHetHan": {
+    "description": "Display copy from lib/features/workspaces/domain/entities/invitation.dart"
+  },
+  "workspacesUnknownInvitationStatus": "Unknown invitation status: {p0}",
+  "@workspacesUnknownInvitationStatus": {
+    "description": "Display copy from lib/features/workspaces/domain/entities/invitation.dart",
+    "placeholders": {
+      "p0": {
+        "description": "raw"
+      }
+    }
+  },
+  "workspacesLienKetLoiMoiKhongHopLe": "Liên kết lời mời không hợp lệ hoặc đã thiếu mã xác nhận.",
+  "@workspacesLienKetLoiMoiKhongHopLe": {
+    "description": "Display copy from lib/features/workspaces/domain/use_cases/accept_invitation.dart"
+  },
+  "workspacesTenWorkspacePhaiTu1100Ky": "Tên Workspace phải từ 1–100 ký tự.",
+  "@workspacesTenWorkspacePhaiTu1100Ky": {
+    "description": "Display copy from lib/features/workspaces/presentation/view_models/workspace_view_model.dart"
+  },
+  "workspacesMaTienToTaskTaskprefixPhaiBat": "Mã tiền tố task (taskPrefix) phải bắt đầu bằng chữ cái in hoa, dài 2–10 ký tự chữ/số (ví dụ: PLN, TASK).",
+  "@workspacesMaTienToTaskTaskprefixPhaiBat": {
+    "description": "Display copy from lib/features/workspaces/presentation/view_models/workspace_view_model.dart"
+  },
+  "workspacesMaJoinCodeGomDung10Ky": "Mã Join Code gồm đúng 10 ký tự chữ/số hợp lệ (không gồm I, O, 0, 1).",
+  "@workspacesMaJoinCodeGomDung10Ky": {
+    "description": "Display copy from lib/features/workspaces/presentation/view_models/workspace_view_model.dart"
+  },
+  "workspacesVuiLongNhapEmailHopLe": "Vui lòng nhập email hợp lệ.",
+  "@workspacesVuiLongNhapEmailHopLe": {
+    "description": "Display copy from lib/features/workspaces/presentation/view_models/workspace_view_model.dart"
+  },
+  "workspacesKhongTaiDuocWorkspace": "Không tải được workspace.",
+  "@workspacesKhongTaiDuocWorkspace": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/dashboard_view.dart"
+  },
+  "workspacesBan": "bạn",
+  "@workspacesBan": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/dashboard_view.dart"
+  },
+  "workspacesChaoNgayMoiTotLanh": "Chào {p0}, ngày mới tốt lành",
+  "@workspacesChaoNgayMoiTotLanh": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/dashboard_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "account?.displayName.split(\" \").first ?? AppStrings.workspacesBan"
+      }
+    }
+  },
+  "workspacesTongQuanCacWorkspaceVaCongViec": "Tổng quan các workspace và công việc bạn đang theo dõi.",
+  "@workspacesTongQuanCacWorkspaceVaCongViec": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/dashboard_view.dart"
+  },
+  "workspacesViecDuocGiao": "Việc được giao",
+  "@workspacesViecDuocGiao": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/dashboard_view.dart"
+  },
+  "workspacesTaoWorkspace": "Tạo workspace",
+  "@workspacesTaoWorkspace": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/dashboard_view.dart"
+  },
+  "workspacesTaoKhongGianLamViecDauTien": "Tạo không gian làm việc đầu tiên",
+  "@workspacesTaoKhongGianLamViecDauTien": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/dashboard_view.dart"
+  },
+  "workspacesTaoWorkspaceThemTopicVaBatDau": "Tạo workspace, thêm topic và bắt đầu công việc cùng nhóm.",
+  "@workspacesTaoWorkspaceThemTopicVaBatDau": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/dashboard_view.dart"
+  },
+  "workspacesTaoWorkspaceDauTien": "Tạo workspace đầu tiên",
+  "@workspacesTaoWorkspaceDauTien": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/dashboard_view.dart"
+  },
+  "workspacesThamGiaBangMaHoacLoiMoi": "Tham gia bằng mã hoặc lời mời",
+  "@workspacesThamGiaBangMaHoacLoiMoi": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/dashboard_view.dart"
+  },
+  "workspacesMoWorkspace": "Mở workspace",
+  "@workspacesMoWorkspace": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/dashboard_view.dart"
+  },
+  "workspacesChuaCoCongViecDuocGiao": "Chưa có công việc được giao.",
+  "@workspacesChuaCoCongViecDuocGiao": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/dashboard_view.dart"
+  },
+  "workspacesTaiLaiCongViec": "Tải lại công việc",
+  "@workspacesTaiLaiCongViec": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/dashboard_view.dart"
+  },
+  "workspacesThamGiaWorkspaceBangMa": "Tham gia Workspace bằng mã",
+  "@workspacesThamGiaWorkspaceBangMa": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/join_workspace_view.dart"
+  },
+  "workspacesNhapMaJoinCode10KyTu": "Nhập mã Join Code 10 ký tự do Workspace Owner cung cấp.",
+  "@workspacesNhapMaJoinCode10KyTu": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/join_workspace_view.dart"
+  },
+  "workspacesMaJoinCode10KyTu": "Mã Join Code (10 ký tự)",
+  "@workspacesMaJoinCode10KyTu": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/join_workspace_view.dart"
+  },
+  "workspacesViDuPln7k9m2qx": "Ví dụ: PLN7K9M2QX",
+  "@workspacesViDuPln7k9m2qx": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/join_workspace_view.dart"
+  },
+  "workspacesThamGiaNgay": "Tham gia ngay",
+  "@workspacesThamGiaNgay": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/join_workspace_view.dart"
+  },
+  "workspacesXacNhanLoiMoiWorkspace": "Xác nhận lời mời Workspace",
+  "@workspacesXacNhanLoiMoiWorkspace": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/join_workspace_view.dart"
+  },
+  "workspacesMaLoiMoiMotLanDaDuoc": "Mã lời mời một lần đã được ghi nhận an toàn trong bộ nhớ và xóa khỏi thanh địa chỉ trình duyệt.",
+  "@workspacesMaLoiMoiMotLanDaDuoc": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/join_workspace_view.dart"
+  },
+  "workspacesDanMaTokenLoiMoiMotLan": "Dán mã token lời mời một lần được chia sẻ bởi Workspace Owner để tham gia.",
+  "@workspacesDanMaTokenLoiMoiMotLan": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/join_workspace_view.dart"
+  },
+  "workspacesNhapTokenLoiMoi": "Nhập token lời mời...",
+  "@workspacesNhapTokenLoiMoi": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/join_workspace_view.dart"
+  },
+  "workspacesVeDanhSachWs": "Về danh sách WS",
+  "@workspacesVeDanhSachWs": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/join_workspace_view.dart"
+  },
+  "workspacesChapNhanLoiMoi": "Chấp nhận lời mời",
+  "@workspacesChapNhanLoiMoi": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/join_workspace_view.dart"
+  },
+  "workspacesTenWorkspacePhaiTu1Den100": "Tên workspace phải từ 1 đến 100 ký tự.",
+  "@workspacesTenWorkspacePhaiTu1Den100": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_general_view.dart"
+  },
+  "workspacesDaLuuCaiDatWorkspace": "Đã lưu cài đặt workspace",
+  "@workspacesDaLuuCaiDatWorkspace": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_general_view.dart"
+  },
+  "workspacesCaiDatWorkspace": "Cài đặt workspace",
+  "@workspacesCaiDatWorkspace": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_general_view.dart"
+  },
+  "workspacesThongTinChung": "Thông tin chung",
+  "@workspacesThongTinChung": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_general_view.dart"
+  },
+  "workspacesTenWorkspace": "Tên workspace *",
+  "@workspacesTenWorkspace": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_general_view.dart"
+  },
+  "workspacesMuiGio": "Múi giờ",
+  "@workspacesMuiGio": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_general_view.dart"
+  },
+  "workspacesAsiaHoChiMinhUtc7": "Asia/Ho_Chi_Minh · UTC+7",
+  "@workspacesAsiaHoChiMinhUtc7": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_general_view.dart"
+  },
+  "workspacesNgayBatDauTuan": "Ngày bắt đầu tuần",
+  "@workspacesNgayBatDauTuan": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_general_view.dart"
+  },
+  "workspacesThuHai": "Thứ Hai",
+  "@workspacesThuHai": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_general_view.dart"
+  },
+  "workspacesChuNhat": "Chủ Nhật",
+  "@workspacesChuNhat": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_general_view.dart"
+  },
+  "workspacesQuyTrinhHoanThanh": "Quy trình hoàn thành",
+  "@workspacesQuyTrinhHoanThanh": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_general_view.dart"
+  },
+  "workspaces1ThanhVienCapNhatTienDo": "1. Thành viên cập nhật tiến độ.",
+  "@workspaces1ThanhVienCapNhatTienDo": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_general_view.dart"
+  },
+  "workspaces2Dat100VaThemMinhChung": "2. Đạt 100% và thêm minh chứng.",
+  "@workspaces2Dat100VaThemMinhChung": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_general_view.dart"
+  },
+  "workspaces3NopReviewChoWorkspaceOwner": "3. Nộp review cho Workspace Owner.",
+  "@workspaces3NopReviewChoWorkspaceOwner": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_general_view.dart"
+  },
+  "workspaces4OwnerDuyetDeChuyenDone": "4. Owner duyệt để chuyển Done.",
+  "@workspaces4OwnerDuyetDeChuyenDone": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_general_view.dart"
+  },
+  "workspacesBanLaWorkspaceOwner": "Bạn là Workspace Owner",
+  "@workspacesBanLaWorkspaceOwner": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_general_view.dart"
+  },
+  "workspacesBanLaWorkspaceMember": "Bạn là Workspace Member",
+  "@workspacesBanLaWorkspaceMember": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_general_view.dart"
+  },
+  "workspacesMaThamGiaVaQuyenSoHuu": "Mã tham gia và quyền sở hữu",
+  "@workspacesMaThamGiaVaQuyenSoHuu": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_general_view.dart"
+  },
+  "workspacesChonKhongGianDeTiepTucCong": "Chọn không gian để tiếp tục công việc cùng nhóm.",
+  "@workspacesChonKhongGianDeTiepTucCong": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_list_view.dart"
+  },
+  "workspacesRepository": "{p0} · {p1} repository",
+  "@workspacesRepository": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_list_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "space.taskPrefix"
+      },
+      "p1": {
+        "description": "space.repositories.length"
+      }
+    }
+  },
+  "workspacesTaoWorkspaceMoi": "Tạo workspace mới",
+  "@workspacesTaoWorkspaceMoi": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_list_view.dart"
+  },
+  "workspacesThamGiaBangMa": "Tham gia bằng mã",
+  "@workspacesThamGiaBangMa": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_list_view.dart"
+  },
+  "workspacesKhongGianLamViecWorkspaces": "Không gian làm việc (Workspaces)",
+  "@workspacesKhongGianLamViecWorkspaces": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_list_view.dart"
+  },
+  "workspacesChonMotWorkspaceDeMoBangSprint": "Chọn một workspace để mở bảng Sprint Kanban, Bảng phân cấp hoặc quản lý GitHub Repositories.",
+  "@workspacesChonMotWorkspaceDeMoBangSprint": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_list_view.dart"
+  },
+  "workspacesNhapMaJoinCode": "Nhập mã Join Code",
+  "@workspacesNhapMaJoinCode": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_list_view.dart"
+  },
+  "workspacesTaoWorkspaceMoi2": "Tạo Workspace Mới",
+  "@workspacesTaoWorkspaceMoi2": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_list_view.dart"
+  },
+  "workspacesDangTaiDanhSachWorkspace": "Đang tải danh sách Workspace...",
+  "@workspacesDangTaiDanhSachWorkspace": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_list_view.dart"
+  },
+  "workspacesChuaCoWorkspaceNao": "Chưa có Workspace nào",
+  "@workspacesChuaCoWorkspaceNao": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_list_view.dart"
+  },
+  "workspacesHayTaoWorkspaceDauTienChoNhom": "Hãy tạo Workspace đầu tiên cho nhóm của bạn hoặc nhập mã Join Code 10 ký tự từ Workspace Owner.",
+  "@workspacesHayTaoWorkspaceDauTienChoNhom": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_list_view.dart"
+  },
+  "workspacesTaoWorkspaceDauTien2": "Tạo Workspace đầu tiên",
+  "@workspacesTaoWorkspaceDauTien2": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_list_view.dart"
+  },
+  "workspacesWoOwner": "WO · Owner",
+  "@workspacesWoOwner": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_list_view.dart"
+  },
+  "workspacesWmMember": "WM · Member",
+  "@workspacesWmMember": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_list_view.dart"
+  },
+  "workspacesPrefixGithubRepos": "Prefix: #{p0} · {p1} GitHub repos",
+  "@workspacesPrefixGithubRepos": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_list_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "workspace.taskPrefix"
+      },
+      "p1": {
+        "description": "workspace.repositories.length"
+      }
+    }
+  },
+  "workspacesBangKanban": "Bảng Kanban",
+  "@workspacesBangKanban": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_list_view.dart"
+  },
+  "workspacesCaiDat": "Cài đặt",
+  "@workspacesCaiDat": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_list_view.dart"
+  },
+  "workspacesTenWorkspace2": "Tên Workspace",
+  "@workspacesTenWorkspace2": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_list_view.dart"
+  },
+  "workspacesViDuAcmeCorpDev": "Ví dụ: Acme Corp Dev",
+  "@workspacesViDuAcmeCorpDev": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_list_view.dart"
+  },
+  "workspacesMaTienToCongViecTaskPrefix": "Mã tiền tố công việc (Task Prefix)",
+  "@workspacesMaTienToCongViecTaskPrefix": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_list_view.dart"
+  },
+  "workspacesViDuPlnHoacTask210": "Ví dụ: PLN hoặc TASK (2–10 ký tự in hoa)",
+  "@workspacesViDuPlnHoacTask210": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_list_view.dart"
+  },
+  "workspacesTaoWorkspace2": "Tạo Workspace",
+  "@workspacesTaoWorkspace2": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_list_view.dart"
+  },
+  "workspacesKetNoiGithubRepository": "Kết nối GitHub Repository",
+  "@workspacesKetNoiGithubRepository": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesBuoc1MoTrangCaiDatGithub": "Bước 1: Mở trang cài đặt GitHub App cho tổ chức/tài khoản của bạn nếu chưa cài đặt.",
+  "@workspacesBuoc1MoTrangCaiDatGithub": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesMoCaiDatGithubAppInstallationLink": "Mở cài đặt GitHub App (Installation Link)",
+  "@workspacesMoCaiDatGithubAppInstallationLink": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesBuoc2NhapInstallationIdDaCap": "Bước 2: Nhập Installation ID đã cấp quyền để tải danh sách kho mã nguồn khả dụng.",
+  "@workspacesBuoc2NhapInstallationIdDaCap": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesInstallationIdViDu48291032": "Installation ID (ví dụ: 48291032)",
+  "@workspacesInstallationIdViDu48291032": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesTaiDanhSach": "Tải danh sách",
+  "@workspacesTaiDanhSach": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesChonRepositoryDeKetNoi": "Chọn Repository để kết nối:",
+  "@workspacesChonRepositoryDeKetNoi": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesKetNoi": "Kết nối",
+  "@workspacesKetNoi": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesDaTaoLoiMoiMotLan": "Đã tạo lời mời một lần",
+  "@workspacesDaTaoLoiMoiMotLan": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesLuuYBaoMatTokenLoiMoi": "Lưu ý bảo mật: Token lời mời chỉ hiển thị MỘT LẦN duy nhất tại đây (server chỉ lưu mã băm). Hãy sao chép và gửi cho {p0}.",
+  "@workspacesLuuYBaoMatTokenLoiMoi": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "created.invitation.email"
+      }
+    }
+  },
+  "workspacesSaoChepLienKet": "Sao chép liên kết",
+  "@workspacesSaoChepLienKet": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesDaSaoChepLienKetLoiMoi": "Đã sao chép liên kết lời mời.",
+  "@workspacesDaSaoChepLienKetLoiMoi": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesDangTaiWorkspace": "Đang tải workspace...",
+  "@workspacesDangTaiWorkspace": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesGithubRepositories": "GitHub Repositories",
+  "@workspacesGithubRepositories": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesTaiLaiThanhVien": "Tải lại thành viên",
+  "@workspacesTaiLaiThanhVien": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesMaThamGiaWorkspace": "Mã tham gia workspace",
+  "@workspacesMaThamGiaWorkspace": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesRepositoryDuocLienKet": "{p0} repository được liên kết",
+  "@workspacesRepositoryDuocLienKet": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "repos.length"
+      }
+    }
+  },
+  "workspacesDongBoTatCa": "Đồng bộ tất cả",
+  "@workspacesDongBoTatCa": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesKetNoiRepository": "Kết nối repository",
+  "@workspacesKetNoiRepository": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesTaiLaiRepositories": "Tải lại repositories",
+  "@workspacesTaiLaiRepositories": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesMoiThanhVien": "Mời thành viên",
+  "@workspacesMoiThanhVien": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesGuiLoiMoiThamGiaWorkspaceBang": "Gửi lời mời tham gia workspace bằng email Google.",
+  "@workspacesGuiLoiMoiThamGiaWorkspaceBang": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesEmail": "Email *",
+  "@workspacesEmail": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesTenCongtyCom": "ten@congty.com",
+  "@workspacesTenCongtyCom": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesVaiTro": "Vai trò",
+  "@workspacesVaiTro": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesThanhVienCoTheXemCongViec": "Thành viên có thể xem công việc và cập nhật các task được giao.",
+  "@workspacesThanhVienCoTheXemCongViec": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesGuiLoiMoi": "Gửi lời mời",
+  "@workspacesGuiLoiMoi": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesChuaCoGithubRepositoryNaoDuocKet": "Chưa có GitHub Repository nào được kết nối",
+  "@workspacesChuaCoGithubRepositoryNaoDuocKet": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesKetNoiKhoMaNguonGithubDe": "Kết nối kho mã nguồn GitHub để kiểm tra bằng chứng Pull Request khi thành viên nộp task review.",
+  "@workspacesKetNoiKhoMaNguonGithubDe": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesChiWorkspaceOwnerWoMoiCoQuyen": "Chỉ Workspace Owner (WO) mới có quyền liên kết hoặc ngắt kết nối GitHub Repository.",
+  "@workspacesChiWorkspaceOwnerWoMoiCoQuyen": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesKetNoiRepoMoi": "Kết nối Repo Mới",
+  "@workspacesKetNoiRepoMoi": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesNgatKetNoi": "Ngắt kết nối {p0}?",
+  "@workspacesNgatKetNoi": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "repo.fullName"
+      }
+    }
+  },
+  "workspacesCacBanNopCuVanGiuLich": "Các bản nộp cũ vẫn giữ lịch sử, nhưng các lần nộp mới sẽ không thể gắn PR từ kho này.",
+  "@workspacesCacBanNopCuVanGiuLich": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesNgatKetNoi2": "Ngắt kết nối",
+  "@workspacesNgatKetNoi2": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesXoaKhoiWorkspace": "Xóa {p0} khỏi workspace?",
+  "@workspacesXoaKhoiWorkspace": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "member.displayName"
+      }
+    }
+  },
+  "workspacesThanhVienSeMatQuyenTruyCap": "Thành viên sẽ mất quyền truy cập và được gỡ khỏi các task đang được giao.",
+  "@workspacesThanhVienSeMatQuyenTruyCap": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesXoaThanhVien": "Xóa thành viên",
+  "@workspacesXoaThanhVien": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesThaoTacThanhVien": "Thao tác thành viên",
+  "@workspacesThaoTacThanhVien": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesChuyenQuyenOwnerCho": "Chuyển quyền Owner cho {p0}?",
+  "@workspacesChuyenQuyenOwnerCho": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "member.displayName"
+      }
+    }
+  },
+  "workspacesBanSeTroThanhMemberSauKhi": "Bạn sẽ trở thành Member sau khi chuyển quyền.",
+  "@workspacesBanSeTroThanhMemberSauKhi": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesChuyenQuyen": "Chuyển quyền",
+  "@workspacesChuyenQuyen": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesXoaKhoiWorkspace2": "Xóa khỏi workspace",
+  "@workspacesXoaKhoiWorkspace2": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesChuyenQuyenOwner": "Chuyển quyền Owner",
+  "@workspacesChuyenQuyenOwner": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesBan2": " · Bạn",
+  "@workspacesBan2": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesThanhVienLoiMoiDangCho": "{p0} thành viên · {p1} lời mời đang chờ",
+  "@workspacesThanhVienLoiMoiDangCho": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "members.length"
+      },
+      "p1": {
+        "description": "invites.where((i) => i.status == InvitationStatus.pending).length"
+      }
+    }
+  },
+  "workspacesNgayThamGia": "Ngày tham gia",
+  "@workspacesNgayThamGia": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesHoatDong": "Hoạt động",
+  "@workspacesHoatDong": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesLoiMoiDangCho": "Lời mời đang chờ",
+  "@workspacesLoiMoiDangCho": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesHetHan": "Hết hạn {p0}",
+  "@workspacesHetHan": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "DateTimeFormatter.dayMonthYear(invite.expiresAt)"
+      }
+    }
+  },
+  "workspacesThuHoi": "Thu hồi",
+  "@workspacesThuHoi": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesChiWorkspaceOwnerWoMoiCoQuyen2": "Chỉ Workspace Owner (WO) mới có quyền xem, xoay mới hoặc vô hiệu hóa mã Join Code.",
+  "@workspacesChiWorkspaceOwnerWoMoiCoQuyen2": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesMaThamGiaNhanhWorkspaceJoinCode": "Mã tham gia nhanh (Workspace Join Code)",
+  "@workspacesMaThamGiaNhanhWorkspaceJoinCode": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesLuuYXoayMaMoiHoacTat": "Lưu ý: Xoay mã mới hoặc tắt mã chỉ chặn các lượt tham gia tiếp theo, KHÔNG tự xóa các thành viên đã tham gia trước đó.",
+  "@workspacesLuuYXoayMaMoiHoacTat": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesDangTatChuaCoMaHoatDong": "ĐANG TẮT (Chưa có mã hoạt động)",
+  "@workspacesDangTatChuaCoMaHoatDong": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesSaoChepMa": "Sao chép mã",
+  "@workspacesSaoChepMa": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesDaSaoChepJoinCode": "Đã sao chép Join Code.",
+  "@workspacesDaSaoChepJoinCode": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesXoayMaMoiRotate": "Xoay mã mới (Rotate)",
+  "@workspacesXoayMaMoiRotate": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesTatMaJoin": "Tắt mã Join",
+  "@workspacesTatMaJoin": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesChuyenNhuongQuyenSoHuuTransferOwnership": "Chuyển nhượng quyền sở hữu (Transfer Ownership)",
+  "@workspacesChuyenNhuongQuyenSoHuuTransferOwnership": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesWorkspaceOwnerBatBuocChuyenQuyenSo": "Workspace Owner bắt buộc chuyển quyền sở hữu cho một thành viên khác trước khi rời khỏi Workspace.",
+  "@workspacesWorkspaceOwnerBatBuocChuyenQuyenSo": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesHienChuaCoThanhVienNaoKhac": "Hiện chưa có thành viên nào khác trong Workspace để chuyển nhượng.",
+  "@workspacesHienChuaCoThanhVienNaoKhac": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesChuyenWoCho": "Chuyển WO cho {p0}",
+  "@workspacesChuyenWoCho": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "candidate.displayName"
+      }
+    }
+  },
+  "workspacesSauKhiChuyenNhuongBanSeTro": "Sau khi chuyển nhượng, bạn sẽ trở thành Workspace Member (WM).",
+  "@workspacesSauKhiChuyenNhuongBanSeTro": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesRoiKhoiWorkspace": "Rời khỏi Workspace",
+  "@workspacesRoiKhoiWorkspace": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesBanDangLaWorkspaceOwnerNenHe": "Bạn đang là Workspace Owner nên hệ thống sẽ chặn rời khỏi cho tới khi chuyển quyền sở hữu.",
+  "@workspacesBanDangLaWorkspaceOwnerNenHe": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesKhiRoiKhoiWorkspaceBanSeMat": "Khi rời khỏi Workspace, bạn sẽ mất quyền truy cập bảng công việc và bị gỡ khỏi các task được giao.",
+  "@workspacesKhiRoiKhoiWorkspaceBanSeMat": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesRoiKhoiWorkspaceNay": "Rời khỏi Workspace này",
+  "@workspacesRoiKhoiWorkspaceNay": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesRoiKhoi": "Rời khỏi {p0}?",
+  "@workspacesRoiKhoi": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "workspace.name"
+      }
+    }
+  },
+  "workspacesXacNhanRoiKhoiKhongGianLam": "Xác nhận rời khỏi không gian làm việc này?",
+  "@workspacesXacNhanRoiKhoiKhongGianLam": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesRoiKhoi2": "Rời khỏi",
+  "@workspacesRoiKhoi2": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesDaLienKetVoiWorkspaceDeTu": "Đã liên kết với Workspace để tự động xác thực bằng chứng Pull Request khi thành viên nộp task review.",
+  "@workspacesDaLienKetVoiWorkspaceDeTu": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "workspacesInstallation": "Installation: {p0}",
+  "@workspacesInstallation": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "repo.installationId"
+      }
+    }
+  },
+  "workspacesRepoId": "Repo ID: {p0}",
+  "@workspacesRepoId": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart",
+    "placeholders": {
+      "p0": {
+        "description": "repo.githubId"
+      }
+    }
+  },
+  "workspacesSyncNgay": "Sync Ngay",
+  "@workspacesSyncNgay": {
+    "description": "Display copy from lib/features/workspaces/presentation/views/workspace_settings_view.dart"
+  },
+  "appUnsupportedDocumentFormat": "Unsupported document format: {p0}",
+  "@appUnsupportedDocumentFormat": {
+    "description": "Display copy from lib/shared/domain/models/disnote_document.dart",
+    "placeholders": {
+      "p0": {
+        "description": "format"
+      }
+    }
+  },
+  "appUnsupportedSchemaversion": "Unsupported schemaVersion: {p0}",
+  "@appUnsupportedSchemaversion": {
+    "description": "Display copy from lib/shared/domain/models/disnote_document.dart",
+    "placeholders": {
+      "p0": {
+        "description": "schemaVersion"
+      }
+    }
+  },
+  "appDocumentIdIsRequired": "Document id is required.",
+  "@appDocumentIdIsRequired": {
+    "description": "Display copy from lib/shared/domain/models/disnote_document.dart"
+  },
+  "appDocumentBlocksMustBeAList": "Document blocks must be a list.",
+  "@appDocumentBlocksMustBeAList": {
+    "description": "Display copy from lib/shared/domain/models/disnote_document.dart"
+  },
+  "appDocumentMetadataMustBeAnObject": "Document metadata must be an object.",
+  "@appDocumentMetadataMustBeAnObject": {
+    "description": "Display copy from lib/shared/domain/models/disnote_document.dart"
+  },
+  "appInvalidAssetid": "Invalid assetId: {p0}",
+  "@appInvalidAssetid": {
+    "description": "Display copy from lib/shared/domain/models/disnote_document.dart",
+    "placeholders": {
+      "p0": {
+        "description": "assetId"
+      }
+    }
+  },
+  "appAnhDinhKem": "Ảnh đính kèm",
+  "@appAnhDinhKem": {
+    "description": "Display copy from lib/shared/domain/models/disnote_document.dart"
+  },
+  "appDuLieuPhanTrangKhongHopLe": "Dữ liệu phân trang không hợp lệ. Hãy tải lại.",
+  "@appDuLieuPhanTrangKhongHopLe": {
+    "description": "Display copy from lib/shared/domain/models/page_result.dart"
+  },
+  "appChuaGiao": "Chưa giao",
+  "@appChuaGiao": {
+    "description": "Display copy from lib/shared/presentation/widgets/app_avatar.dart"
+  },
+  "appFormatted": "+{p0}",
+  "@appFormatted": {
+    "description": "Display copy from lib/shared/presentation/widgets/app_avatar.dart",
+    "placeholders": {
+      "p0": {
+        "description": "overflow"
+      }
+    }
+  },
+  "appInProgress": "In Progress ({p0}%)",
+  "@appInProgress": {
+    "description": "Display copy from lib/shared/presentation/widgets/app_badge.dart",
+    "placeholders": {
+      "p0": {
+        "description": "progress"
+      }
+    }
+  },
+  "appInReview": "In Review ({p0}%)",
+  "@appInReview": {
+    "description": "Display copy from lib/shared/presentation/widgets/app_badge.dart",
+    "placeholders": {
+      "p0": {
+        "description": "progress"
+      }
+    }
+  },
+  "appHuyBo": "Hủy bỏ",
+  "@appHuyBo": {
+    "description": "Display copy from lib/shared/presentation/widgets/app_confirm_dialog.dart"
+  },
+  "appKhongTheTaiDuLieu": "Không thể tải dữ liệu",
+  "@appKhongTheTaiDuLieu": {
+    "description": "Display copy from lib/shared/presentation/widgets/app_error_view.dart"
+  },
+  "appDangTaiDuLieu": "Đang tải dữ liệu...",
+  "@appDangTaiDuLieu": {
+    "description": "Display copy from lib/shared/presentation/widgets/app_loading.dart"
+  },
+  "appDangHienThiMuc": "Đang hiển thị {p0} mục",
+  "@appDangHienThiMuc": {
+    "description": "Display copy from lib/shared/presentation/widgets/app_pagination.dart",
+    "placeholders": {
+      "p0": {
+        "description": "loadedCount"
+      }
+    }
+  },
+  "appTaiThem": "Tải thêm",
+  "@appTaiThem": {
+    "description": "Display copy from lib/shared/presentation/widgets/app_pagination.dart"
+  },
+  "appPlannerPenguinPipMascot": "Planner Penguin Pip Mascot",
+  "@appPlannerPenguinPipMascot": {
+    "description": "Display copy from lib/shared/presentation/widgets/planner_svg_icon.dart"
+  },
+  "month1Short": "Jan",
+  "@month1Short": {
+    "description": "Abbreviated month for the Planner date formatter"
+  },
+  "month2Short": "Feb",
+  "@month2Short": {
+    "description": "Abbreviated month for the Planner date formatter"
+  },
+  "month3Short": "Mar",
+  "@month3Short": {
+    "description": "Abbreviated month for the Planner date formatter"
+  },
+  "month4Short": "Apr",
+  "@month4Short": {
+    "description": "Abbreviated month for the Planner date formatter"
+  },
+  "month5Short": "May",
+  "@month5Short": {
+    "description": "Abbreviated month for the Planner date formatter"
+  },
+  "month6Short": "Jun",
+  "@month6Short": {
+    "description": "Abbreviated month for the Planner date formatter"
+  },
+  "month7Short": "Jul",
+  "@month7Short": {
+    "description": "Abbreviated month for the Planner date formatter"
+  },
+  "month8Short": "Aug",
+  "@month8Short": {
+    "description": "Abbreviated month for the Planner date formatter"
+  },
+  "month9Short": "Sep",
+  "@month9Short": {
+    "description": "Abbreviated month for the Planner date formatter"
+  },
+  "month10Short": "Oct",
+  "@month10Short": {
+    "description": "Abbreviated month for the Planner date formatter"
+  },
+  "month11Short": "Nov",
+  "@month11Short": {
+    "description": "Abbreviated month for the Planner date formatter"
+  },
+  "month12Short": "Dec",
+  "@month12Short": {
+    "description": "Abbreviated month for the Planner date formatter"
+  },
+  "weekday1Short": "T2",
+  "@weekday1Short": {
+    "description": "Calendar weekday label, Monday first"
+  },
+  "weekday2Short": "T3",
+  "@weekday2Short": {
+    "description": "Calendar weekday label, Monday first"
+  },
+  "weekday3Short": "T4",
+  "@weekday3Short": {
+    "description": "Calendar weekday label, Monday first"
+  },
+  "weekday4Short": "T5",
+  "@weekday4Short": {
+    "description": "Calendar weekday label, Monday first"
+  },
+  "weekday5Short": "T6",
+  "@weekday5Short": {
+    "description": "Calendar weekday label, Monday first"
+  },
+  "weekday6Short": "T7",
+  "@weekday6Short": {
+    "description": "Calendar weekday label, Monday first"
+  },
+  "weekday7Short": "CN",
+  "@weekday7Short": {
+    "description": "Calendar weekday label, Monday first"
+  },
+  "webDescription": "Planner — Nền tảng quản lý sprint, theo dõi công việc & liên kết GitHub PR.",
+  "@webDescription": {
+    "description": "HTML document description, generated into web/index.html"
+  },
+  "pwaDescription": "Nền tảng quản lý sprint, theo dõi công việc và kiểm duyệt GitHub PR.",
+  "@pwaDescription": {
+    "description": "Installable web application description, generated into web/manifest.json"
+  },
+  "fieldGoogleEmail": "Email Google",
+  "@fieldGoogleEmail": {
+    "description": "Shared navigation, form and domain display label"
+  },
+  "priorityHigh": "Cao",
+  "@priorityHigh": {
+    "description": "Shared navigation, form and domain display label"
+  },
+  "roleWorkspaceMember": "Workspace Member",
+  "@roleWorkspaceMember": {
+    "description": "Shared navigation, form and domain display label"
+  },
+  "navigationJoinWorkspace": "Tham gia workspace",
+  "@navigationJoinWorkspace": {
+    "description": "Shared navigation, form and domain display label"
+  },
+  "roleWorkspaceOwner": "Workspace Owner",
+  "@roleWorkspaceOwner": {
+    "description": "Shared navigation, form and domain display label"
+  },
+  "graphTaskCount": "{p0} task",
+  "@graphTaskCount": {
+    "description": "Task count pill in graph topic node",
+    "placeholders": {
+      "p0": {
+        "description": "taskCount"
+      }
+    }
+  }
+}

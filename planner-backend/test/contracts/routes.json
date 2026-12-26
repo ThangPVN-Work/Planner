@@ -1,0 +1,356 @@
+[
+  {
+    "controller": "AssetsController",
+    "handler": "complete",
+    "method": "POST",
+    "path": "/workspaces/:workspaceId/tasks/:taskId/assets/complete"
+  },
+  {
+    "controller": "AssetsController",
+    "handler": "createIntent",
+    "method": "POST",
+    "path": "/workspaces/:workspaceId/tasks/:taskId/assets/upload-intents"
+  },
+  {
+    "controller": "AssetsController",
+    "handler": "downloadUrl",
+    "method": "POST",
+    "path": "/workspaces/:workspaceId/tasks/:taskId/assets/:assetId/download-url"
+  },
+  {
+    "controller": "AssetsController",
+    "handler": "list",
+    "method": "GET",
+    "path": "/workspaces/:workspaceId/tasks/:taskId/assets"
+  },
+  {
+    "controller": "GithubIntegrationsController",
+    "handler": "available",
+    "method": "GET",
+    "path": "/workspaces/:workspaceId/github/repositories/available"
+  },
+  {
+    "controller": "GithubIntegrationsController",
+    "handler": "connect",
+    "method": "POST",
+    "path": "/workspaces/:workspaceId/github/repositories"
+  },
+  {
+    "controller": "GithubIntegrationsController",
+    "handler": "installationLink",
+    "method": "POST",
+    "path": "/workspaces/:workspaceId/github/installation-link"
+  },
+  {
+    "controller": "GithubIntegrationsController",
+    "handler": "list",
+    "method": "GET",
+    "path": "/workspaces/:workspaceId/github/repositories"
+  },
+  {
+    "controller": "GithubIntegrationsController",
+    "handler": "setup",
+    "method": "GET",
+    "path": "/github/setup"
+  },
+  {
+    "controller": "GithubIntegrationsController",
+    "handler": "unlink",
+    "method": "DELETE",
+    "path": "/workspaces/:workspaceId/github/repositories/:githubId"
+  },
+  {
+    "controller": "GithubIntegrationsController",
+    "handler": "webhook",
+    "method": "POST",
+    "path": "/webhooks/github"
+  },
+  {
+    "controller": "InvitationsController",
+    "handler": "accept",
+    "method": "POST",
+    "path": "/workspace-invitations/accept"
+  },
+  {
+    "controller": "TasksController",
+    "handler": "assignTask",
+    "method": "PUT",
+    "path": "/workspaces/:workspaceId/tasks/:taskId/assignees"
+  },
+  {
+    "controller": "TasksController",
+    "handler": "createImportedTask",
+    "method": "POST",
+    "path": "/workspaces/:workspaceId/imports/:jobId/tasks"
+  },
+  {
+    "controller": "TasksController",
+    "handler": "createTask",
+    "method": "POST",
+    "path": "/workspaces/:workspaceId/tasks"
+  },
+  {
+    "controller": "TasksController",
+    "handler": "createTopic",
+    "method": "POST",
+    "path": "/workspaces/:workspaceId/topics"
+  },
+  {
+    "controller": "TasksController",
+    "handler": "editTask",
+    "method": "PATCH",
+    "path": "/workspaces/:workspaceId/tasks/:taskId"
+  },
+  {
+    "controller": "TasksController",
+    "handler": "getByKey",
+    "method": "GET",
+    "path": "/workspaces/:workspaceId/tasks/by-key/:key"
+  },
+  {
+    "controller": "TasksController",
+    "handler": "getTask",
+    "method": "GET",
+    "path": "/workspaces/:workspaceId/tasks/:taskId"
+  },
+  {
+    "controller": "TasksController",
+    "handler": "getUpdate",
+    "method": "GET",
+    "path": "/workspaces/:workspaceId/tasks/:taskId/updates/:updateId"
+  },
+  {
+    "controller": "TasksController",
+    "handler": "getWorkspaceGraph",
+    "method": "GET",
+    "path": "/workspaces/:workspaceId/graph"
+  },
+  {
+    "controller": "TasksController",
+    "handler": "importJob",
+    "method": "GET",
+    "path": "/workspaces/:workspaceId/imports/:jobId"
+  },
+  {
+    "controller": "TasksController",
+    "handler": "imports",
+    "method": "GET",
+    "path": "/workspaces/:workspaceId/imports"
+  },
+  {
+    "controller": "TasksController",
+    "handler": "listReviews",
+    "method": "GET",
+    "path": "/workspaces/:workspaceId/tasks/:taskId/reviews"
+  },
+  {
+    "controller": "TasksController",
+    "handler": "listTasks",
+    "method": "GET",
+    "path": "/workspaces/:workspaceId/tasks"
+  },
+  {
+    "controller": "TasksController",
+    "handler": "listTopics",
+    "method": "GET",
+    "path": "/workspaces/:workspaceId/topics"
+  },
+  {
+    "controller": "TasksController",
+    "handler": "listUpdates",
+    "method": "GET",
+    "path": "/workspaces/:workspaceId/tasks/:taskId/updates"
+  },
+  {
+    "controller": "TasksController",
+    "handler": "moveTask",
+    "method": "POST",
+    "path": "/workspaces/:workspaceId/tasks/:taskId/move"
+  },
+  {
+    "controller": "TasksController",
+    "handler": "notifications",
+    "method": "GET",
+    "path": "/workspaces/:workspaceId/notifications"
+  },
+  {
+    "controller": "TasksController",
+    "handler": "readNotifications",
+    "method": "PUT",
+    "path": "/workspaces/:workspaceId/notifications/read"
+  },
+  {
+    "controller": "TasksController",
+    "handler": "reopen",
+    "method": "POST",
+    "path": "/workspaces/:workspaceId/tasks/:taskId/reopen"
+  },
+  {
+    "controller": "TasksController",
+    "handler": "review",
+    "method": "POST",
+    "path": "/workspaces/:workspaceId/tasks/:taskId/reviews"
+  },
+  {
+    "controller": "TasksController",
+    "handler": "reviewHistory",
+    "method": "GET",
+    "path": "/workspaces/:workspaceId/review-history"
+  },
+  {
+    "controller": "TasksController",
+    "handler": "saveJob",
+    "method": "PUT",
+    "path": "/workspaces/:workspaceId/imports/:jobId"
+  },
+  {
+    "controller": "TasksController",
+    "handler": "startTask",
+    "method": "POST",
+    "path": "/workspaces/:workspaceId/tasks/:taskId/start"
+  },
+  {
+    "controller": "TasksController",
+    "handler": "submit",
+    "method": "POST",
+    "path": "/workspaces/:workspaceId/tasks/:taskId/submissions"
+  },
+  {
+    "controller": "TasksController",
+    "handler": "updateProgress",
+    "method": "POST",
+    "path": "/workspaces/:workspaceId/tasks/:taskId/updates"
+  },
+  {
+    "controller": "TasksController",
+    "handler": "updateTopic",
+    "method": "PATCH",
+    "path": "/workspaces/:workspaceId/topics/:topicId"
+  },
+  {
+    "controller": "TasksController",
+    "handler": "workflow",
+    "method": "POST",
+    "path": "/workspaces/:workspaceId/tasks/:taskId/workflow"
+  },
+  {
+    "controller": "UsersController",
+    "handler": "bootstrap",
+    "method": "POST",
+    "path": "/auth/bootstrap"
+  },
+  {
+    "controller": "UsersController",
+    "handler": "current",
+    "method": "GET",
+    "path": "/users/me"
+  },
+  {
+    "controller": "UsersController",
+    "handler": "revokeSessions",
+    "method": "POST",
+    "path": "/auth/revoke-sessions"
+  },
+  {
+    "controller": "UsersController",
+    "handler": "updateProfile",
+    "method": "PATCH",
+    "path": "/users/me"
+  },
+  {
+    "controller": "UsersController",
+    "handler": "updateStatus",
+    "method": "PATCH",
+    "path": "/admin/users/:userId/status"
+  },
+  {
+    "controller": "WorkspacesController",
+    "handler": "clearJoinCode",
+    "method": "DELETE",
+    "path": "/workspaces/:workspaceId/join-code"
+  },
+  {
+    "controller": "WorkspacesController",
+    "handler": "create",
+    "method": "POST",
+    "path": "/workspaces"
+  },
+  {
+    "controller": "WorkspacesController",
+    "handler": "createInvitation",
+    "method": "POST",
+    "path": "/workspaces/:workspaceId/invitations"
+  },
+  {
+    "controller": "WorkspacesController",
+    "handler": "get",
+    "method": "GET",
+    "path": "/workspaces/:workspaceId"
+  },
+  {
+    "controller": "WorkspacesController",
+    "handler": "join",
+    "method": "POST",
+    "path": "/workspaces/join"
+  },
+  {
+    "controller": "WorkspacesController",
+    "handler": "joinCode",
+    "method": "GET",
+    "path": "/workspaces/:workspaceId/join-code"
+  },
+  {
+    "controller": "WorkspacesController",
+    "handler": "leave",
+    "method": "POST",
+    "path": "/workspaces/:workspaceId/leave"
+  },
+  {
+    "controller": "WorkspacesController",
+    "handler": "list",
+    "method": "GET",
+    "path": "/workspaces"
+  },
+  {
+    "controller": "WorkspacesController",
+    "handler": "listInvitations",
+    "method": "GET",
+    "path": "/workspaces/:workspaceId/invitations"
+  },
+  {
+    "controller": "WorkspacesController",
+    "handler": "members",
+    "method": "GET",
+    "path": "/workspaces/:workspaceId/members"
+  },
+  {
+    "controller": "WorkspacesController",
+    "handler": "removeMember",
+    "method": "DELETE",
+    "path": "/workspaces/:workspaceId/members/:userId"
+  },
+  {
+    "controller": "WorkspacesController",
+    "handler": "revokeInvitation",
+    "method": "DELETE",
+    "path": "/workspaces/:workspaceId/invitations/:invitationId"
+  },
+  {
+    "controller": "WorkspacesController",
+    "handler": "rotateJoinCode",
+    "method": "POST",
+    "path": "/workspaces/:workspaceId/join-code/rotate"
+  },
+  {
+    "controller": "WorkspacesController",
+    "handler": "transfer",
+    "method": "POST",
+    "path": "/workspaces/:workspaceId/ownership-transfer"
+  },
+  {
+    "controller": "WorkspacesController",
+    "handler": "update",
+    "method": "PATCH",
+    "path": "/workspaces/:workspaceId"
+  }
+]

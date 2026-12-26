@@ -1,0 +1,37 @@
+/// Machine-readable failure codes. Never translate these values.
+abstract final class FailureCodes {
+  static const authCancelled = 'AUTH_CANCELLED';
+  static const authRequired = 'AUTH_REQUIRED';
+  static const authStreamError = 'AUTH_STREAM_ERROR';
+  static const dependencyUnavailable = 'DEPENDENCY_UNAVAILABLE';
+  static const documentSchemaUnsupported = 'DOCUMENT_SCHEMA_UNSUPPORTED';
+  static const duplicateCursor = 'DUPLICATE_CURSOR';
+  static const forbidden = 'FORBIDDEN';
+  static const googleSignInRequired = 'GOOGLE_SIGN_IN_REQUIRED';
+  static const installationNotAuthorized = 'INSTALLATION_NOT_AUTHORIZED';
+  static const invalidEvidence = 'INVALID_EVIDENCE';
+  static const invalidIdToken = 'INVALID_ID_TOKEN';
+  static const invalidResponseFormat = 'INVALID_RESPONSE_FORMAT';
+  static const invalidTaskTransition = 'INVALID_TASK_TRANSITION';
+  static const invitationUnavailable = 'INVITATION_UNAVAILABLE';
+  static const loadFailed = 'LOAD_FAILED';
+  static const networkError = 'NETWORK_ERROR';
+  static const notFound = 'NOT_FOUND';
+  static const ownerTransferRequired = 'OWNER_TRANSFER_REQUIRED';
+  static const payloadTooLarge = 'PAYLOAD_TOO_LARGE';
+  static const rateLimited = 'RATE_LIMITED';
+  static const recentAuthRequired = 'RECENT_AUTH_REQUIRED';
+  static const requestCancelled = 'REQUEST_CANCELLED';
+  static const requestFailed = 'REQUEST_FAILED';
+  static const requestTimeout = 'REQUEST_TIMEOUT';
+  static const resourceConflict = 'RESOURCE_CONFLICT';
+  static const resourceNotFound = 'RESOURCE_NOT_FOUND';
+  static const staleSubmission = 'STALE_SUBMISSION';
+  static const taskVersionConflict = 'TASK_VERSION_CONFLICT';
+  static const unexpectedError = 'UNEXPECTED_ERROR';
+  static const unknownError = 'UNKNOWN_ERROR';
+  static const userSuspended = 'USER_SUSPENDED';
+  static const validationFailed = 'VALIDATION_FAILED';
+  static const workspaceLoadFailed = 'WORKSPACE_LOAD_FAILED';
+  static const workspaceVersionConflict = 'WORKSPACE_VERSION_CONFLICT';
+}

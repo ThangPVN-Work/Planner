@@ -1,0 +1,198 @@
+{
+  "info": {
+    "_postman_id": "1fd2a25f-5eef-40cf-8bb5-b52f8cbe8516",
+    "name": "Planner Backend",
+    "description": "Starter collection for Planner Backend. Health requests are runnable after Part I. Add feature requests only after their API contract is implemented.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{firebaseIdToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const correlationId = pm.variables.replaceIn('{{$guid}}');",
+          "pm.environment.set('correlationId', correlationId);"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "00 - Health",
+      "item": [
+        {
+          "name": "Liveness",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{correlationId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/health/live",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health",
+                "live"
+              ]
+            },
+            "description": "Checks whether the NestJS process is running."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('response is JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('correlation ID is preserved', () => pm.expect(pm.response.headers.get('X-Correlation-Id')).to.eql(pm.environment.get('correlationId')));",
+                  "pm.test('response time is acceptable', () => pm.expect(pm.response.responseTime).to.be.below(Number(pm.environment.get('maxResponseTimeMs'))));",
+                  "const body = pm.response.json();",
+                  "pm.test('body reports ok', () => pm.expect(body.status).to.eql('ok'));",
+                  "pm.test('timestamp is valid', () => pm.expect(Number.isNaN(Date.parse(body.timestamp))).to.eql(false));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Readiness",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{correlationId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/health/ready",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health",
+                "ready"
+              ]
+            },
+            "description": "Checks MongoDB and Redis connectivity."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('correlation ID is preserved', () => pm.expect(pm.response.headers.get('X-Correlation-Id')).to.eql(pm.environment.get('correlationId')));",
+                  "const body = pm.response.json();",
+                  "pm.test('MongoDB is up', () => pm.expect(body.checks.mongodb).to.eql('up'));",
+                  "pm.test('Redis is up', () => pm.expect(body.checks.redis).to.eql('up'));",
+                  "pm.test('response time is acceptable', () => pm.expect(pm.response.responseTime).to.be.below(Number(pm.environment.get('maxResponseTimeMs'))));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "01 - Authentication",
+      "item": [
+        {
+          "name": "Firebase - Sign in development user",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{devEmail}}\",\n  \"password\": \"{{devPassword}}\",\n  \"returnSecureToken\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key={{firebaseWebApiKey}}",
+              "protocol": "https",
+              "host": [
+                "identitytoolkit",
+                "googleapis",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "accounts:signInWithPassword"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{firebaseWebApiKey}}"
+                }
+              ]
+            },
+            "description": "Signs in a dedicated Firebase development account and stores its ID token locally in the active Postman environment."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Firebase sign-in succeeds', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('ID token exists', () => pm.expect(body.idToken).to.be.a('string').and.not.empty);",
+                  "pm.environment.set('firebaseIdToken', body.idToken);",
+                  "pm.environment.set('firebaseRefreshToken', body.refreshToken);",
+                  "pm.environment.set('firebaseUserId', body.localId);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

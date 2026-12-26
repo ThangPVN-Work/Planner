@@ -1,0 +1,239 @@
+{
+  "progress_without_github": {
+    "_id": {
+      "$oid": "0000000000000000000001f7"
+    },
+    "taskId": {
+      "$oid": "000000000000000000000192"
+    },
+    "task_updater": {
+      "$oid": "000000000000000000000003"
+    },
+    "update_type": "progress",
+    "status": "in_progress",
+    "progress": 60,
+    "summary": "UI integration in progress.",
+    "taskVersion": 5,
+    "mentions": [],
+    "createdAt": {
+      "$date": "2026-11-19T03:00:00Z"
+    }
+  },
+  "submission_with_pull_request": {
+    "_id": {
+      "$oid": "0000000000000000000001f5"
+    },
+    "taskId": {
+      "$oid": "000000000000000000000191"
+    },
+    "task_updater": {
+      "$oid": "000000000000000000000002"
+    },
+    "update_type": "submission",
+    "status": "in_review",
+    "progress": 100,
+    "summary": "Google flow ready for review.",
+    "taskVersion": 3,
+    "mentions": [],
+    "createdAt": {
+      "$date": "2026-11-17T03:00:00Z"
+    },
+    "snapshot": {
+      "title": "Google sign-in",
+      "description": {
+        "format": "disnote-document",
+        "schemaVersion": 1,
+        "id": "planner-task-PLN-1-description",
+        "blocks": [
+          {
+            "id": "pln1-body",
+            "type": "paragraph",
+            "version": 1,
+            "props": {},
+            "content": [
+              {
+                "type": "text",
+                "text": "Task demo."
+              }
+            ]
+          }
+        ],
+        "metadata": {
+          "createdAt": "2026-11-15T00:00:00Z",
+          "updatedAt": "2026-11-19T03:00:00Z",
+          "locale": "vi"
+        }
+      },
+      "assignee": [
+        {
+          "$oid": "000000000000000000000002"
+        }
+      ],
+      "mentions": []
+    },
+    "evidence": [
+      {
+        "type": "pull_request",
+        "github": {
+          "repositoryId": "DEMO_BACKEND",
+          "number": 12
+        },
+        "url": "https://github.com/example/planner-backend/pull/12"
+      }
+    ]
+  },
+  "submission_with_normal_link": {
+    "_id": {
+      "$oid": "0000000000000000000001f8"
+    },
+    "taskId": {
+      "$oid": "000000000000000000000193"
+    },
+    "task_updater": {
+      "$oid": "000000000000000000000003"
+    },
+    "update_type": "submission",
+    "status": "in_review",
+    "progress": 100,
+    "summary": "Drag and drop ready for review.",
+    "taskVersion": 3,
+    "mentions": [],
+    "createdAt": {
+      "$date": "2026-11-19T02:00:00Z"
+    },
+    "snapshot": {
+      "title": "Drag task between topics",
+      "description": {
+        "format": "disnote-document",
+        "schemaVersion": 1,
+        "id": "planner-task-PLN-3-description",
+        "blocks": [
+          {
+            "id": "pln3-body",
+            "type": "paragraph",
+            "version": 1,
+            "props": {},
+            "content": [
+              {
+                "type": "text",
+                "text": "Task demo."
+              }
+            ]
+          }
+        ],
+        "metadata": {
+          "createdAt": "2026-11-15T00:00:00Z",
+          "updatedAt": "2026-11-19T03:00:00Z",
+          "locale": "vi"
+        }
+      },
+      "assignee": [
+        {
+          "$oid": "000000000000000000000003"
+        }
+      ],
+      "mentions": []
+    },
+    "evidence": [
+      {
+        "type": "link",
+        "url": "https://example.com/review/pln-3"
+      }
+    ]
+  },
+  "submission_with_image_from_description": {
+    "_id": {
+      "$oid": "0000000000000000000001fa"
+    },
+    "taskId": {
+      "$oid": "000000000000000000000195"
+    },
+    "task_updater": {
+      "$oid": "000000000000000000000004"
+    },
+    "update_type": "submission",
+    "status": "in_review",
+    "progress": 100,
+    "summary": "Image rendering submitted.",
+    "taskVersion": 3,
+    "mentions": [],
+    "createdAt": {
+      "$date": "2026-11-18T02:00:00Z"
+    },
+    "snapshot": {
+      "title": "Render image in task description",
+      "description": {
+        "format": "disnote-document",
+        "schemaVersion": 1,
+        "id": "planner-task-PLN-5-description",
+        "blocks": [
+          {
+            "id": "pln5-body",
+            "type": "paragraph",
+            "version": 1,
+            "props": {},
+            "content": [
+              {
+                "type": "text",
+                "text": "Image viewer with "
+              },
+              {
+                "type": "mention",
+                "entityType": "user",
+                "entityId": "000000000000000000000003",
+                "label": "Minh"
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "link",
+                "href": "https://disnote.app",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Reference"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "pln5-image",
+            "type": "image",
+            "version": 1,
+            "props": {
+              "assetId": "0000000000000000000002bd",
+              "alt": "Image preview"
+            },
+            "content": []
+          }
+        ],
+        "metadata": {
+          "createdAt": "2026-11-15T00:00:00Z",
+          "updatedAt": "2026-11-19T03:00:00Z",
+          "locale": "vi"
+        }
+      },
+      "assignee": [
+        {
+          "$oid": "000000000000000000000004"
+        }
+      ],
+      "mentions": [
+        {
+          "$oid": "000000000000000000000003"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "type": "image",
+        "assetId": {
+          "$oid": "0000000000000000000002bd"
+        }
+      }
+    ]
+  }
+}

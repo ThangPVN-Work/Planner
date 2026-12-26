@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "validator": "DisNote core validateDocument + createDefaultRegistry",
+  "verifiedAgainst": "Installed local core build; public documentation URL could not be fetched",
+  "documentsChecked": 8,
+  "invalidCasesRejected": 4,
+  "canonicalJsonRoundTrips": 8,
+  "imageAssetRefsChecked": 2,
+  "userMentionsChecked": 2,
+  "flutterUI": "not run",
+  "mongoDatabase": "not run"
+}

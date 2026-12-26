@@ -1,0 +1,26 @@
+{
+  "offlineChecks": "passed",
+  "collections": 8,
+  "sampleDocuments": 36,
+  "logicalReferencesChecked": 90,
+  "drawioPages": 1,
+  "connectorCrossings": 0,
+  "connectorTableIntersections": 0,
+  "invalidCasesRejected": 13,
+  "embeddedMembership": "users.workspace_owner / users.workspace_member",
+  "embeddedAssignment": "tasks.assignee: ObjectId[]",
+  "roles": [
+    "admin",
+    "user"
+  ],
+  "workspaceProgress": 68,
+  "doneRatio": 20,
+  "mongoExecution": "NOT RUN: offline validation only; no mongosh and no running Docker engine",
+  "workspaceJoinCode": "unique, optional, rotatable; sample/idempotent-join checks passed",
+  "descriptionStorage": "DisNoteDocument v1 JSON object",
+  "workspaceIdRemovedFrom": [
+    "task_updates",
+    "task_reviews",
+    "assets"
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "users": [
+    {
+      "key": {
+        "firebaseUid": 1
+      },
+      "options": {
+        "unique": true
+      }
+    },
+    {
+      "key": {
+        "workspace_owner": 1
+      },
+      "options": {}
+    },
+    {
+      "key": {
+        "workspace_member": 1
+      },
+      "options": {}
+    }
+  ],
+  "workspaces": [
+    {
+      "key": {
+        "taskPrefix": 1
+      },
+      "options": {
+        "unique": true
+      }
+    },
+    {
+      "key": {
+        "joinCode": 1
+      },
+      "options": {
+        "unique": true,
+        "partialFilterExpression": {
+          "joinCode": {
+            "$type": "string"
+          }
+        }
+      }
+    }
+  ],
+  "workspace_invitations": [
+    {
+      "key": {
+        "tokenHash": 1
+      },
+      "options": {
+        "unique": true
+      }
+    },
+    {
+      "key": {
+        "workspaceId": 1,
+        "email": 1
+      },
+      "options": {
+        "unique": true,
+        "partialFilterExpression": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "key": {
+        "status": 1,
+        "expiresAt": 1
+      },
+      "options": {}
+    }
+  ],
+  "topics": [
+    {
+      "key": {
+        "workspaceId": 1,
+        "position": 1,
+        "_id": 1
+      },
+      "options": {}
+    }
+  ],
+  "tasks": [
+    {
+      "key": {
+        "key": 1
+      },
+      "options": {
+        "unique": true
+      }
+    },
+    {
+      "key": {
+        "workspaceId": 1,
+        "topicId": 1,
+        "status": 1,
+        "position": 1,
+        "_id": 1
+      },
+      "options": {}
+    },
+    {
+      "key": {
+        "workspaceId": 1,
+        "assignee": 1,
+        "status": 1
+      },
+      "options": {}
+    },
+    {
+      "key": {
+        "workspaceId": 1,
+        "status": 1,
+        "dueAt": 1
+      },
+      "options": {}
+    },
+    {
+      "key": {
+        "workspaceId": 1,
+        "createdAt": -1,
+        "_id": -1
+      },
+      "options": {}
+    },
+    {
+      "key": {
+        "workspaceId": 1,
+        "title": "text"
+      },
+      "options": {}
+    }
+  ],
+  "task_updates": [
+    {
+      "key": {
+        "taskId": 1,
+        "taskVersion": 1
+      },
+      "options": {
+        "unique": true
+      }
+    }
+  ],
+  "task_reviews": [
+    {
+      "key": {
+        "updateId": 1,
+        "createdAt": 1
+      },
+      "options": {}
+    }
+  ],
+  "assets": [
+    {
+      "key": {
+        "objectKey": 1
+      },
+      "options": {
+        "unique": true
+      }
+    },
+    {
+      "key": {
+        "taskId": 1
+      },
+      "options": {}
+    }
+  ]
+}

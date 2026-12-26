@@ -1,0 +1,12 @@
+{
+  "pages": 1,
+  "collections": 8,
+  "principalConnectors": 8,
+  "connectorsCrossingTableInteriors": 0,
+  "connectorCrossings": 0,
+  "allForeignKeyTargetsPrinted": true,
+  "canvas": [
+    2100,
+    1950
+  ]
+}

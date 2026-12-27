@@ -49,8 +49,8 @@ services:
       LOG_LEVEL: info
       HTTP_DIAGNOSTICS_ENABLED: "true"
       HTTP_LOG_BODY: "false"
-      MONGODB_URI: mongodb://mongodb:27017/planner
-      REDIS_URL: redis://redis:6379
+      MONGODB_URI: mongodb://${MONGO_ROOT_USER:?Set MongoDB username}:${MONGO_ROOT_PASSWORD:?Set MongoDB password}@mongodb:27017/${MONGO_DB_NAME:-planner}?authSource=admin
+      REDIS_URL: redis://:${REDIS_PASSWORD:?Set Redis password}@redis:6379
       FIREBASE_PROJECT_ID: ${FIREBASE_PROJECT_ID:?Set the Firebase project ID}
       GOOGLE_APPLICATION_CREDENTIALS: /run/secrets/firebase-service-account.json
       R2_ACCOUNT_ID: ${R2_ACCOUNT_ID:?Set the R2 account ID}
@@ -85,11 +85,17 @@ services:
     restart: unless-stopped
     command: [mongod, --bind_ip_all]
     networks: [data]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER:?Set MongoDB username}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?Set MongoDB password}
+      MONGO_INITDB_DATABASE: ${MONGO_DB_NAME:-planner}
     volumes:
       - mongodb-data:/data/db
       - mongodb-config:/data/configdb
     healthcheck:
-      test: [CMD, mongosh, --quiet, --eval, "quit(db.adminCommand({ping: 1}).ok ? 0 : 1)"]
+      test:
+        - CMD-SHELL
+        - mongosh --quiet -u "$$MONGO_INITDB_ROOT_USERNAME" -p "$$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin --eval "quit(db.adminCommand({ping: 1}).ok ? 0 : 1)"
       interval: 5s
       timeout: 5s
       retries: 30
@@ -99,12 +105,19 @@ services:
   redis:
     image: redis:7.4-alpine
     restart: unless-stopped
-    command: [redis-server, --appendonly, "yes"]
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Set Redis password}
+    command:
+      - sh
+      - -c
+      - exec redis-server --appendonly yes --requirepass "$$REDIS_PASSWORD"
     networks: [data]
     volumes:
       - redis-data:/data
     healthcheck:
-      test: [CMD, redis-cli, ping]
+      test:
+        - CMD-SHELL
+        - REDISCLI_AUTH="$$REDIS_PASSWORD" redis-cli ping | grep -q PONG
       interval: 10s
       timeout: 5s
       retries: 5

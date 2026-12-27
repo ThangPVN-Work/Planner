@@ -236,10 +236,29 @@ class _TopicSettings extends ConsumerState<TopicSettingsView> {
                 children: [
                   for (final c in topicColors.entries)
                     ChoiceChip(
-                      label: Text(c.value.$1),
+                      avatar: Container(
+                        width: 10,
+                        height: 10,
+                        decoration: BoxDecoration(
+                          color: c.value.$3,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                      label: Text(
+                        c.value.$1,
+                        style: AppTypography.labelS.copyWith(color: c.value.$3),
+                      ),
                       selected: color == c.key,
                       backgroundColor: c.value.$2,
                       selectedColor: c.value.$2,
+                      side: BorderSide(
+                        color: color == c.key
+                            ? c.value.$3
+                            : c.value.$3.withValues(alpha: 0.25),
+                        width: color == c.key ? 1.5 : 1,
+                      ),
+                      showCheckmark: true,
+                      checkmarkColor: c.value.$3,
                       onSelected: (_) => setState(() => color = c.key),
                     ),
                 ],

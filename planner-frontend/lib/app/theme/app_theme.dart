@@ -32,7 +32,28 @@ abstract final class AppTheme {
       textTheme: AppTypography.textTheme,
       scaffoldBackgroundColor: AppColors.canvasWarm,
       dividerColor: AppColors.warmDivider,
+      hoverColor: AppColors.tealBadgeBg.withValues(alpha: 0.45),
+      focusColor: AppColors.tealBadgeBg.withValues(alpha: 0.55),
+      highlightColor: AppColors.tealBadgeBg.withValues(alpha: 0.35),
       splashFactory: InkRipple.splashFactory,
+      popupMenuTheme: PopupMenuThemeData(
+        color: AppColors.surface,
+        surfaceTintColor: Colors.transparent,
+        elevation: 6,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: const BorderSide(color: AppColors.warmDivider),
+        ),
+      ),
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: FadeUpwardsPageTransitionsBuilder(),
+          TargetPlatform.iOS: FadeUpwardsPageTransitionsBuilder(),
+          TargetPlatform.linux: FadeUpwardsPageTransitionsBuilder(),
+          TargetPlatform.macOS: FadeUpwardsPageTransitionsBuilder(),
+          TargetPlatform.windows: FadeUpwardsPageTransitionsBuilder(),
+        },
+      ),
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.surface,
         foregroundColor: AppColors.slateCharcoal,

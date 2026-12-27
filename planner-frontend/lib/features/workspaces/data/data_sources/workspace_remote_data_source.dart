@@ -88,6 +88,7 @@ final class WorkspaceRemoteDataSource {
     String? timezone,
     int? weekStartsOn,
     List<String>? labels,
+    List<String>? reviewerIds,
   }) async {
     final raw = await _api.patch<Object?>(
       ApiPaths.workspace(workspaceId),
@@ -97,6 +98,7 @@ final class WorkspaceRemoteDataSource {
         'timezone': ?timezone,
         'weekStartsOn': ?weekStartsOn,
         'labels': ?labels,
+        'reviewerIds': ?reviewerIds,
         'expectedVersion': expectedVersion,
       },
     );

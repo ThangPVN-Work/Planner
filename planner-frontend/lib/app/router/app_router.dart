@@ -71,6 +71,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
     ),
     routes: [
+      GoRoute(
+        path: AppRoutes.authGate,
+        builder: (_, _) => const AuthCheckingView(),
+      ),
       GoRoute(path: AppRoutes.welcome, builder: (_, _) => const WelcomeView()),
       GoRoute(
         path: AppRoutes.login,
@@ -155,28 +159,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             ),
           ),
           GoRoute(
-            path: '/workspaces/:workspaceId/tasks/:taskId',
-            builder: (context, state) => TaskPane(
-              workspace: state.pathParameters['workspaceId']!,
-              child: TaskDetailView(
-                key: ValueKey(state.uri.path),
-                workspaceId: state.pathParameters['workspaceId']!,
-                taskId: state.pathParameters['taskId']!,
-              ),
-            ),
-          ),
-          GoRoute(
-            path: '/workspaces/:workspaceId/tasks/:taskId/review/:updateId',
-            builder: (context, state) => TaskPane(
-              workspace: state.pathParameters["workspaceId"]!,
-              child: SubmissionReviewView(
-                workspaceId: state.pathParameters['workspaceId']!,
-                taskId: state.pathParameters['taskId']!,
-                updateId: state.pathParameters['updateId']!,
-              ),
-            ),
-          ),
-          GoRoute(
             path: '/workspaces/:workspaceId/repositories',
             builder: (context, state) => WorkspaceManagementView(
               workspaceId: state.pathParameters['workspaceId']!,
@@ -205,6 +187,28 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             ),
           ),
         ],
+      ),
+      GoRoute(
+        path: '/workspaces/:workspaceId/tasks/:taskId',
+        builder: (context, state) => TaskPane(
+          workspace: state.pathParameters['workspaceId']!,
+          child: TaskDetailView(
+            key: ValueKey(state.uri.path),
+            workspaceId: state.pathParameters['workspaceId']!,
+            taskId: state.pathParameters['taskId']!,
+          ),
+        ),
+      ),
+      GoRoute(
+        path: '/workspaces/:workspaceId/tasks/:taskId/review/:updateId',
+        builder: (context, state) => TaskPane(
+          workspace: state.pathParameters['workspaceId']!,
+          child: SubmissionReviewView(
+            workspaceId: state.pathParameters['workspaceId']!,
+            taskId: state.pathParameters['taskId']!,
+            updateId: state.pathParameters['updateId']!,
+          ),
+        ),
       ),
     ],
   );

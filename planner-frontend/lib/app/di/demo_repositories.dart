@@ -677,6 +677,7 @@ final class DemoWorkspaceRepository implements WorkspaceRepository {
     String? timezone,
     int? weekStartsOn,
     List<String>? labels,
+    List<String>? reviewerIds,
   }) async {
     final existing = _store.workspaces[workspaceId];
     if (existing == null) {
@@ -694,6 +695,7 @@ final class DemoWorkspaceRepository implements WorkspaceRepository {
       timezone: timezone ?? existing.timezone,
       weekStartsOn: weekStartsOn ?? existing.weekStartsOn,
       labels: labels ?? existing.labels,
+      reviewerIds: reviewerIds ?? existing.reviewerIds,
       taskPrefix: existing.taskPrefix,
       version: existing.version + 1,
       repositories: existing.repositories,

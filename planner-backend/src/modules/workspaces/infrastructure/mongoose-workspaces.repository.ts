@@ -163,10 +163,15 @@ export class MongooseWorkspacesRepository implements WorkspacesRepository {
     _tx: unknown,
     settings: WorkspaceSettings = {},
   ): Promise<Workspace | null> {
+    const { reviewerIds, ...rest } = settings;
+    const patch: Record<string, unknown> = { name, ...rest };
+    if (reviewerIds !== undefined) {
+      patch.reviewerIds = reviewerIds.map((rid) => new Types.ObjectId(rid));
+    }
     const row = await this.workspaces
       .findOneAndUpdate(
         { _id: id, version: expectedVersion },
-        { $set: { name, ...settings }, $inc: { version: 1 } },
+        { $set: patch, $inc: { version: 1 } },
         { new: true },
       )
       .lean()
@@ -388,6 +393,7 @@ export class MongooseWorkspacesRepository implements WorkspacesRepository {
       timezone: workspace.timezone ?? 'Asia/Ho_Chi_Minh',
       weekStartsOn: workspace.weekStartsOn ?? 1,
       labels: workspace.labels ?? [],
+      reviewerIds: (workspace.reviewerIds ?? []).map((id) => id.toHexString()),
       taskPrefix: workspace.taskPrefix,
       ...(workspace.joinCode ? { joinCode: workspace.joinCode } : {}),
       ...(workspace.joinCodeExpiresAt

@@ -13,9 +13,11 @@ import '../../../../app/di/session_provider.dart';
 import '../../../../app/router/app_routes.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_typography.dart';
+import '../../../../core/error/result.dart';
 import '../../../../features/assets/presentation/widgets/upload_panel.dart';
 import '../../../../features/task_reviews/domain/entities/evidence.dart';
 import '../../../../features/task_updates/presentation/widgets/task_update_tile.dart';
+import '../../../../features/topics/presentation/topic_colors.dart';
 import '../../../../features/topics/presentation/view_models/topic_view_model.dart';
 import '../../../../features/workspaces/domain/entities/workspace.dart';
 import '../../../../features/workspaces/domain/entities/workspace_member.dart';
@@ -32,6 +34,7 @@ import '../../domain/entities/task_status.dart';
 import '../view_models/task_detail_view_model.dart';
 import '../view_models/task_board_view_model.dart';
 import '../widgets/assignee_picker.dart';
+import '../widgets/disnote_editor_panel.dart';
 import '../widgets/task_description_reader.dart';
 
 /// Matches Figma `04 · Task Detail / Progress Update & PR Review Flow` (node `26:250` & `M04`).
@@ -51,18 +54,20 @@ class TaskDetailView extends ConsumerStatefulWidget {
 
 class _TaskDetailViewState extends ConsumerState<TaskDetailView> {
   final _titleEditCtrl = TextEditingController();
-  final _descEditCtrl = TextEditingController();
+  final _labelsCtrl = TextEditingController();
+  final _editorCtrl = DisNoteEditorController();
   final _progressSummaryCtrl = TextEditingController();
   final _evidenceUrlCtrl = TextEditingController();
 
   bool _editingContent = false;
+  String? _seededEditTaskId;
   bool _hasUnsavedDraft = false;
   int? _draftProgress;
   bool _badPercent = false;
   final _evidenceKey = GlobalKey();
   bool _submissionSeeded = false;
   final _percent = TextEditingController();
-  String _priority = 'low', _labels = '';
+  String _priority = 'low';
   String? _editTopic;
   DateTime? _editStart, _editDue;
 
@@ -73,23 +78,28 @@ class _TaskDetailViewState extends ConsumerState<TaskDetailView> {
   void dispose() {
     _percent.dispose();
     _titleEditCtrl.dispose();
-    _descEditCtrl.dispose();
+    _labelsCtrl.dispose();
+    _editorCtrl.dispose();
     _progressSummaryCtrl.dispose();
     _evidenceUrlCtrl.dispose();
     super.dispose();
   }
 
+  void _seedDraft(PlannerTask task, {required bool notifyEditor}) {
+    _editingContent = true;
+    _priority = priorities.containsKey(task.priority) ? task.priority : 'low';
+    _editTopic = task.topicId;
+    _editStart = task.startAt;
+    _editDue = task.dueAt;
+    _labelsCtrl.text = task.labels.join(', ');
+    _hasUnsavedDraft = false;
+    _titleEditCtrl.text = task.title;
+    _editorCtrl.loadFromDocument(task.description, notify: notifyEditor);
+  }
+
   void _startEditing(PlannerTask task) {
     setState(() {
-      _editingContent = true;
-      _priority = task.priority;
-      _editTopic = task.topicId;
-      _editStart = task.startAt;
-      _editDue = task.dueAt;
-      _labels = task.labels.join(', ');
-      _hasUnsavedDraft = false;
-      _titleEditCtrl.text = task.title;
-      _descEditCtrl.text = task.description.toPlainText(includeMentions: false);
+      _seedDraft(task, notifyEditor: true);
     });
   }
 
@@ -214,8 +224,13 @@ class _TaskDetailViewState extends ConsumerState<TaskDetailView> {
         message: AppStrings.tasksDangTaiChiTietCongViec,
       );
     }
-    if (state.task == null || state.loadFailure != null) {
+    if (state.loadFailure != null) {
       return AppErrorView(failure: state.loadFailure!, onRetry: vm.load);
+    }
+    if (state.task == null) {
+      return const AppLoadingView(
+        message: AppStrings.tasksDangTaiChiTietCongViec,
+      );
     }
     final task = state.task!, session = ref.watch(sessionProvider).session;
     final workspace = ref
@@ -228,6 +243,12 @@ class _TaskDetailViewState extends ConsumerState<TaskDetailView> {
     final canEdit =
         task.capabilities?.canEdit ?? task.status.isEditableByPolicy;
     final canTrack = canEdit && task.assigneeIds.contains(session?.id);
+    if (canEdit && _seededEditTaskId != task.id) {
+      _seededEditTaskId = task.id;
+      _seedDraft(task, notifyEditor: false);
+    } else if (!canEdit && _editingContent) {
+      _editingContent = false;
+    }
     if (task.progress == 100 && !_submissionSeeded) {
       _submissionSeeded = true;
       _progressSummaryCtrl.text = state.updates.firstOrNull?.summary ?? "";
@@ -271,71 +292,181 @@ class _TaskDetailViewState extends ConsumerState<TaskDetailView> {
             ),
           ),
           Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _buildLeftColumn(
-                    task: task,
-                    workspace: workspace,
-                    membersById: membersById,
-                    canEdit: canEdit,
-                    canTrackOrSubmit: canTrack,
-                    progressValue: _draftProgress ?? task.progress,
-                    detailState: state,
-                    vm: vm,
-                  ),
-                  const SizedBox(height: 20),
-                  WorkflowActions(
-                    task: task,
-                    owner: session?.ownsWorkspace(widget.workspaceId) ?? false,
-                    user: session?.id ?? '',
-                    vm: vm,
-                  ),
-                  if (task.currentUpdateId != null &&
-                      (task.status == TaskStatus.inReview ||
-                          task.status == TaskStatus.done))
-                    AppButton(
-                      label: task.status == TaskStatus.inReview
-                          ? AppStrings.tasksMoBanNopDeDuyet
-                          : AppStrings.tasksXemLaiBanDaNop,
-                      variant: AppButtonVariant.outline,
-                      onPressed: () => context.go(
-                        AppRoutes.submissionReview(
-                          widget.workspaceId,
-                          task.id,
-                          task.currentUpdateId!,
+            child: LayoutBuilder(
+              builder: (context, box) {
+                final wide = box.maxWidth >= 780;
+                final sidebar = Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    WorkflowActions(
+                      task: task,
+                      owner:
+                          session?.ownsWorkspace(widget.workspaceId) ?? false,
+                      user: session?.id ?? '',
+                      vm: vm,
+                    ),
+                    if (task.currentUpdateId != null &&
+                        (task.status == TaskStatus.inReview ||
+                            task.status == TaskStatus.done)) ...[
+                      const SizedBox(height: 12),
+                      AppButton(
+                        label: task.status == TaskStatus.inReview
+                            ? AppStrings.tasksMoBanNopDeDuyet
+                            : AppStrings.tasksXemLaiBanDaNop,
+                        variant: AppButtonVariant.outline,
+                        onPressed: () => context.go(
+                          AppRoutes.submissionReview(
+                            widget.workspaceId,
+                            task.id,
+                            task.currentUpdateId!,
+                          ),
                         ),
                       ),
+                    ],
+                    const SizedBox(height: 16),
+                    _propertiesSidebar(
+                      task: task,
+                      members: membersById,
+                      canEdit: canEdit,
+                      vm: vm,
                     ),
-                ],
-              ),
+                    const Divider(height: 28, color: AppColors.warmDivider),
+                    _buildProgressAndEvidence(
+                      task: task,
+                      workspace: workspace,
+                      membersById: membersById,
+                      canTrackOrSubmit: canTrack,
+                      progressValue: _draftProgress ?? task.progress,
+                      detailState: state,
+                      vm: vm,
+                    ),
+                  ],
+                );
+
+                if (wide) {
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(
+                        child: SingleChildScrollView(
+                          padding: const EdgeInsets.fromLTRB(32, 12, 28, 28),
+                          child: _buildLeftColumn(
+                            task: task,
+                            workspace: workspace,
+                            membersById: membersById,
+                            canEdit: canEdit,
+                            canTrackOrSubmit: canTrack,
+                            progressValue: _draftProgress ?? task.progress,
+                            detailState: state,
+                            vm: vm,
+                            showInlineProperties: false,
+                            showInlineProgress: false,
+                          ),
+                        ),
+                      ),
+                      Container(
+                        width: 340,
+                        decoration: BoxDecoration(
+                          color: AppColors.canvasWarm.withValues(alpha: 0.45),
+                          border: const Border(
+                            left: BorderSide(color: AppColors.warmBorder),
+                          ),
+                        ),
+                        child: SingleChildScrollView(
+                          padding: const EdgeInsets.all(20),
+                          child: sidebar,
+                        ),
+                      ),
+                    ],
+                  );
+                }
+
+                return SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _buildLeftColumn(
+                        task: task,
+                        workspace: workspace,
+                        membersById: membersById,
+                        canEdit: canEdit,
+                        canTrackOrSubmit: canTrack,
+                        progressValue: _draftProgress ?? task.progress,
+                        detailState: state,
+                        vm: vm,
+                        showInlineProperties: true,
+                        showInlineProgress: true,
+                      ),
+                      const SizedBox(height: 20),
+                      WorkflowActions(
+                        task: task,
+                        owner:
+                            session?.ownsWorkspace(widget.workspaceId) ?? false,
+                        user: session?.id ?? '',
+                        vm: vm,
+                      ),
+                      if (task.currentUpdateId != null &&
+                          (task.status == TaskStatus.inReview ||
+                              task.status == TaskStatus.done)) ...[
+                        const SizedBox(height: 12),
+                        AppButton(
+                          label: task.status == TaskStatus.inReview
+                              ? AppStrings.tasksMoBanNopDeDuyet
+                              : AppStrings.tasksXemLaiBanDaNop,
+                          variant: AppButtonVariant.outline,
+                          onPressed: () => context.go(
+                            AppRoutes.submissionReview(
+                              widget.workspaceId,
+                              task.id,
+                              task.currentUpdateId!,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                );
+              },
             ),
           ),
-          if (canEdit)
+          if (canEdit || canTrack)
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
               decoration: const BoxDecoration(
+                color: AppColors.surface,
                 border: Border(top: BorderSide(color: AppColors.warmBorder)),
               ),
               child: SafeArea(
                 top: false,
                 child: Wrap(
-                  alignment: WrapAlignment.spaceBetween,
-                  spacing: 12,
+                  alignment: WrapAlignment.end,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 10,
                   runSpacing: 8,
                   children: [
-                    if (MediaQuery.sizeOf(context).width >= 600)
+                    if (canEdit && _editingContent && _hasUnsavedDraft)
                       AppButton(
-                        label: AppStrings.tasksChinhSua,
+                        label: AppStrings.commonCancel,
                         variant: AppButtonVariant.outline,
-                        onPressed: () => _startEditing(task),
+                        onPressed: state.isSubmittingAction
+                            ? null
+                            : () => setState(() {
+                                _seedDraft(task, notifyEditor: true);
+                              }),
+                      ),
+                    if (canEdit && _editingContent)
+                      AppButton(
+                        label: AppStrings.commonSaveChanges,
+                        isLoading: state.isSubmittingAction,
+                        onPressed: () => _saveEdits(task, vm),
                       ),
                     if (canTrack)
                       AppButton(
                         label: AppStrings.tasksChuanBiNopReview,
-                        expand: MediaQuery.sizeOf(context).width < 600,
+                        variant: canEdit && _editingContent
+                            ? AppButtonVariant.outline
+                            : AppButtonVariant.primary,
                         onPressed: () => _submitReview(task, workspace, vm),
                       ),
                   ],
@@ -391,27 +522,108 @@ class _TaskDetailViewState extends ConsumerState<TaskDetailView> {
     }
   }
 
-  Widget _properties(
-    PlannerTask task,
-    Map<String, WorkspaceMember> members,
-    TaskDetailViewModel vm,
-  ) {
-    final topic = ref
-        .watch(workspaceTopicsProvider(widget.workspaceId))
-        .value
-        ?.where((t) => t.id == task.topicId)
+  Widget _propertiesSidebar({
+    required PlannerTask task,
+    required Map<String, WorkspaceMember> members,
+    required bool canEdit,
+    required TaskDetailViewModel vm,
+  }) {
+    final loadedTopics =
+        ref.watch(workspaceTopicsProvider(widget.workspaceId)).value ??
+        const [];
+    final activeTopicId = _editingContent ? _editTopic : task.topicId;
+    final activeTopic = loadedTopics
+        .where((t) => t.id == activeTopicId)
         .firstOrNull;
-    final canEdit = task.status.isEditableByPolicy;
-    Widget row(String label, Widget value) => Padding(
-      padding: const EdgeInsets.symmetric(vertical: 7),
+    final activeTopicPalette = activeTopic != null
+        ? (topicColors[activeTopic.color] ?? topicColors['teal']!)
+        : null;
+    final activePriority = _editingContent ? _priority : task.priority;
+    final activeStart = _editingContent ? _editStart : task.startAt;
+    final activeDue = _editingContent ? (_editDue ?? task.dueAt) : task.dueAt;
+
+    Widget propertyRow(String label, Widget value) => Padding(
+      padding: const EdgeInsets.symmetric(vertical: 5),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          SizedBox(width: 126, child: Text(label, style: AppTypography.bodyS)),
+          SizedBox(
+            width: 96,
+            child: Text(
+              label,
+              style: AppTypography.bodyS.copyWith(
+                color: AppColors.slateSecondary,
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
           Expanded(child: value),
         ],
       ),
     );
+
+    Widget interactiveValue({required Widget child, VoidCallback? onTap}) =>
+        Material(
+          color: Colors.transparent,
+          borderRadius: BorderRadius.circular(6),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(6),
+            hoverColor: AppColors.tealBadgeBg.withValues(alpha: 0.45),
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+              child: child,
+            ),
+          ),
+        );
+
+    Future<void> pickStartDate() async {
+      final picked = await showDatePicker(
+        context: context,
+        initialDate: (activeStart ?? DateTime.now()).toUtc().add(
+          const Duration(hours: 7),
+        ),
+        firstDate: DateTime(2000),
+        lastDate: DateTime.now().add(const Duration(days: 1095)),
+      );
+      if (picked != null && mounted) {
+        setState(() {
+          _editStart = DateTime.utc(
+            picked.year,
+            picked.month,
+            picked.day,
+          ).subtract(const Duration(hours: 7));
+          _hasUnsavedDraft = true;
+        });
+      }
+    }
+
+    Future<void> pickDueDate() async {
+      final now = DateTime.now();
+      final initial = activeDue.isAfter(now)
+          ? activeDue
+          : now.add(const Duration(days: 1));
+      final picked = await showDatePicker(
+        context: context,
+        initialDate: initial.toUtc().add(const Duration(hours: 7)),
+        firstDate: now,
+        lastDate: now.add(const Duration(days: 1095)),
+      );
+      if (picked != null && mounted) {
+        setState(() {
+          _editDue = DateTime.utc(
+            picked.year,
+            picked.month,
+            picked.day,
+            16,
+            59,
+            59,
+          );
+          _hasUnsavedDraft = true;
+        });
+      }
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -428,17 +640,20 @@ class _TaskDetailViewState extends ConsumerState<TaskDetailView> {
               ),
           ],
         ),
-        const SizedBox(height: 16),
-        row(
+        const SizedBox(height: 14),
+        propertyRow(
           AppStrings.tasksNguoiGiao,
-          Text(
-            members[task.creatorId]?.displayName ?? AppStrings.graphThanhVien,
-            style: AppTypography.bodyS,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+            child: Text(
+              members[task.creatorId]?.displayName ?? AppStrings.graphThanhVien,
+              style: AppTypography.bodyS,
+            ),
           ),
         ),
-        row(
+        propertyRow(
           AppStrings.tasksNguoiThucHien,
-          InkWell(
+          interactiveValue(
             onTap: canEdit
                 ? () => _showAssignDialog(task, members.values.toList(), vm)
                 : null,
@@ -452,56 +667,336 @@ class _TaskDetailViewState extends ConsumerState<TaskDetailView> {
                               AppStrings.graphThanhVien,
                         )
                         .join(', '),
-              style: AppTypography.bodyS,
+              style: AppTypography.bodyS.copyWith(
+                color: task.assigneeIds.isEmpty
+                    ? AppColors.slatePlaceholder
+                    : AppColors.slateCharcoal,
+              ),
             ),
           ),
         ),
-        row(
+        propertyRow(
           AppStrings.fieldTopic,
-          Text(
-            topic?.title ?? AppStrings.tasksChuaCoTopic,
-            style: AppTypography.bodyS,
-          ),
+          canEdit && _editingContent
+              ? PopupMenuButton<String>(
+                  tooltip: AppStrings.fieldTopic,
+                  offset: const Offset(0, 36),
+                  onSelected: (value) => setState(() {
+                    _editTopic = value == '__none' ? null : value;
+                    _hasUnsavedDraft = true;
+                  }),
+                  itemBuilder: (_) => [
+                    PopupMenuItem<String>(
+                      value: '__none',
+                      height: 36,
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 8,
+                            height: 8,
+                            decoration: const BoxDecoration(
+                              color: AppColors.slateMuted,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              AppStrings.tasksChuaCoTopic,
+                              style: AppTypography.bodyS.copyWith(
+                                fontWeight: activeTopicId == null
+                                    ? FontWeight.w600
+                                    : FontWeight.w400,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    for (final topic in loadedTopics)
+                      PopupMenuItem<String>(
+                        value: topic.id,
+                        height: 36,
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 8,
+                              height: 8,
+                              decoration: BoxDecoration(
+                                color:
+                                    (topicColors[topic.color] ??
+                                            topicColors['teal']!)
+                                        .$3,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                topic.title,
+                                overflow: TextOverflow.ellipsis,
+                                style: AppTypography.bodyS.copyWith(
+                                  fontWeight: activeTopicId == topic.id
+                                      ? FontWeight.w600
+                                      : FontWeight.w400,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 6,
+                    ),
+                    child: Row(
+                      children: [
+                        if (activeTopicPalette != null) ...[
+                          Container(
+                            width: 8,
+                            height: 8,
+                            decoration: BoxDecoration(
+                              color: activeTopicPalette.$3,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                        ],
+                        Expanded(
+                          child: Text(
+                            activeTopic?.title ?? AppStrings.tasksChuaCoTopic,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTypography.bodyS.copyWith(
+                              color: activeTopic == null
+                                  ? AppColors.slatePlaceholder
+                                  : AppColors.slateCharcoal,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                )
+              : Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 6,
+                  ),
+                  child: Text(
+                    activeTopic?.title ?? AppStrings.tasksChuaCoTopic,
+                    style: AppTypography.bodyS,
+                  ),
+                ),
         ),
-        row(
+        propertyRow(
           AppStrings.tasksUuTien,
-          Text(
-            priorities[task.priority] ?? task.priority,
-            style: AppTypography.bodyS,
-          ),
+          canEdit && _editingContent
+              ? PopupMenuButton<String>(
+                  tooltip: AppStrings.tasksUuTien,
+                  offset: const Offset(0, 36),
+                  onSelected: (value) => setState(() {
+                    _priority = value;
+                    _hasUnsavedDraft = true;
+                  }),
+                  itemBuilder: (_) => [
+                    for (final entry in priorities.entries)
+                      PopupMenuItem<String>(
+                        value: entry.key,
+                        height: 36,
+                        child: Text(
+                          entry.value,
+                          style: AppTypography.bodyS.copyWith(
+                            fontWeight: activePriority == entry.key
+                                ? FontWeight.w600
+                                : FontWeight.w400,
+                            color: entry.key == 'urgent'
+                                ? AppColors.coralDark
+                                : AppColors.slateCharcoal,
+                          ),
+                        ),
+                      ),
+                  ],
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 6,
+                    ),
+                    child: Text(
+                      priorities[activePriority] ?? activePriority,
+                      style: AppTypography.bodyS.copyWith(
+                        color: activePriority == 'urgent'
+                            ? AppColors.coralDark
+                            : AppColors.slateCharcoal,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                )
+              : Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 6,
+                  ),
+                  child: Text(
+                    priorities[activePriority] ?? activePriority,
+                    style: AppTypography.bodyS,
+                  ),
+                ),
         ),
-        row(
-          AppStrings.fieldLabel,
-          Text(
-            task.labels.isEmpty
-                ? AppStrings.commonUnavailable
-                : task.labels.join(' · '),
-            style: AppTypography.bodyS,
-          ),
-        ),
-        row(
+        propertyRow(
           AppStrings.authBatDau,
-          Text(
-            task.startAt == null
-                ? AppStrings.commonUnavailable
-                : DateTimeFormatter.dayMonthYear(task.startAt!),
-            style: AppTypography.bodyS,
-          ),
-        ),
-        row(
-          AppStrings.fieldDeadline,
-          Text(
-            DateTimeFormatter.dayMonthYear(task.dueAt),
-            style: AppTypography.bodyS.copyWith(
-              color: task.isOverdueAt(DateTime.now().toUtc())
-                  ? AppColors.coralDark
-                  : AppColors.slateCharcoal,
+          interactiveValue(
+            onTap: canEdit && _editingContent ? pickStartDate : null,
+            child: Text(
+              activeStart == null
+                  ? AppStrings.tasksChonNgay
+                  : DateTimeFormatter.dayMonthYear(activeStart),
+              style: AppTypography.bodyS.copyWith(
+                color: activeStart == null
+                    ? AppColors.slatePlaceholder
+                    : AppColors.slateCharcoal,
+              ),
             ),
           ),
         ),
-        const SizedBox(height: 16),
+        propertyRow(
+          AppStrings.fieldDeadline,
+          interactiveValue(
+            onTap: canEdit && _editingContent ? pickDueDate : null,
+            child: Text(
+              DateTimeFormatter.dayMonthYear(activeDue),
+              style: AppTypography.bodyS.copyWith(
+                color: task.isOverdueAt(DateTime.now().toUtc())
+                    ? AppColors.coralDark
+                    : AppColors.slateCharcoal,
+              ),
+            ),
+          ),
+        ),
+        propertyRow(
+          AppStrings.fieldLabel,
+          canEdit && _editingContent
+              ? TextField(
+                  controller: _labelsCtrl,
+                  style: AppTypography.bodyS,
+                  onChanged: (_) => setState(() => _hasUnsavedDraft = true),
+                  decoration: InputDecoration(
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    filled: false,
+                    isDense: true,
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 6,
+                    ),
+                    hintText: AppStrings.commonUnavailable,
+                    hintStyle: AppTypography.bodyS.copyWith(
+                      color: AppColors.slatePlaceholder,
+                    ),
+                  ),
+                )
+              : Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 6,
+                  ),
+                  child: Text(
+                    task.labels.isEmpty
+                        ? AppStrings.commonUnavailable
+                        : task.labels.join(' · '),
+                    style: AppTypography.bodyS,
+                  ),
+                ),
+        ),
       ],
     );
+  }
+
+  Future<void> _saveEdits(PlannerTask task, TaskDetailViewModel vm) async {
+    final staged = _editorCtrl.stagedImages;
+    final uploadedMap = <String, String>{};
+    if (staged.isNotEmpty) {
+      final boardVm = ref.read(
+        taskBoardViewModelProvider(widget.workspaceId).notifier,
+      );
+      for (final item in staged) {
+        final up = await boardVm.uploadTaskAsset(
+          taskId: task.id,
+          fileName: item.file.fileName,
+          mimeType: item.file.mimeType,
+          bytes: item.file.bytes,
+        );
+        switch (up) {
+          case Success(:final value):
+            uploadedMap[item.blockId] = value;
+          case Failed(:final failure):
+            if (mounted) {
+              ScaffoldMessenger.of(context)
+                  .showSnackBar(SnackBar(content: Text(failure.message)));
+            }
+            return;
+        }
+      }
+    }
+    final updatedDoc = _editorCtrl.buildDocument(
+      existingId: task.description.id,
+      mentions: task.description.mentions,
+      uploadedAssetIdsByBlockId: uploadedMap,
+    );
+    var ok = await vm.saveTaskContent(
+      title: _titleEditCtrl.text,
+      dueAt: _editDue != null && !_editDue!.isAtSameMomentAs(task.dueAt)
+          ? _editDue
+          : null,
+      startAt: _editStart != task.startAt ? _editStart : null,
+      priority: _priority,
+      labels: _labelsCtrl.text
+          .split(',')
+          .map((s) => s.trim())
+          .where((s) => s.isNotEmpty)
+          .toSet()
+          .toList(),
+      description: updatedDoc,
+    );
+    if (ok && _editTopic != task.topicId) {
+      final current = ref
+          .read(
+            taskDetailViewModelProvider((
+              workspaceId: widget.workspaceId,
+              taskId: task.id,
+            )),
+          )
+          .task;
+      if (current != null) {
+        ok = await ref
+            .read(taskBoardViewModelProvider(widget.workspaceId).notifier)
+            .moveTask(
+              task: current,
+              topicId: _editTopic,
+              standalone: _editTopic == null,
+            );
+        await vm.load();
+      }
+    }
+    if (ok && mounted) {
+      final latestTask =
+          ref
+              .read(
+                taskDetailViewModelProvider((
+                  workspaceId: widget.workspaceId,
+                  taskId: task.id,
+                )),
+              )
+              .task ??
+          task;
+      setState(() {
+        _seedDraft(latestTask, notifyEditor: true);
+        _editingContent = latestTask.status.isEditableByPolicy;
+      });
+    }
   }
 
   Widget _buildLeftColumn({
@@ -513,303 +1008,136 @@ class _TaskDetailViewState extends ConsumerState<TaskDetailView> {
     required int progressValue,
     required dynamic detailState,
     required TaskDetailViewModel vm,
+    required bool showInlineProperties,
+    required bool showInlineProgress,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Title & Edit toggle
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: _editingContent
-                  ? TextField(
-                      controller: _titleEditCtrl,
-                      onChanged: (_) => _hasUnsavedDraft = true,
-                      style: AppTypography.h3,
-                      decoration: const InputDecoration(
-                        labelText: AppStrings.tasksTieuDeCongViec,
-                      ),
-                    )
-                  : Text(task.title, style: AppTypography.h3),
-            ),
-            if (canEdit && !_editingContent) ...[
-              const SizedBox(width: 8),
-              if (MediaQuery.sizeOf(context).width < 600)
-                IconButton(
-                  tooltip: AppStrings.tasksSuaNoiDung,
-                  onPressed: () => _startEditing(task),
-                  icon: const Icon(Icons.edit_outlined),
-                )
-              else
-                AppButton(
-                  label: AppStrings.tasksSuaNoiDung,
-                  variant: AppButtonVariant.outline,
-                  size: AppButtonSize.sm,
-                  svgIcon: PlannerAssets.iconEdit3,
-                  onPressed: () => _startEditing(task),
+        // Title (click directly to edit inline like Notion/Jira)
+        _editingContent
+            ? TextField(
+                controller: _titleEditCtrl,
+                onChanged: (_) {
+                  if (!_hasUnsavedDraft) {
+                    setState(() => _hasUnsavedDraft = true);
+                  }
+                },
+                style: AppTypography.h2,
+                decoration: const InputDecoration(
+                  border: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
+                  filled: false,
+                  contentPadding: EdgeInsets.zero,
+                  hintText: AppStrings.tasksTieuDeCongViec,
                 ),
-            ],
-          ],
-        ),
-        const SizedBox(height: 14),
-        _properties(task, membersById, vm),
-
-        // Description Box (`#FAF8F5`, Figma node `36:18`)
-        Container(
-          width: double.infinity,
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            color: AppColors.canvasWarm,
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: AppColors.warmDivider),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                AppStrings.tasksMoTaChiTiet,
-                style: AppTypography.labelS.copyWith(
-                  color: AppColors.slateSecondary,
-                  fontWeight: FontWeight.w600,
+              )
+            : MouseRegion(
+                cursor: canEdit
+                    ? SystemMouseCursors.text
+                    : SystemMouseCursors.basic,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: canEdit ? () => _startEditing(task) : null,
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      child: Text(task.title, style: AppTypography.h2),
+                    ),
+                  ),
                 ),
               ),
-              const SizedBox(height: 6),
-              if (_editingContent) ...[
-                DropdownButtonFormField<String?>(
-                  initialValue: _editTopic,
-                  isExpanded: true,
-                  decoration: const InputDecoration(
-                    labelText: AppStrings.fieldTopic,
-                  ),
-                  items: [
-                    const DropdownMenuItem<String?>(
-                      value: null,
-                      child: Text(AppStrings.tasksChuaCoTopic),
-                    ),
-                    for (final topic
-                        in ref
-                                .watch(
-                                  workspaceTopicsProvider(widget.workspaceId),
-                                )
-                                .value ??
-                            [])
-                      DropdownMenuItem(
-                        value: topic.id,
-                        child: Text(
-                          topic.title,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                  ],
-                  onChanged: (v) => setState(() {
-                    _editTopic = v;
-                    _hasUnsavedDraft = true;
-                  }),
-                ),
-                const SizedBox(height: 12),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    OutlinedButton(
-                      onPressed: () async {
-                        final picked = await showDatePicker(
-                          context: context,
-                          initialDate: (_editStart ?? DateTime.now())
-                              .toUtc()
-                              .add(const Duration(hours: 7)),
-                          firstDate: DateTime(2000),
-                          lastDate: DateTime.now().add(
-                            const Duration(days: 1095),
-                          ),
-                        );
-                        if (picked != null && mounted) {
-                          setState(() {
-                            _editStart = DateTime.utc(
-                              picked.year,
-                              picked.month,
-                              picked.day,
-                            ).subtract(const Duration(hours: 7));
-                            _hasUnsavedDraft = true;
-                          });
-                        }
-                      },
-                      child: Text(
-                        AppStrings.tasksBatDau(
-                          _editStart == null
-                              ? AppStrings.tasksChonNgay
-                              : DateTimeFormatter.dayMonthYear(_editStart!),
-                        ),
-                      ),
-                    ),
-                    OutlinedButton(
-                      onPressed: () async {
-                        final now = DateTime.now();
-                        final initial =
-                            _editDue != null && _editDue!.isAfter(now)
-                            ? _editDue!
-                            : now.add(const Duration(days: 1));
-                        final picked = await showDatePicker(
-                          context: context,
-                          initialDate: initial.toUtc().add(
-                            const Duration(hours: 7),
-                          ),
-                          firstDate: now,
-                          lastDate: now.add(const Duration(days: 1095)),
-                        );
-                        if (picked != null && mounted) {
-                          setState(() {
-                            _editDue = DateTime.utc(
-                              picked.year,
-                              picked.month,
-                              picked.day,
-                              16,
-                              59,
-                              59,
-                            );
-                            _hasUnsavedDraft = true;
-                          });
-                        }
-                      },
-                      child: Text(
-                        AppStrings.taskReviewsDeadline(
-                          DateTimeFormatter.dayMonthYear(
-                            _editDue ?? task.dueAt,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                DropdownButton<String>(
-                  value: _priority,
-                  items: [
-                    for (final p in priorities.entries)
-                      DropdownMenuItem(value: p.key, child: Text(p.value)),
-                  ],
-                  onChanged: (v) => setState(() => _priority = v!),
-                ),
-                TextFormField(
-                  initialValue: _labels,
-                  decoration: const InputDecoration(
-                    labelText: AppStrings.fieldLabel,
-                  ),
-                  onChanged: (v) => _labels = v,
-                ),
-                TextField(
-                  controller: _descEditCtrl,
-                  minLines: 3,
-                  maxLines: 7,
-                  onChanged: (_) => _hasUnsavedDraft = true,
-                ),
-                const SizedBox(height: 10),
-                Wrap(
-                  alignment: WrapAlignment.end,
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    AppButton(
-                      label: AppStrings.commonCancel,
-                      variant: AppButtonVariant.outline,
-                      size: AppButtonSize.sm,
-                      onPressed: () => setState(() {
-                        _editingContent = false;
-                        _hasUnsavedDraft = false;
-                      }),
-                    ),
-                    const SizedBox(width: 8),
-                    AppButton(
-                      label: AppStrings.commonSaveChanges,
-                      size: AppButtonSize.sm,
-                      isLoading: detailState.isSubmittingAction,
-                      onPressed: () async {
-                        final updatedDoc = task.description
-                            .copyWithUpdatedContent(
-                              plainText: _descEditCtrl.text,
-                              mentions: task.description.mentions,
-                              images: task.description.images,
-                            );
-                        var ok = await vm.saveTaskContent(
-                          title: _titleEditCtrl.text,
-                          dueAt:
-                              _editDue != null &&
-                                  !_editDue!.isAtSameMomentAs(task.dueAt)
-                              ? _editDue
-                              : null,
-                          startAt: _editStart != task.startAt
-                              ? _editStart
-                              : null,
-                          priority: _priority,
-                          labels: _labels
-                              .split(',')
-                              .map((s) => s.trim())
-                              .where((s) => s.isNotEmpty)
-                              .toSet()
-                              .toList(),
-                          description: updatedDoc,
-                        );
-                        if (ok && _editTopic != task.topicId) {
-                          final current = ref
-                              .read(
-                                taskDetailViewModelProvider((
-                                  workspaceId: widget.workspaceId,
-                                  taskId: task.id,
-                                )),
-                              )
-                              .task!;
-                          ok = await ref
-                              .read(
-                                taskBoardViewModelProvider(widget.workspaceId)
-                                    .notifier,
-                              )
-                              .moveTask(
-                                task: current,
-                                topicId: _editTopic,
-                                standalone: _editTopic == null,
-                              );
-                          await vm.load();
-                        }
-                        if (ok && mounted) {
-                          setState(() {
-                            _editingContent = false;
-                            _hasUnsavedDraft = false;
-                          });
-                        }
-                      },
-                    ),
-                  ],
-                ),
-              ] else ...[
-                TaskDescriptionReader(
-                  document: task.description,
-                  imageBuilder: (assetId, alt) => ResolvedTaskAssetImage(
-                    workspaceId: widget.workspaceId,
-                    taskId: task.id,
-                    assetId: assetId,
-                    alt: alt,
-                  ),
-                ),
-                if (canEdit) ...[
-                  const SizedBox(height: 10),
-                  AssetUploadPanel(
-                    workspaceId: widget.workspaceId,
-                    taskId: task.id,
-                    buttonLabel: AppStrings.tasksChenAnhVaoMoTa,
-                    onAssetReady: (asset) async {
-                      final nextDoc = task.description.appendImageBlock(
-                        assetId: asset.id,
-                        alt: asset.fileName,
-                      );
-                      await vm.saveTaskContent(description: nextDoc);
-                    },
-                  ),
-                ],
-              ],
-            ],
+        const SizedBox(height: 14),
+        if (showInlineProperties) ...[
+          _propertiesSidebar(
+            task: task,
+            members: membersById,
+            canEdit: canEdit,
+            vm: vm,
           ),
-        ),
+          const SizedBox(height: 14),
+        ],
+
+        // Description (clean flat Notion/Jira style without nested boxes)
+        if (_editingContent)
+          DisNoteEditorPanel(
+            controller: _editorCtrl,
+            flat: true,
+            onChanged: () {
+              if (!_hasUnsavedDraft) {
+                setState(() => _hasUnsavedDraft = true);
+              }
+            },
+            existingImageBuilder: (assetId, alt) => ResolvedTaskAssetImage(
+              workspaceId: widget.workspaceId,
+              taskId: task.id,
+              assetId: assetId,
+              alt: alt,
+              compact: true,
+            ),
+          )
+        else
+          MouseRegion(
+            cursor: canEdit
+                ? SystemMouseCursors.text
+                : SystemMouseCursors.basic,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: canEdit ? () => _startEditing(task) : null,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  minWidth: double.infinity,
+                  minHeight: 260,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        AppStrings.tasksMoTaChiTiet,
+                        style: AppTypography.labelS.copyWith(
+                          color: AppColors.slateSecondary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      IgnorePointer(
+                        ignoring: canEdit,
+                        child: TaskDescriptionReader(
+                          document: task.description,
+                          imageBuilder: (assetId, alt) =>
+                              ResolvedTaskAssetImage(
+                                workspaceId: widget.workspaceId,
+                                taskId: task.id,
+                                assetId: assetId,
+                                alt: alt,
+                              ),
+                        ),
+                      ),
+                      if (canEdit) ...[
+                        const SizedBox(height: 10),
+                        AssetUploadPanel(
+                          workspaceId: widget.workspaceId,
+                          taskId: task.id,
+                          buttonLabel: AppStrings.tasksChenAnhVaoMoTa,
+                          onAssetReady: (asset) async {
+                            final nextDoc = task.description.appendImageBlock(
+                              assetId: asset.id,
+                              alt: asset.fileName,
+                            );
+                            await vm.saveTaskContent(description: nextDoc);
+                          },
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
 
         if (detailState.actionFailure != null) ...[
           const SizedBox(height: 12),
@@ -827,10 +1155,36 @@ class _TaskDetailViewState extends ConsumerState<TaskDetailView> {
           ),
         ],
 
-        const SizedBox(height: 16),
+        if (showInlineProgress) ...[
+          const SizedBox(height: 18),
+          _buildProgressAndEvidence(
+            task: task,
+            workspace: workspace,
+            membersById: membersById,
+            canTrackOrSubmit: canTrackOrSubmit,
+            progressValue: progressValue,
+            detailState: detailState,
+            vm: vm,
+          ),
+        ],
+      ],
+    );
+  }
 
+  Widget _buildProgressAndEvidence({
+    required PlannerTask task,
+    required Workspace? workspace,
+    required Map<String, WorkspaceMember> membersById,
+    required bool canTrackOrSubmit,
+    required int progressValue,
+    required dynamic detailState,
+    required TaskDetailViewModel vm,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
         Text(AppStrings.taskUpdatesCapNhatTienDo, style: AppTypography.h4),
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
         Row(
           children: [
             Expanded(
@@ -1015,9 +1369,7 @@ class _TaskDetailViewState extends ConsumerState<TaskDetailView> {
             ),
           ],
         ],
-        const SizedBox(height: 24),
-
-        // Stage Logs Timeline matching Figma node `36:34`
+        const SizedBox(height: 20),
         Text(
           AppStrings.tasksLichSuCapNhatTienDoStage(detailState.updates.length),
           style: AppTypography.h4.copyWith(fontSize: 13.5),

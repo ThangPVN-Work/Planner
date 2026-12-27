@@ -309,6 +309,16 @@ abstract final class AppStrings {
   static const commonSaveChanges = "Lưu thay đổi";
   static const commonSignOut = "Đăng xuất";
   static const commonUnavailable = "—";
+  static const editorChecklist = "Checklist";
+  static const editorChenAnh = "Chèn ảnh";
+  static const editorDanhSach = "Danh sách";
+  static const editorGoiYNoiDung =
+      "Viết nội dung, checklist hoặc chèn ảnh minh họa…";
+  static const editorMaCode = "Code";
+  static const editorMoTaNotion = "Mô tả chi tiết";
+  static const editorThemBlock = "+ Thêm dòng";
+  static const editorTieuDeNho = "Tiêu đề";
+  static const editorTrichDan = "Trích dẫn";
   static const fieldDeadline = "Deadline";
   static const fieldGoogleEmail = "Email Google";
   static const fieldLabel = "Label";
@@ -316,6 +326,8 @@ abstract final class AppStrings {
   static const fieldTopic = "Topic";
   static String formatPercent(Object? p0) => "${p0}%";
   static String formatSeparatedPair(Object? p0, Object? p1) => "${p0} · ${p1}";
+  static const ganttKhoangNgay = "Khoảng ngày";
+  static const ganttToiDa31Ngay = "Khoảng ngày Gantt tối đa 31 ngày.";
   static const githubIntegrationsDaXacThucGithubApp = "Đã xác thực GitHub App!";
   static const githubIntegrationsDangXacMinhQuyenCaiDatGithub =
       "Đang xác minh quyền cài đặt GitHub App với máy chủ...";
@@ -443,6 +455,10 @@ abstract final class AppStrings {
   static const profileXemMyTasks = "Xem My tasks";
   static const pwaDescription =
       "Nền tảng quản lý sprint, theo dõi công việc và kiểm duyệt GitHub PR.";
+  static const reviewChonNguoiDuyet = "Chọn người duyệt task";
+  static const reviewMoTaChonNguoiDuyet =
+      "Thành viên được chọn có thể duyệt bài nộp và xử lý yêu cầu mở lại (trừ task do chính họ thực hiện).";
+  static String reviewNguoiDuyet(Object? p0) => "Người duyệt · ${p0}";
   static const roleWorkspaceMember = "Workspace Member";
   static const roleWorkspaceOwner = "Workspace Owner";
   static const statusCompleted = "Completed";
@@ -772,6 +788,13 @@ abstract final class AppStrings {
   static String tasksQuaHan(Object? p0) => "${p0} quá hạn";
   static const tasksQuaHan2 = "Quá hạn · ";
   static const tasksSapToi = "Sắp tới";
+  static const tasksSapXep = "Sắp xếp";
+  static const tasksSapXepDeadlineGanNhat = "Deadline gần nhất";
+  static const tasksSapXepDeadlineXaNhat = "Deadline xa nhất";
+  static const tasksSapXepMaTask = "Mã task (A → Z)";
+  static const tasksSapXepThuCong = "Thứ tự thủ công";
+  static const tasksSapXepTienDoCao = "Tiến độ cao → thấp";
+  static const tasksSapXepUuTienCao = "Ưu tiên cao → thấp";
   static const tasksSau = "Sau";
   static const tasksSheetDuLieu = "Sheet dữ liệu";
   static const tasksSheetTasksTenViecTopicNguoiLam =
@@ -868,10 +891,12 @@ abstract final class AppStrings {
   static const tasksXoaBoLoc = "Xóa bộ lọc";
   static String tasksYeuCauMoLaiDangChoXu(Object? p0) =>
       "${p0} yêu cầu mở lại đang chờ xử lý.";
+  static const topicsBlue = "Xanh dương";
   static const topicsButter = "Butter";
   static const topicsCoral = "Coral";
   static const topicsDaLuuTopic = "Đã lưu topic";
   static const topicsGreen = "Green";
+  static const topicsIndigo = "Chàm";
   static const topicsInvalidTopicPayload = "Invalid Topic payload.";
   static const topicsInvalidTopicResponse = "Invalid Topic response.";
   static const topicsInvalidTopicsItems = "Invalid topics items.";
@@ -879,8 +904,12 @@ abstract final class AppStrings {
   static const topicsLabelTrongWorkspace = "Label trong workspace";
   static const topicsLuuTopic = "Lưu topic";
   static const topicsMauHienThi = "Màu hiển thị";
+  static const topicsMint = "Bạc hà";
   static const topicsNeutral = "Neutral";
+  static const topicsOrange = "Cam";
   static const topicsPhienDangNhapDaThayDoi = "Phiên đăng nhập đã thay đổi.";
+  static const topicsPink = "Hồng";
+  static const topicsPurple = "Tím";
   static const topicsRed = "Red";
   static const topicsTaiLaiTopic = "Tải lại topic";
   static const topicsTaoTopic = "Tạo Topic";

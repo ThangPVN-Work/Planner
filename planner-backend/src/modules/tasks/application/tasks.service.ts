@@ -160,7 +160,7 @@ export class TasksService {
     return this.tasks.reviewHistory(
       workspace,
       actor.id,
-      await this.tasks.isOwner(actor.id, workspace),
+      await this.tasks.isReviewer(actor.id, workspace),
     );
   }
   async notifications(identity: AuthenticatedUserType, workspace: string) {
@@ -391,7 +391,7 @@ export class TasksService {
     return this.detail(
       task,
       actor.id,
-      await this.tasks.isOwner(actor.id, workspaceId),
+      await this.tasks.isReviewer(actor.id, workspaceId),
     );
   }
 
@@ -406,7 +406,7 @@ export class TasksService {
     return this.detail(
       task,
       actor.id,
-      await this.tasks.isOwner(actor.id, workspaceId),
+      await this.tasks.isReviewer(actor.id, workspaceId),
     );
   }
 
@@ -570,11 +570,23 @@ export class TasksService {
       workspaceId,
       taskId,
       expectedVersion,
-      (task) => {
-        assignee(task, actor);
+      async (task, tx) => {
+        const isAssigned = task.assignee.includes(actor.id);
+        if (!isAssigned && task.assignee.length > 0) {
+          ensure(
+            await this.tasks.isOwner(actor.id, workspaceId, tx),
+            ApiErrorCode.FORBIDDEN,
+            403,
+          );
+        }
         ensure(task.status === TaskStatus.TODO, ApiErrorCode.TRANSITION, 409);
+        const patch: TaskPatch = {
+          status: TaskStatus.IN_PROGRESS,
+          progress: 0,
+          ...(task.assignee.length === 0 ? { assignee: [actor.id] } : {}),
+        };
         return {
-          patch: { status: TaskStatus.IN_PROGRESS, progress: 0 },
+          patch,
           type: UpdateType.STARTED,
           summary,
         };
@@ -679,7 +691,7 @@ export class TasksService {
         );
         if (input.verdict !== ReviewVerdict.COMMENT)
           ensure(
-            await this.tasks.isOwner(actor.id, workspaceId),
+            await this.tasks.isReviewer(actor.id, workspaceId),
             ApiErrorCode.FORBIDDEN,
             403,
           );
@@ -742,7 +754,7 @@ export class TasksService {
       taskId,
       input.expectedVersion,
       async (task, tx) => {
-        const owner = await this.tasks.isOwner(actor.id, workspaceId, tx);
+        const owner = await this.tasks.isReviewer(actor.id, workspaceId, tx);
         const pending = task.reopenRequest;
         if (action === 'withdraw') {
           assignee(task, actor);

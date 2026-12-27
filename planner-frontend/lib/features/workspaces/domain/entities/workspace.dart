@@ -26,6 +26,7 @@ final class Workspace {
     this.timezone = 'Asia/Ho_Chi_Minh',
     this.weekStartsOn = 1,
     this.labels = const [],
+    this.reviewerIds = const [],
     this.joinCode,
     this.joinCodeExpiresAt,
     this.createdAt,
@@ -37,6 +38,7 @@ final class Workspace {
   final String description, timezone;
   final int weekStartsOn;
   final List<String> labels;
+  final List<String> reviewerIds;
   final String taskPrefix;
   final int version;
   final List<WorkspaceRepoSummary> repositories;

@@ -4004,5 +4004,118 @@
         "description": "taskCount"
       }
     }
+  },
+  "reviewNguoiDuyet": "Người duyệt · {p0}",
+  "@reviewNguoiDuyet": {
+    "description": "Button label showing assigned reviewers count",
+    "placeholders": {
+      "p0": {
+        "description": "count"
+      }
+    }
+  },
+  "reviewChonNguoiDuyet": "Chọn người duyệt task",
+  "@reviewChonNguoiDuyet": {
+    "description": "Dialog title for assigning workspace reviewers"
+  },
+  "reviewMoTaChonNguoiDuyet": "Thành viên được chọn có thể duyệt bài nộp và xử lý yêu cầu mở lại (trừ task do chính họ thực hiện).",
+  "@reviewMoTaChonNguoiDuyet": {
+    "description": "Helper text in reviewer assignment dialog"
+  },
+  "ganttKhoangNgay": "Khoảng ngày",
+  "@ganttKhoangNgay": {
+    "description": "Gantt custom date range chip label"
+  },
+  "ganttToiDa31Ngay": "Khoảng ngày Gantt tối đa 31 ngày.",
+  "@ganttToiDa31Ngay": {
+    "description": "Warning when user selects more than 31 days in Gantt"
+  },
+  "editorMoTaNotion": "Mô tả chi tiết",
+  "@editorMoTaNotion": {
+    "description": "Header of the Notion-style document editor"
+  },
+  "editorThemBlock": "+ Thêm dòng",
+  "@editorThemBlock": {
+    "description": "Button to add a new paragraph block"
+  },
+  "editorChenAnh": "Chèn ảnh",
+  "@editorChenAnh": {
+    "description": "Button to attach an image block"
+  },
+  "editorTieuDeNho": "Tiêu đề",
+  "@editorTieuDeNho": {
+    "description": "Heading block button"
+  },
+  "editorDanhSach": "Danh sách",
+  "@editorDanhSach": {
+    "description": "Bullet list block button"
+  },
+  "editorChecklist": "Checklist",
+  "@editorChecklist": {
+    "description": "Checklist block button"
+  },
+  "editorTrichDan": "Trích dẫn",
+  "@editorTrichDan": {
+    "description": "Quote block button"
+  },
+  "editorMaCode": "Code",
+  "@editorMaCode": {
+    "description": "Code block button"
+  },
+  "editorGoiYNoiDung": "Viết nội dung, checklist hoặc chèn ảnh minh họa…",
+  "@editorGoiYNoiDung": {
+    "description": "Placeholder for block editor"
+  },
+  "topicsBlue": "Xanh dương",
+  "@topicsBlue": {
+    "description": "Topic color label: blue"
+  },
+  "topicsIndigo": "Chàm",
+  "@topicsIndigo": {
+    "description": "Topic color label: indigo"
+  },
+  "topicsPurple": "Tím",
+  "@topicsPurple": {
+    "description": "Topic color label: purple"
+  },
+  "topicsPink": "Hồng",
+  "@topicsPink": {
+    "description": "Topic color label: pink"
+  },
+  "topicsOrange": "Cam",
+  "@topicsOrange": {
+    "description": "Topic color label: orange"
+  },
+  "topicsMint": "Bạc hà",
+  "@topicsMint": {
+    "description": "Topic color label: mint"
+  },
+  "tasksSapXep": "Sắp xếp",
+  "@tasksSapXep": {
+    "description": "Sort tasks dropdown label"
+  },
+  "tasksSapXepThuCong": "Thứ tự thủ công",
+  "@tasksSapXepThuCong": {
+    "description": "Manual position sort option"
+  },
+  "tasksSapXepDeadlineGanNhat": "Deadline gần nhất",
+  "@tasksSapXepDeadlineGanNhat": {
+    "description": "Sort by earliest deadline"
+  },
+  "tasksSapXepDeadlineXaNhat": "Deadline xa nhất",
+  "@tasksSapXepDeadlineXaNhat": {
+    "description": "Sort by latest deadline"
+  },
+  "tasksSapXepUuTienCao": "Ưu tiên cao → thấp",
+  "@tasksSapXepUuTienCao": {
+    "description": "Sort by priority high to low"
+  },
+  "tasksSapXepTienDoCao": "Tiến độ cao → thấp",
+  "@tasksSapXepTienDoCao": {
+    "description": "Sort by progress high to low"
+  },
+  "tasksSapXepMaTask": "Mã task (A → Z)",
+  "@tasksSapXepMaTask": {
+    "description": "Sort by task key ascending"
   }
 }

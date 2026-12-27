@@ -3,15 +3,21 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../app/di/session_provider.dart';
 import '../../../../app/router/app_routes.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_typography.dart';
+import '../../../../core/error/result.dart';
+import '../../../../shared/presentation/widgets/app_button.dart';
 import '../../../../shared/presentation/widgets/planner_page.dart';
+import '../../../../shared/presentation/widgets/planner_svg_icon.dart';
 import '../../../../shared/presentation/formatters/date_time_formatter.dart';
 import '../../../task_reviews/presentation/views/submission_review_view.dart';
+import '../../../workspaces/presentation/view_models/workspace_view_model.dart';
 import '../../domain/entities/planner_task.dart';
 import '../../domain/entities/task_status.dart';
 import '../view_models/task_tools_providers.dart';
+import '../widgets/assignee_picker.dart';
 import 'task_detail_view.dart';
 
 class TaskReviewQueue extends ConsumerStatefulWidget {
@@ -23,10 +29,12 @@ class TaskReviewQueue extends ConsumerStatefulWidget {
     required this.user,
     required this.names,
     required this.tint,
+    this.canManageReviewers = false,
   });
   final String workspace, user;
   final List<PlannerTask> tasks;
   final bool owner;
+  final bool canManageReviewers;
   final String Function(PlannerTask) names;
   final Color Function(PlannerTask) tint;
   @override
@@ -37,8 +45,97 @@ class _QueueState extends ConsumerState<TaskReviewQueue> {
   int tab = 0;
   String? selected;
   String query = '';
+
+  Future<void> _manageReviewers() async {
+    final space = await ref.read(
+      activeWorkspaceProvider(widget.workspace).future,
+    );
+    final members = await ref.read(
+      workspaceMembersProvider(widget.workspace).future,
+    );
+    if (!mounted) return;
+    var selectedIds = space.reviewerIds.toSet();
+    var saving = false;
+    String? error;
+
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialog) => AlertDialog(
+          title: Text(AppStrings.reviewChonNguoiDuyet, style: AppTypography.h3),
+          content: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 460),
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    AppStrings.reviewMoTaChonNguoiDuyet,
+                    style: AppTypography.bodyS,
+                  ),
+                  const SizedBox(height: 14),
+                  AssigneePicker(
+                    members: members,
+                    selectedIds: selectedIds,
+                    enabled: !saving,
+                    onChanged: (next) => setDialog(() => selectedIds = next),
+                  ),
+                  if (error != null) ...[
+                    const SizedBox(height: 10),
+                    Text(
+                      error!,
+                      style: AppTypography.bodyS.copyWith(
+                        color: AppColors.danger,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+          actions: [
+            AppButton(
+              label: AppStrings.commonCancel,
+              variant: AppButtonVariant.outline,
+              onPressed: saving ? null : () => Navigator.of(ctx).pop(),
+            ),
+            AppButton(
+              label: AppStrings.commonSaveChanges,
+              isLoading: saving,
+              onPressed: () async {
+                setDialog(() {
+                  saving = true;
+                  error = null;
+                });
+                final res = await ref
+                    .read(workspaceViewModelProvider.notifier)
+                    .updateReviewers(
+                      workspace: space,
+                      reviewerIds: selectedIds.toList(growable: false),
+                    );
+                if (!ctx.mounted) return;
+                switch (res) {
+                  case Success():
+                    Navigator.of(ctx).pop();
+                  case Failed(:final failure):
+                    setDialog(() {
+                      saving = false;
+                      error = failure.message;
+                    });
+                }
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final space = ref.watch(activeWorkspaceProvider(widget.workspace)).value;
+    final reviewerCount = space?.reviewerIds.length ?? 0;
     final data = ref.watch(reviewHistoryProvider(widget.workspace));
     final matching = widget.tasks.where(
       (t) =>
@@ -75,11 +172,25 @@ class _QueueState extends ConsumerState<TaskReviewQueue> {
     final content = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          widget.owner
-              ? AppStrings.appTrungTamDuyet
-              : AppStrings.appYeuCauCuaToi,
-          style: AppTypography.h2,
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 12,
+          runSpacing: 8,
+          children: [
+            Text(
+              widget.owner
+                  ? AppStrings.appTrungTamDuyet
+                  : AppStrings.appYeuCauCuaToi,
+              style: AppTypography.h2,
+            ),
+            if (widget.canManageReviewers)
+              OutlinedButton.icon(
+                onPressed: _manageReviewers,
+                icon: const PlannerSvgIcon(PlannerAssets.iconUsers, size: 16),
+                label: Text(AppStrings.reviewNguoiDuyet(reviewerCount)),
+              ),
+          ],
         ),
         const SizedBox(height: 16),
         Text(

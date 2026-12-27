@@ -9,8 +9,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../app/router/app_routes.dart';
-import '../../../../app/theme/app_typography.dart';
-import '../../../../shared/presentation/widgets/app_button.dart';
 import '../../domain/entities/planner_task.dart';
 import '../../domain/entities/task_status.dart';
 import '../view_models/task_board_view_model.dart';
@@ -44,14 +42,10 @@ class _TaskBoardViewState extends ConsumerState<TaskBoardView> {
 
     if (task.status == TaskStatus.todo &&
         targetStatus == TaskStatus.inProgress) {
-      final summary = await _promptSummaryDialog(
-        title: AppStrings.tasksBatDauThucHien(task.displayKey),
-        hint: AppStrings.tasksGhiChuBatDauCongViecVi,
-        confirmLabel: AppStrings.tasksBatDauStart,
+      await vm.quickStartTask(
+        task: task,
+        summary: AppStrings.tasksBatDauThucHien(task.displayKey),
       );
-      if (summary != null && summary.isNotEmpty) {
-        await vm.quickStartTask(task: task, summary: summary);
-      }
       return;
     }
 
@@ -92,40 +86,6 @@ class _TaskBoardViewState extends ConsumerState<TaskBoardView> {
         ),
       );
     }
-  }
-
-  Future<String?> _promptSummaryDialog({
-    required String title,
-    required String hint,
-    required String confirmLabel,
-  }) {
-    final ctrl = TextEditingController();
-    return showDialog<String>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(title, style: AppTypography.h3),
-        content: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 420),
-          child: TextField(
-            controller: ctrl,
-            maxLines: 3,
-            autofocus: true,
-            decoration: InputDecoration(hintText: hint),
-          ),
-        ),
-        actions: [
-          AppButton(
-            label: AppStrings.commonCancel,
-            variant: AppButtonVariant.outline,
-            onPressed: () => Navigator.of(ctx).pop(),
-          ),
-          AppButton(
-            label: confirmLabel,
-            onPressed: () => Navigator.of(ctx).pop(ctrl.text.trim()),
-          ),
-        ],
-      ),
-    );
   }
 
   @override

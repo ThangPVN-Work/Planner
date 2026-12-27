@@ -300,6 +300,22 @@ export class MongooseTasksRepository implements TasksRepository {
     );
   }
 
+  async isReviewer(userId: string, workspaceId: string): Promise<boolean> {
+    if (await this.isOwner(userId, workspaceId)) return true;
+    const isMember = await this.users.exists({
+      _id: userId,
+      status: UserStatus.ACTIVE,
+      workspace_member: workspaceId,
+    });
+    if (!isMember) return false;
+    return Boolean(
+      await this.workspaces.exists({
+        _id: workspaceId,
+        reviewerIds: new Types.ObjectId(userId),
+      }),
+    );
+  }
+
   async areActiveMembers(
     userIds: string[],
     workspaceId: string,
@@ -518,7 +534,7 @@ export class MongooseTasksRepository implements TasksRepository {
     beforeId?: string,
     afterId?: string,
   ): Promise<string | null> {
-    const siblings = await this.tasks
+    let siblings = await this.tasks
       .find({
         workspaceId: workspace,
         _id: { $ne: taskId },
@@ -528,11 +544,27 @@ export class MongooseTasksRepository implements TasksRepository {
       .select('_id position')
       .lean()
       .exec();
-    const target = beforeId
+    let target = beforeId
       ? siblings.findIndex((row) => row._id.toHexString() === beforeId)
       : afterId
         ? siblings.findIndex((row) => row._id.toHexString() === afterId) + 1
         : siblings.length;
+    if ((beforeId && target < 0) || (afterId && target === 0)) {
+      siblings = await this.tasks
+        .find({
+          workspaceId: workspace,
+          _id: { $ne: taskId },
+        })
+        .sort({ position: 1, _id: 1 })
+        .select('_id position')
+        .lean()
+        .exec();
+      target = beforeId
+        ? siblings.findIndex((row) => row._id.toHexString() === beforeId)
+        : afterId
+          ? siblings.findIndex((row) => row._id.toHexString() === afterId) + 1
+          : siblings.length;
+    }
     if ((beforeId && target < 0) || (afterId && target === 0)) return null;
     const values = siblings.map((row) => Number(row.position.toString()));
     let lo = target > 0 ? values[target - 1]! : 0,

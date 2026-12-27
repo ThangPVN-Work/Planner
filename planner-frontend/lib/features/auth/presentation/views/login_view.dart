@@ -87,7 +87,15 @@ class LoginView extends ConsumerWidget {
                                     padding: const EdgeInsets.all(16),
                                     decoration: BoxDecoration(
                                       color: AppColors.butterBannerBg,
-                                      borderRadius: BorderRadius.circular(8),
+                                      borderRadius: BorderRadius.circular(10),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: AppColors.slateCharcoal
+                                              .withValues(alpha: 0.06),
+                                          blurRadius: 12,
+                                          offset: const Offset(0, 4),
+                                        ),
+                                      ],
                                     ),
                                     child: Column(
                                       crossAxisAlignment:
@@ -99,10 +107,20 @@ class LoginView extends ConsumerWidget {
                                           children: [
                                             Text(
                                               item.$1,
-                                              style: AppTypography.labelS,
+                                              style: AppTypography.labelS
+                                                  .copyWith(
+                                                    color: AppColors
+                                                        .slateSecondary,
+                                                  ),
                                             ),
                                             const Spacer(),
-                                            const Text(AppStrings.priorityHigh),
+                                            Text(
+                                              AppStrings.priorityHigh,
+                                              style: AppTypography.labelS
+                                                  .copyWith(
+                                                    color: AppColors.tealDeep,
+                                                  ),
+                                            ),
                                           ],
                                         ),
                                         Text(
@@ -116,13 +134,21 @@ class LoginView extends ConsumerWidget {
                                                     .authAuthenticationBackend
                                               : AppStrings
                                                     .authAuthenticationBackendApi,
-                                          style: AppTypography.labelS,
+                                          style: AppTypography.labelS.copyWith(
+                                            color: AppColors.slateSecondary,
+                                          ),
                                         ),
-                                        LinearProgressIndicator(
-                                          value: item.$3,
-                                          color: AppColors.tealPrimary,
-                                          backgroundColor:
-                                              AppColors.tealBadgeBg,
+                                        ClipRRect(
+                                          borderRadius: BorderRadius.circular(
+                                            4,
+                                          ),
+                                          child: LinearProgressIndicator(
+                                            value: item.$3,
+                                            minHeight: 5,
+                                            color: AppColors.tealPrimary,
+                                            backgroundColor:
+                                                AppColors.tealBadgeBg,
+                                          ),
                                         ),
                                         Row(
                                           children: [
@@ -136,7 +162,13 @@ class LoginView extends ConsumerWidget {
                                                   ),
                                             ),
                                             const Spacer(),
-                                            Text(item.$5),
+                                            Text(
+                                              item.$5,
+                                              style: AppTypography.labelS
+                                                  .copyWith(
+                                                    color: AppColors.tealDeep,
+                                                  ),
+                                            ),
                                           ],
                                         ),
                                       ],
@@ -157,64 +189,79 @@ class LoginView extends ConsumerWidget {
             child: Center(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.all(24),
-                child: SizedBox(
-                  width: 400,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (!desktop) const _Brand(),
-                      const SizedBox(height: 24),
-                      const Text(
-                        AppStrings.authChaoMungDenPlanner,
-                        style: TextStyle(
-                          fontSize: 31,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: 24),
-                      Text(
-                        AppStrings.authDangNhapDeTiepTucCongViec,
-                        style: AppTypography.bodyL,
-                      ),
-                      const SizedBox(height: 24),
-                      SizedBox(
-                        width: double.infinity,
-                        height: 52,
-                        child: OutlinedButton.icon(
-                          icon: const PlannerSvgIcon(
-                            PlannerAssets.iconGoogle,
-                            size: 20,
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween(begin: 0, end: 1),
+                  duration: const Duration(milliseconds: 360),
+                  curve: Curves.easeOutCubic,
+                  builder: (context, value, child) => Opacity(
+                    opacity: value,
+                    child: Transform.translate(
+                      offset: Offset(0, 12 * (1 - value)),
+                      child: child,
+                    ),
+                  ),
+                  child: SizedBox(
+                    width: 400,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (!desktop) const _Brand(),
+                        const SizedBox(height: 24),
+                        const Text(
+                          AppStrings.authChaoMungDenPlanner,
+                          style: TextStyle(
+                            fontSize: 31,
+                            fontWeight: FontWeight.bold,
                           ),
-                          onPressed: busy || !firebaseReady
-                              ? null
-                              : vm.signInWithGoogle,
-                          label: Text(
-                            busy
-                                ? AppStrings.authDangDangNhap
-                                : AppStrings.authTiepTucVoiGoogle,
-                          ),
+                          textAlign: TextAlign.center,
                         ),
-                      ),
-                      const SizedBox(height: 20),
-                      Text(
-                        AppStrings.authSuDungTaiKhoanGoogleDeDang,
-                        style: AppTypography.bodyS,
-                        textAlign: TextAlign.center,
-                      ),
-                      if (error != null)
+                        const SizedBox(height: 24),
                         Text(
-                          error,
-                          style: const TextStyle(color: AppColors.danger),
+                          AppStrings.authDangNhapDeTiepTucCongViec,
+                          style: AppTypography.bodyL,
                         ),
-                      if (!firebaseReady) ...[
+                        const SizedBox(height: 24),
+                        SizedBox(
+                          width: double.infinity,
+                          height: 52,
+                          child: OutlinedButton.icon(
+                            icon: const PlannerSvgIcon(
+                              PlannerAssets.iconGoogle,
+                              size: 20,
+                            ),
+                            onPressed: busy || !firebaseReady
+                                ? null
+                                : vm.signInWithGoogle,
+                            label: Text(
+                              busy
+                                  ? AppStrings.authDangDangNhap
+                                  : AppStrings.authTiepTucVoiGoogle,
+                            ),
+                          ),
+                        ),
                         const SizedBox(height: 20),
-                        AppButton(
-                          label: AppStrings.authXemTruocGiaoDienMauDemoMode,
-                          onPressed: vm.enterDemoPreview,
+                        Text(
+                          AppStrings.authSuDungTaiKhoanGoogleDeDang,
+                          style: AppTypography.bodyS,
+                          textAlign: TextAlign.center,
                         ),
+                        if (error != null) ...[
+                          const SizedBox(height: 12),
+                          Text(
+                            error,
+                            style: const TextStyle(color: AppColors.danger),
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
+                        if (!firebaseReady) ...[
+                          const SizedBox(height: 20),
+                          AppButton(
+                            label: AppStrings.authXemTruocGiaoDienMauDemoMode,
+                            onPressed: vm.enterDemoPreview,
+                          ),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
                 ),
               ),

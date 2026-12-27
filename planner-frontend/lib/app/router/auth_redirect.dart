@@ -26,6 +26,7 @@ String? computeAuthRedirect({
     return AppRoutes.workspaceTasks(segments[1]);
   }
 
+  final onAuthGate = path == AppRoutes.authGate;
   final onWelcome = path == AppRoutes.welcome;
   final onLogin = path == AppRoutes.login;
   final onSuspended = path == AppRoutes.suspended;
@@ -34,12 +35,17 @@ String? computeAuthRedirect({
   switch (sessionState.phase) {
     case SessionPhase.initializing:
     case SessionPhase.bootstrapping:
-      if (!onLogin && !onSuspended && !onBootstrapError) {
+      if (!onAuthGate && !onLogin && !onSuspended && !onBootstrapError) {
         pendingStore.rememberDestination(uri);
       }
-      return null;
+      return onAuthGate ? null : AppRoutes.authGate;
 
     case SessionPhase.unauthenticated:
+      if (onAuthGate) {
+        return pendingStore.pendingDestination != null
+            ? AppRoutes.login
+            : AppRoutes.welcome;
+      }
       if (!onLogin && !onSuspended && !onBootstrapError) {
         pendingStore.rememberDestination(uri);
       }
@@ -53,7 +59,11 @@ String? computeAuthRedirect({
       return onBootstrapError ? null : '/session-error';
 
     case SessionPhase.active:
-      if (onLogin || onWelcome || onSuspended || onBootstrapError) {
+      if (onAuthGate ||
+          onLogin ||
+          onWelcome ||
+          onSuspended ||
+          onBootstrapError) {
         final destination = pendingStore.consumeDestination();
         return destination ?? AppRoutes.dashboard;
       }

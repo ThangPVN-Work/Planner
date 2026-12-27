@@ -25,6 +25,7 @@ abstract interface class WorkspaceRepository {
     String? timezone,
     int? weekStartsOn,
     List<String>? labels,
+    List<String>? reviewerIds,
   });
 
   Future<Result<Workspace>> joinByCode(String code);

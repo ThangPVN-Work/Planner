@@ -46,6 +46,7 @@ final class WorkspaceRepositoryImpl implements WorkspaceRepository {
     String? timezone,
     int? weekStartsOn,
     List<String>? labels,
+    List<String>? reviewerIds,
   }) => _guard(
     () => _remote.updateWorkspace(
       workspaceId: workspaceId,
@@ -54,6 +55,7 @@ final class WorkspaceRepositoryImpl implements WorkspaceRepository {
       timezone: timezone,
       weekStartsOn: weekStartsOn,
       labels: labels,
+      reviewerIds: reviewerIds,
       expectedVersion: expectedVersion,
     ),
   );

@@ -86,6 +86,7 @@ export class WorkspacesController {
         timezone: input.timezone,
         weekStartsOn: input.weekStartsOn,
         labels: input.labels,
+        reviewerIds: input.reviewerIds,
       },
     );
   }

@@ -12,20 +12,106 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Planner">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" href="favicon.png">
 
   <title>Planner — Sprint &amp; Dev Platform</title>
   <link rel="manifest" href="manifest.json">
+  <link rel="preload" href="flutter_bootstrap.js" as="script">
+  <link rel="preload" href="main.dart.js" as="script">
   <style>
     html, body {
       margin: 0;
       padding: 0;
+      height: 100%;
       background-color: #FAF8F5;
       font-family: 'Lexend', system-ui, -apple-system, sans-serif;
+    }
+    #planner-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: radial-gradient(circle at 50% 42%, #FFF9EE 0%, #FAF8F5 70%);
+      transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), visibility 320ms;
+    }
+    #planner-splash.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .planner-splash-badge {
+      width: 84px;
+      height: 84px;
+      border-radius: 24px;
+      background: #FFF0D4;
+      border: 1px solid #E2D9C8;
+      box-shadow: 0 12px 28px rgba(46, 97, 97, 0.10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: pipFloat 2.2s ease-in-out infinite;
+    }
+    .planner-splash-badge img {
+      width: 62px;
+      height: 62px;
+    }
+    .planner-splash-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1E293B;
+      letter-spacing: -0.01em;
+    }
+    .planner-splash-track {
+      width: 168px;
+      height: 5px;
+      border-radius: 999px;
+      background: #E2EFEF;
+      overflow: hidden;
+    }
+    .planner-splash-bar {
+      width: 45%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #6CB0AF, #2E6161);
+      animation: barSlide 1.3s ease-in-out infinite;
+    }
+    .planner-splash-sub {
+      font-size: 13px;
+      color: #64748B;
+    }
+    @keyframes pipFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes barSlide {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(240%); }
     }
   </style>
 </head>
 <body>
+  <div id="planner-splash" aria-label="Đang tải Planner">
+    <div class="planner-splash-badge">
+      <img src="favicon.svg" alt="Planner">
+    </div>
+    <div class="planner-splash-title">Planner</div>
+    <div class="planner-splash-track"><div class="planner-splash-bar"></div></div>
+    <div class="planner-splash-sub">Đang khởi tạo không gian làm việc…</div>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var splash = document.getElementById('planner-splash');
+      if (splash) {
+        splash.classList.add('is-hidden');
+        setTimeout(function () { splash.remove(); }, 360);
+      }
+    });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

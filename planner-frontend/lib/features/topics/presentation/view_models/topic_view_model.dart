@@ -39,7 +39,15 @@ Future<Topic?> showTopicFormDialog(
 }) async {
   final controller = TextEditingController(text: existing?.title ?? '');
   final description = TextEditingController(text: existing?.description ?? '');
-  String color = existing?.color ?? 'butter';
+  final existingTopics =
+      ref.read(workspaceTopicsProvider(workspaceId)).value ?? const <Topic>[];
+  final palette = topicColors.keys.toList(growable: false);
+  final usedColors = existingTopics.map((t) => t.color).toSet();
+  final autoColor = palette.firstWhere(
+    (c) => !usedColors.contains(c),
+    orElse: () => palette[existingTopics.length % palette.length],
+  );
+  String color = existing?.color ?? autoColor;
   Failure? localFailure;
   var saving = false;
 
@@ -89,8 +97,30 @@ Future<Topic?> showTopicFormDialog(
                   children: [
                     for (final entry in topicColors.entries)
                       ChoiceChip(
-                        label: Text(entry.value.$1),
+                        avatar: Container(
+                          width: 10,
+                          height: 10,
+                          decoration: BoxDecoration(
+                            color: entry.value.$3,
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                        label: Text(
+                          entry.value.$1,
+                          style: AppTypography.labelS.copyWith(
+                            color: entry.value.$3,
+                          ),
+                        ),
                         backgroundColor: entry.value.$2,
+                        selectedColor: entry.value.$2,
+                        side: BorderSide(
+                          color: color == entry.key
+                              ? entry.value.$3
+                              : entry.value.$3.withValues(alpha: 0.25),
+                          width: color == entry.key ? 1.5 : 1,
+                        ),
+                        showCheckmark: true,
+                        checkmarkColor: entry.value.$3,
                         selected: color == entry.key,
                         onSelected: (_) =>
                             setModalState(() => color = entry.key),

@@ -98,7 +98,18 @@ void main() {
         expect(tester.takeException(), isNull, reason: 'expanded filters');
         await tester.tap(find.byTooltip('Bộ lọc'));
         await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip('Tạo task'));
+      } else {
+        await tester.tap(find.text('Task mới'));
       }
+      await tester.pumpAndSettle();
+      expect(
+        tester.takeException(),
+        isNull,
+        reason: '${width}px create-task-dialog',
+      );
+      await tester.tap(find.byTooltip('Đóng'));
+      await tester.pumpAndSettle();
       if (width < 400) {
         tester.view.physicalSize = Size(width, 640);
         tester.view.viewInsets = const FakeViewPadding(bottom: 260);

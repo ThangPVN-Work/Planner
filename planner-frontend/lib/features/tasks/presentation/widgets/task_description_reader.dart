@@ -1,13 +1,19 @@
-import 'package:planner_frontend/core/l10n/app_strings.dart';
+import 'package:disnote_flutter/disnote_flutter.dart' as disnote;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:planner_frontend/core/l10n/app_strings.dart';
 
+import '../../../../app/di/core_providers.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_typography.dart';
 import '../../../../shared/domain/models/disnote_document.dart';
+import 'disnote_sdk_bridge.dart';
 
-/// Renders canonical `DisNoteDocumentValue` paragraphs, `@mentions`, and image blocks
-/// without importing internal asset ViewModels across feature boundaries.
-class TaskDescriptionReader extends StatelessWidget {
+/// Renders canonical `DisNoteDocumentValue` blocks using the official
+/// `disnote_flutter` [disnote.DisNoteDocumentView] widget, supporting rich
+/// blocks (headings, lists, checklists, quotes, code, math, bookmarks, tables,
+/// callouts), `@mentions`, and authenticated task image blocks.
+class TaskDescriptionReader extends ConsumerWidget {
   const TaskDescriptionReader({
     super.key,
     required this.document,
@@ -18,52 +24,58 @@ class TaskDescriptionReader extends StatelessWidget {
   final Widget Function(String assetId, String alt)? imageBuilder;
 
   @override
-  Widget build(BuildContext context) {
-    final text = document.toPlainText(includeMentions: true);
-    final mentions = document.mentions;
-    final images = document.images;
+  Widget build(BuildContext context, WidgetRef ref) {
+    final hasAnyText = document.toPlainText(includeMentions: true).isNotEmpty;
+    final hasImages = document.images.isNotEmpty;
+    if (!hasAnyText && !hasImages) {
+      return Text(
+        AppStrings.tasksChuaCoMoTaChiTietCho,
+        style: AppTypography.bodyS.copyWith(color: AppColors.slateSecondary),
+      );
+    }
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          text.isEmpty ? AppStrings.tasksChuaCoMoTaChiTietCho : text,
-          style: AppTypography.bodyM.copyWith(
-            fontSize: 13,
-            color: text.isEmpty
-                ? AppColors.slateMuted
-                : AppColors.slateCharcoal,
+    final sdkDoc = toSdkDisNoteDocument(document);
+    return disnote.DisNoteDocumentView(
+      document: sdkDoc,
+      locale: 'vi',
+      scrollable: false,
+      theme: disnote.DisNoteRendererTheme(
+        padding: EdgeInsets.zero,
+        blockSpacing: 8,
+        maxContentWidth: 920,
+        textStyle: AppTypography.bodyM,
+        headingStyles: <int, TextStyle>{
+          1: AppTypography.h2,
+          2: AppTypography.h3,
+          3: AppTypography.h4,
+        },
+        quoteDecoration: const BoxDecoration(
+          border: Border(
+            left: BorderSide(color: AppColors.tealPrimary, width: 3),
           ),
         ),
-        if (mentions.isNotEmpty) ...[
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            children: [
-              for (final mention in mentions)
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 2,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.tealBadgeBg,
-                    borderRadius: BorderRadius.circular(999),
-                  ),
-                  child: Text(
-                    AppStrings.tasksFormatted(mention.label),
-                    style: AppTypography.labelS.copyWith(
-                      color: AppColors.tealDeep,
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ],
-        if (images.isNotEmpty && imageBuilder != null)
-          for (final img in images) imageBuilder!(img.assetId, img.alt),
-      ],
+        codeDecoration: BoxDecoration(
+          color: AppColors.slateCharcoal.withValues(alpha: 0.06),
+          borderRadius: BorderRadius.circular(8),
+        ),
+      ),
+      onLinkTap: (uri) {
+        if (uri.scheme == 'https' || uri.scheme == 'http') {
+          ref.read(externalNavigationGatewayProvider).openExternalUrl(uri);
+        }
+      },
+      blockBuilders: <String, disnote.DisNoteBlockBuilder>{
+        if (imageBuilder != null)
+          disnote.DisNoteBlockType.image: (context, block) {
+            final assetId = block.props['assetId'] as String? ?? '';
+            final alt = block.props['alt'] as String? ?? '';
+            if (assetId.isEmpty) return const SizedBox.shrink();
+            return Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: imageBuilder!(assetId, alt),
+            );
+          },
+      },
     );
   }
 }

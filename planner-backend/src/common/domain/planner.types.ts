@@ -36,6 +36,7 @@ export interface WorkspaceSettings {
   timezone?: string;
   weekStartsOn?: number;
   labels?: string[];
+  reviewerIds?: string[];
 }
 export interface TopicDetails {
   description?: string;

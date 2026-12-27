@@ -15,6 +15,7 @@ final class WorkspaceDto {
     this.timezone = 'Asia/Ho_Chi_Minh',
     this.weekStartsOn = 1,
     this.labels = const [],
+    this.reviewerIds = const [],
     this.joinCode,
     this.joinCodeExpiresAt,
     this.createdAt,
@@ -26,6 +27,7 @@ final class WorkspaceDto {
   final String description, timezone;
   final int weekStartsOn;
   final List<String> labels;
+  final List<String> reviewerIds;
   final String taskPrefix;
   final int version;
   final List<WorkspaceRepoSummary> repositories;
@@ -67,6 +69,7 @@ final class WorkspaceDto {
       timezone: json['timezone'] as String? ?? 'Asia/Ho_Chi_Minh',
       weekStartsOn: (json['weekStartsOn'] as num?)?.toInt() ?? 1,
       labels: (json['labels'] as List?)?.cast<String>() ?? [],
+      reviewerIds: (json['reviewerIds'] as List?)?.cast<String>() ?? [],
       taskPrefix: taskPrefix,
       version: version.toInt(),
       repositories: repos,
@@ -84,6 +87,7 @@ final class WorkspaceDto {
     timezone: timezone,
     weekStartsOn: weekStartsOn,
     labels: labels,
+    reviewerIds: reviewerIds,
     taskPrefix: taskPrefix,
     version: version,
     repositories: repositories,

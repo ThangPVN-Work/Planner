@@ -165,12 +165,14 @@ class ResolvedTaskAssetImage extends ConsumerStatefulWidget {
     required this.taskId,
     required this.assetId,
     required this.alt,
+    this.compact = false,
   });
 
   final String workspaceId;
   final String taskId;
   final String assetId;
   final String alt;
+  final bool compact;
 
   @override
   ConsumerState<ResolvedTaskAssetImage> createState() =>
@@ -223,6 +225,116 @@ class _ResolvedTaskAssetImageState
   @override
   Widget build(BuildContext context) {
     final isDemoUrl = _signed?.url.host == 'demo-r2.local';
+    final imageHeight = widget.compact ? 110.0 : 180.0;
+
+    final content = _loading
+        ? Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const SizedBox.square(
+                dimension: 14,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              ),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  AppStrings.assetsDangTaiAnhDinhKem,
+                  style: AppTypography.bodyS,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          )
+        : _failure != null
+        ? Row(
+            children: [
+              const PlannerSvgIcon(
+                PlannerAssets.iconAlertCircle,
+                size: 15,
+                color: AppColors.coralDark,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  AppStrings.assetsKhongTaiDuocAnh(
+                    widget.alt,
+                    _failure!.message,
+                  ),
+                  style: AppTypography.bodyS,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              if (!_failure!.isForbidden && _refreshAttempts < 2)
+                TextButton(
+                  onPressed: _resolve,
+                  child: const Text(AppStrings.assetsTaiLaiUrl),
+                ),
+            ],
+          )
+        : isDemoUrl
+        ? Row(
+            children: [
+              const PlannerSvgIcon(
+                PlannerAssets.iconPaperclip,
+                size: 15,
+                color: AppColors.tealDeep,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  AppStrings.assetsAnhR2DaXacThucAssetid(
+                    widget.alt,
+                    widget.assetId,
+                  ),
+                  style: AppTypography.labelS.copyWith(
+                    color: AppColors.tealDeep,
+                  ),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          )
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(6),
+                child: Image.network(
+                  _signed!.url.toString(),
+                  height: imageHeight,
+                  width: widget.compact ? double.infinity : null,
+                  cacheHeight: 360,
+                  fit: BoxFit.cover,
+                  errorBuilder: (ctx, _, _) => Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            AppStrings.assetsUrlAnhDaHetHan(widget.alt),
+                            style: AppTypography.bodyS,
+                          ),
+                        ),
+                        if (_refreshAttempts < 2)
+                          TextButton(
+                            onPressed: _resolve,
+                            child: const Text(AppStrings.assetsLamMoiUrl),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              if (!widget.compact) ...[
+                const SizedBox(height: 4),
+                Text(widget.alt, style: AppTypography.bodyS),
+              ],
+            ],
+          );
+
+    if (widget.compact) return content;
 
     return Container(
       margin: const EdgeInsets.only(top: 8),
@@ -232,102 +344,7 @@ class _ResolvedTaskAssetImageState
         borderRadius: BorderRadius.circular(8),
         border: Border.all(color: AppColors.warmDivider),
       ),
-      child: _loading
-          ? Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const SizedBox.square(
-                  dimension: 14,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                ),
-                const SizedBox(width: 8),
-                Text(
-                  AppStrings.assetsDangTaiAnhDinhKem,
-                  style: AppTypography.bodyS,
-                ),
-              ],
-            )
-          : _failure != null
-          ? Row(
-              children: [
-                const PlannerSvgIcon(
-                  PlannerAssets.iconAlertCircle,
-                  size: 15,
-                  color: AppColors.coralDark,
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    AppStrings.assetsKhongTaiDuocAnh(
-                      widget.alt,
-                      _failure!.message,
-                    ),
-                    style: AppTypography.bodyS,
-                  ),
-                ),
-                if (!_failure!.isForbidden && _refreshAttempts < 2)
-                  TextButton(
-                    onPressed: _resolve,
-                    child: const Text(AppStrings.assetsTaiLaiUrl),
-                  ),
-              ],
-            )
-          : isDemoUrl
-          ? Row(
-              children: [
-                const PlannerSvgIcon(
-                  PlannerAssets.iconPaperclip,
-                  size: 15,
-                  color: AppColors.tealDeep,
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    AppStrings.assetsAnhR2DaXacThucAssetid(
-                      widget.alt,
-                      widget.assetId,
-                    ),
-                    style: AppTypography.labelS.copyWith(
-                      color: AppColors.tealDeep,
-                    ),
-                  ),
-                ),
-              ],
-            )
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(6),
-                  child: Image.network(
-                    _signed!.url.toString(),
-                    height: 180,
-                    cacheHeight: 360,
-                    fit: BoxFit.cover,
-                    errorBuilder: (ctx, _, _) => Padding(
-                      padding: const EdgeInsets.all(8),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              AppStrings.assetsUrlAnhDaHetHan(widget.alt),
-                              style: AppTypography.bodyS,
-                            ),
-                          ),
-                          if (_refreshAttempts < 2)
-                            TextButton(
-                              onPressed: _resolve,
-                              child: const Text(AppStrings.assetsLamMoiUrl),
-                            ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(widget.alt, style: AppTypography.bodyS),
-              ],
-            ),
+      child: content,
     );
   }
 }

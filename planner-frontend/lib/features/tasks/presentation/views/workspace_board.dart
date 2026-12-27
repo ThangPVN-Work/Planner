@@ -26,6 +26,7 @@ import '../../domain/entities/task_status.dart';
 import '../states/task_board_state.dart';
 import '../view_models/task_board_view_model.dart';
 import 'task_import_view.dart';
+import 'create_task_view.dart';
 part 'schedule.dart';
 
 class WorkspaceBoard extends ConsumerStatefulWidget {
@@ -50,6 +51,7 @@ class WorkspaceBoard extends ConsumerStatefulWidget {
 
 class _Board extends ConsumerState<WorkspaceBoard> {
   String? topic, status, person, priority, label, batch;
+  String _sortBy = 'manual';
   late final TextEditingController search;
   @override
   void dispose() {
@@ -61,6 +63,9 @@ class _Board extends ConsumerState<WorkspaceBoard> {
   bool showFilters = false;
   final Set<String?> collapsedTopics = {};
   TaskStatus mobileStatus = TaskStatus.inProgress;
+  late DateTime scheduleAnchor = _day(now);
+  ScheduleScale scheduleScale = ScheduleScale.month;
+  DateTimeRange? ganttRange;
   bool get compact => MediaQuery.sizeOf(context).width < 1000;
   String get w => widget.workspaceId;
   String get mode => widget.mode;
@@ -68,11 +73,12 @@ class _Board extends ConsumerState<WorkspaceBoard> {
   bool get owner =>
       ref.watch(sessionProvider).session?.ownsWorkspace(w) ?? false;
   DateTime get now => ref.read(clockProvider).serverNowUtc;
-  Map<String, String> people = {}, topics = {};
+  Map<String, String> people = {}, topics = {}, topicColorKeys = {};
   @override
   void initState() {
     super.initState();
-    ref.read(taskBoardViewModelProvider(w).notifier).loadEntireWorkspace = true;
+    ref.read(taskBoardViewModelProvider(w).notifier).loadEntireWorkspace =
+        false;
     topic = widget.topicId;
     search = TextEditingController(text: widget.query);
     overdue = widget.overdue;
@@ -89,49 +95,156 @@ class _Board extends ConsumerState<WorkspaceBoard> {
       s == TaskStatus.done ? AppStrings.statusDone : s.englishLabel;
   String due(PlannerTask t) => _date(_day(t.dueAt));
   Color color(PlannerTask t) {
-    final item = ref
-        .read(workspaceTopicsProvider(w))
-        .value
-        ?.where((topic) => topic.id == t.topicId)
-        .firstOrNull;
-    return item == null
+    final key = topicColorKeys[t.topicId];
+    return key == null
         ? AppColors.surface
-        : (topicColors[item.color] ?? topicColors['teal']!).$2;
+        : (topicColors[key] ?? topicColors['teal']!).$2;
   }
 
   Widget filter(
     String title,
     String? value,
     Map<String, String> options,
-    ValueChanged<String?> change,
-  ) => SizedBox(
-    width: MediaQuery.sizeOf(context).width < 1350 ? 116 : 136,
-    height: 40,
-    child: DecoratedBox(
-      decoration: _border(),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10),
-        child: DropdownButtonHideUnderline(
-          child: DropdownButton<String>(
-            isDense: true,
-            isExpanded: true,
-            value: options.containsKey(value) ? value : '',
-            style: AppTypography.bodyS,
-            icon: const PlannerSvgIcon(PlannerAssets.iconChevronDown, size: 16),
-            items: [
-              DropdownMenuItem(value: '', child: Text(title)),
-              for (final entry in options.entries)
-                DropdownMenuItem(
-                  value: entry.key,
-                  child: Text(entry.value, overflow: TextOverflow.ellipsis),
-                ),
-            ],
-            onChanged: (v) => setState(() => change(v == '' ? null : v)),
+    ValueChanged<String?> change, {
+    bool allowClear = true,
+  }) {
+    final activeKey = options.containsKey(value) ? value : null;
+    final active = allowClear && activeKey != null;
+    final displayLabel = activeKey != null ? options[activeKey]! : title;
+    final width = MediaQuery.sizeOf(context).width < 1350 ? 124.0 : 144.0;
+    return PopupMenuButton<String>(
+      tooltip: title,
+      offset: const Offset(0, 44),
+      constraints: const BoxConstraints(minWidth: 180, maxWidth: 280),
+      color: AppColors.surface,
+      surfaceTintColor: Colors.transparent,
+      elevation: 10,
+      shadowColor: const Color(0x2B0F172A),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: const BorderSide(color: AppColors.warmBorder),
+      ),
+      onSelected: (v) => setState(() => change(v == '' ? null : v)),
+      itemBuilder: (_) => [
+        if (allowClear)
+          _filterMenuItem(value: '', label: title, selected: activeKey == null),
+        for (final entry in options.entries)
+          _filterMenuItem(
+            value: entry.key,
+            label: entry.value,
+            selected: activeKey == entry.key,
           ),
+      ],
+      child: Container(
+        width: width,
+        height: 40,
+        padding: const EdgeInsets.symmetric(horizontal: 11),
+        decoration: BoxDecoration(
+          color: active
+              ? AppColors.tealBadgeBg.withValues(alpha: 0.65)
+              : AppColors.surface,
+          border: Border.all(
+            color: active ? AppColors.tealPrimary : AppColors.warmBorder,
+            width: active ? 1.2 : 1,
+          ),
+          borderRadius: BorderRadius.circular(8),
         ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                displayLabel,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTypography.bodyS.copyWith(
+                  color: active ? AppColors.tealDeep : AppColors.slateCharcoal,
+                  fontWeight: active ? FontWeight.w600 : FontWeight.w400,
+                ),
+              ),
+            ),
+            const SizedBox(width: 4),
+            PlannerSvgIcon(
+              PlannerAssets.iconChevronDown,
+              size: 15,
+              color: active ? AppColors.tealDeep : AppColors.slateSecondary,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  PopupMenuItem<String> _filterMenuItem({
+    required String value,
+    required String label,
+    required bool selected,
+  }) => PopupMenuItem<String>(
+    value: value,
+    height: 38,
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+    child: Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+      decoration: BoxDecoration(
+        color: selected ? AppColors.tealBadgeBg : Colors.transparent,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTypography.bodyS.copyWith(
+                color: selected ? AppColors.tealDeep : AppColors.slateCharcoal,
+                fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+              ),
+            ),
+          ),
+          if (selected) ...[
+            const SizedBox(width: 8),
+            const Icon(Icons.check, size: 15, color: AppColors.tealDeep),
+          ],
+        ],
       ),
     ),
   );
+
+  int _priorityRank(String p) => switch (p) {
+    'urgent' => 4,
+    'high' => 3,
+    'medium' => 2,
+    _ => 1,
+  };
+
+  int _compareTasks(PlannerTask a, PlannerTask b) {
+    switch (_sortBy) {
+      case 'due_asc':
+        final cmp = a.dueAt.compareTo(b.dueAt);
+        if (cmp != 0) return cmp;
+      case 'due_desc':
+        final cmp = b.dueAt.compareTo(a.dueAt);
+        if (cmp != 0) return cmp;
+      case 'priority_desc':
+        final cmp = _priorityRank(b.priority)
+            .compareTo(_priorityRank(a.priority));
+        if (cmp != 0) return cmp;
+      case 'progress_desc':
+        final cmp = b.progress.compareTo(a.progress);
+        if (cmp != 0) return cmp;
+      case 'key_asc':
+        final cmp = a.key.compareTo(b.key);
+        if (cmp != 0) return cmp;
+      default:
+        break;
+    }
+    final pa = double.tryParse(a.position) ?? 0;
+    final pb = double.tryParse(b.position) ?? 0;
+    final posCmp = pa.compareTo(pb);
+    if (posCmp != 0) return posCmp;
+    return a.id.compareTo(b.id);
+  }
+
   BoxDecoration _border([Color background = AppColors.surface]) =>
       BoxDecoration(
         color: background,
@@ -163,6 +276,7 @@ class _Board extends ConsumerState<WorkspaceBoard> {
     final uid = user, isOwner = owner;
     people = {for (final m in members) m.id: m.displayName};
     topics = {for (final t in topicList) t.id: t.title};
+    topicColorKeys = {for (final t in topicList) t.id: t.color};
     if (data.loadStatus == BoardLoadStatus.error && data.failure != null) {
       return AppErrorView(
         failure: data.failure!,
@@ -222,11 +336,7 @@ class _Board extends ConsumerState<WorkspaceBoard> {
                       .contains(search.text.toLowerCase().trim())),
             )
             .toList()
-          ..sort(
-            (a, b) => (double.tryParse(a.position) ?? 0).compareTo(
-              double.tryParse(b.position) ?? 0,
-            ),
-          );
+          ..sort(_compareTasks);
     final isQueue = mode == TaskViewModes.queue;
     final basic = ![
       TaskViewModes.queue,
@@ -238,8 +348,64 @@ class _Board extends ConsumerState<WorkspaceBoard> {
         if (task.importBatch != null)
           task.importBatch!: 'IMP-${task.importBatch!.substring(16)}',
     };
-    void newTask() => context.go(
-      AppRoutes.createTask(w, topicId: topic == "__none" ? null : topic),
+    final isScheduleMode =
+        mode == TaskViewModes.calendar || mode == TaskViewModes.gantt;
+    final scheduleFirst = _scheduleFirst(
+      scheduleAnchor,
+      scheduleScale,
+      ref.watch(activeWorkspaceProvider(w)).value?.weekStartsOn ?? 1,
+    );
+    final scheduleDays = (mode == TaskViewModes.gantt && ganttRange != null)
+        ? _rangeDays(ganttRange!)
+        : _scheduleDays(
+            scheduleFirst,
+            scheduleScale,
+            mode == TaskViewModes.gantt,
+            ref.watch(activeWorkspaceProvider(w)).value?.weekStartsOn ?? 1,
+          );
+    final scheduleTitle = (mode == TaskViewModes.gantt && ganttRange != null)
+        ? AppStrings.tasksFormatted2(
+            _date(_day(ganttRange!.start)),
+            _date(_day(ganttRange!.end)),
+          )
+        : _scheduleTitle(scheduleFirst, scheduleDays, scheduleScale);
+    Future<void> pickGanttRange() async {
+      final messenger = ScaffoldMessenger.of(context);
+      final current =
+          ganttRange ??
+          DateTimeRange(start: scheduleDays.first, end: scheduleDays.last);
+      final picked = await showDateRangePicker(
+        context: context,
+        initialDateRange: current,
+        firstDate: DateTime(2020),
+        lastDate: DateTime(2035),
+      );
+      if (picked == null || !mounted) return;
+      final diffDays =
+          _day(picked.end).difference(_day(picked.start)).inDays + 1;
+      if (diffDays > 31) {
+        messenger.showSnackBar(
+          const SnackBar(content: Text(AppStrings.ganttToiDa31Ngay)),
+        );
+        return;
+      }
+      setState(() => ganttRange = picked);
+    }
+
+    void shiftSchedule(int delta) => setState(() {
+      scheduleAnchor = switch (scheduleScale) {
+        ScheduleScale.day => scheduleAnchor.add(Duration(days: delta)),
+        ScheduleScale.week => scheduleAnchor.add(Duration(days: 7 * delta)),
+        ScheduleScale.month => DateTime.utc(
+          scheduleAnchor.year,
+          scheduleAnchor.month + delta,
+        ),
+      };
+    });
+    void newTask() => showCreateTaskDialog(
+      context,
+      workspaceId: w,
+      initialTopicId: topic == "__none" ? null : topic,
     );
     return Material(
       color: isQueue ? AppColors.canvasWarm : AppColors.surface,
@@ -359,6 +525,20 @@ class _Board extends ConsumerState<WorkspaceBoard> {
                             labels,
                             (v) => label = v,
                           ),
+                          filter(
+                            AppStrings.tasksSapXep,
+                            _sortBy,
+                            const {
+                              'manual': AppStrings.tasksSapXepThuCong,
+                              'due_asc': AppStrings.tasksSapXepDeadlineGanNhat,
+                              'due_desc': AppStrings.tasksSapXepDeadlineXaNhat,
+                              'priority_desc': AppStrings.tasksSapXepUuTienCao,
+                              'progress_desc': AppStrings.tasksSapXepTienDoCao,
+                              'key_asc': AppStrings.tasksSapXepMaTask,
+                            },
+                            (v) => _sortBy = v ?? 'manual',
+                            allowClear: false,
+                          ),
                           if (batches.isNotEmpty)
                             filter(
                               AppStrings.tasksMoiLoNhap,
@@ -385,21 +565,79 @@ class _Board extends ConsumerState<WorkspaceBoard> {
                 data.actionFailure!.message,
                 style: const TextStyle(color: AppColors.danger),
               ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 12),
             if (basic &&
                 !typing &&
                 !(compact && mode == TaskViewModes.kanban) &&
                 MediaQuery.sizeOf(context).height >= 500)
               Wrap(
-                alignment: WrapAlignment.spaceBetween,
+                alignment: isScheduleMode
+                    ? WrapAlignment.spaceBetween
+                    : WrapAlignment.end,
                 crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 12,
+                runSpacing: 8,
                 children: [
-                  Text(switch (mode) {
-                    TaskViewModes.mine => AppStrings.profileCongViecCuaToi,
-                    TaskViewModes.gantt => AppStrings.tasksTienDoCongViec,
-                    TaskViewModes.calendar => AppStrings.tasksLichCongViec,
-                    _ => topics[topic] ?? AppStrings.tasksTatCaCongViec,
-                  }, style: AppTypography.h3),
+                  if (isScheduleMode)
+                    Wrap(
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: 6,
+                      runSpacing: 6,
+                      children: [
+                        Text(scheduleTitle, style: AppTypography.labelM),
+                        for (final item in [
+                          if (mode == TaskViewModes.gantt) ...[
+                            (ScheduleScale.month, AppStrings.tasksNgay),
+                            (ScheduleScale.week, AppStrings.tasksTuan),
+                          ] else ...[
+                            (ScheduleScale.day, AppStrings.tasksNgay),
+                            (ScheduleScale.week, AppStrings.tasksTuan),
+                            (ScheduleScale.month, AppStrings.tasksThang2),
+                          ],
+                        ])
+                          ChoiceChip(
+                            label: Text(item.$2),
+                            selected:
+                                (mode != TaskViewModes.gantt ||
+                                    ganttRange == null) &&
+                                scheduleScale == item.$1,
+                            visualDensity: VisualDensity.compact,
+                            onSelected: (_) => setState(() {
+                              ganttRange = null;
+                              scheduleScale = item.$1;
+                            }),
+                          ),
+                        if (mode == TaskViewModes.gantt)
+                          ChoiceChip(
+                            label: const Text(AppStrings.ganttKhoangNgay),
+                            selected: ganttRange != null,
+                            visualDensity: VisualDensity.compact,
+                            onSelected: (_) => pickGanttRange(),
+                          )
+                        else
+                          OutlinedButton(
+                            onPressed: () =>
+                                setState(() => scheduleAnchor = _day(now)),
+                            child: const Text(AppStrings.tasksHomNay),
+                          ),
+                        IconButton(
+                          onPressed: () => shiftSchedule(-1),
+                          visualDensity: VisualDensity.compact,
+                          icon: const PlannerSvgIcon(
+                            PlannerAssets.iconChevronLeft,
+                            size: 18,
+                          ),
+                        ),
+                        IconButton(
+                          onPressed: () => shiftSchedule(1),
+                          visualDensity: VisualDensity.compact,
+                          icon: const PlannerSvgIcon(
+                            PlannerAssets.iconChevronRight,
+                            size: 18,
+                          ),
+                        ),
+                      ],
+                    ),
                   Wrap(
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
@@ -498,6 +736,17 @@ class _Board extends ConsumerState<WorkspaceBoard> {
                   open: open,
                   tint: color,
                   card: card,
+                  anchor: scheduleAnchor,
+                  scale: scheduleScale,
+                  customDays: mode == TaskViewModes.gantt && ganttRange != null
+                      ? scheduleDays
+                      : null,
+                  hideDesktopToolbar: !compact,
+                  onAnchorChanged: (d) => setState(() => scheduleAnchor = d),
+                  onScaleChanged: (s) => setState(() {
+                    ganttRange = null;
+                    scheduleScale = s;
+                  }),
                   weekStartsOn:
                       ref
                           .watch(activeWorkspaceProvider(w))
@@ -506,33 +755,35 @@ class _Board extends ConsumerState<WorkspaceBoard> {
                       1,
                 ),
                 TaskViewModes.queue => queue(filtered, isOwner, uid),
-                _ when filtered.isEmpty => Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        all.isEmpty
-                            ? AppStrings.tasksChuaCoCongViec
-                            : AppStrings.tasksKhongTimThayCongViec,
-                        style: AppTypography.h3,
-                      ),
-                      const SizedBox(height: 16),
-                      AppButton(
-                        label: all.isEmpty
-                            ? AppStrings.tasksTaoTaskDauTien
-                            : AppStrings.tasksXoaBoLoc,
-                        onPressed: all.isEmpty
-                            ? newTask
-                            : () => setState(() {
-                                search.clear();
-                                person = priority = label = topic = status =
-                                    batch = null;
-                                overdue = false;
-                              }),
-                      ),
-                    ],
+                (TaskViewModes.list || TaskViewModes.mine)
+                    when filtered.isEmpty =>
+                  Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          all.isEmpty
+                              ? AppStrings.tasksChuaCoCongViec
+                              : AppStrings.tasksKhongTimThayCongViec,
+                          style: AppTypography.h3,
+                        ),
+                        const SizedBox(height: 16),
+                        AppButton(
+                          label: all.isEmpty
+                              ? AppStrings.tasksTaoTaskDauTien
+                              : AppStrings.tasksXoaBoLoc,
+                          onPressed: all.isEmpty
+                              ? newTask
+                              : () => setState(() {
+                                  search.clear();
+                                  person = priority = label = topic = status =
+                                      batch = null;
+                                  overdue = false;
+                                }),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
                 TaskViewModes.list ||
                 TaskViewModes.mine when compact => ListView(
                   children: [
@@ -590,112 +841,213 @@ class _Board extends ConsumerState<WorkspaceBoard> {
     List<PlannerTask> items,
     VoidCallback create,
   ) => DragTarget<PlannerTask>(
+    onWillAcceptWithDetails: (d) => d.data.status != s,
     onAcceptWithDetails: (d) => widget.onTransition(d.data, s),
-    builder: (context, candidates, rejected) => Container(
-      margin: const EdgeInsets.symmetric(horizontal: 6),
-      padding: const EdgeInsets.all(8),
-      decoration: BoxDecoration(
-        color: candidates.isNotEmpty
-            ? AppColors.tealSoft
-            : AppColors.canvasWarm,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(8),
-            child: Row(
+    builder: (context, candidates, rejected) {
+      final isCrossHover = candidates.isNotEmpty;
+      return AnimatedContainer(
+        duration: const Duration(milliseconds: 160),
+        curve: Curves.easeOutCubic,
+        margin: const EdgeInsets.symmetric(horizontal: 5),
+        padding: const EdgeInsets.all(6),
+        decoration: BoxDecoration(
+          color: isCrossHover
+              ? AppColors.tealSoft
+              : switch (s) {
+                  TaskStatus.todo => const Color(0xFFF4F2ED),
+                  TaskStatus.inProgress => const Color(0xFFEDF6F6),
+                  TaskStatus.inReview => const Color(0xFFFDF8E6),
+                  TaskStatus.done => const Color(0xFFEDF6EF),
+                },
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(
+            color: isCrossHover
+                ? AppColors.tealPrimary
+                : AppColors.warmDivider.withValues(alpha: 0.7),
+            width: isCrossHover ? 1.8 : 1,
+          ),
+        ),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final cardWidth = constraints.maxWidth.clamp(200.0, 360.0);
+            return Column(
               children: [
-                Flexible(
-                  child: Text(
-                    statusName(s),
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTypography.labelM,
+                Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          statusName(s),
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTypography.labelM,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: switch (s) {
+                            TaskStatus.todo => AppColors.canvasWarm,
+                            TaskStatus.inProgress => AppColors.tealBadgeBg,
+                            TaskStatus.inReview => AppColors.butterBannerBg,
+                            TaskStatus.done => AppColors.successSoft,
+                          },
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: Text(
+                          '${items.length}',
+                          style: AppTypography.labelS,
+                        ),
+                      ),
+                      const Spacer(),
+                      IconButton(
+                        tooltip: AppStrings.tasksLocTheoTrangThai,
+                        onPressed: () => setState(
+                          () =>
+                              status = status == s.apiValue ? null : s.apiValue,
+                        ),
+                        icon: const PlannerSvgIcon(
+                          PlannerAssets.iconMoreHorizontal,
+                          size: 18,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(width: 8),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 4,
-                  ),
-                  decoration: BoxDecoration(
-                    color: switch (s) {
-                      TaskStatus.todo => AppColors.canvasWarm,
-                      TaskStatus.inProgress => AppColors.tealBadgeBg,
-                      TaskStatus.inReview => AppColors.butterBannerBg,
-                      TaskStatus.done => AppColors.successSoft,
+                Expanded(
+                  child: ListView.builder(
+                    itemCount: items.length + 1,
+                    itemBuilder: (context, i) {
+                      if (i == items.length) {
+                        return DragTarget<PlannerTask>(
+                          onWillAcceptWithDetails: (detail) =>
+                              items.isNotEmpty &&
+                              detail.data.id != items.last.id &&
+                              detail.data.status == s &&
+                              detail.data.status.isEditableByPolicy,
+                          onAcceptWithDetails: (detail) {
+                            if (_sortBy != 'manual') {
+                              setState(() => _sortBy = 'manual');
+                            }
+                            ref
+                                .read(taskBoardViewModelProvider(w).notifier)
+                                .moveTask(
+                                  task: detail.data,
+                                  topicId: detail.data.topicId,
+                                  standalone: detail.data.topicId == null,
+                                  afterId: items.last.id,
+                                );
+                          },
+                          builder: (_, bottomCandidates, _) => Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              AnimatedContainer(
+                                duration: const Duration(milliseconds: 140),
+                                curve: Curves.easeOutCubic,
+                                height: bottomCandidates.isNotEmpty ? 4 : 0,
+                                margin: EdgeInsets.only(
+                                  bottom: bottomCandidates.isNotEmpty ? 8 : 0,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: AppColors.tealPrimary,
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                              ),
+                              TextButton(
+                                onPressed: create,
+                                child: const Text(AppStrings.tasksThemTask),
+                              ),
+                            ],
+                          ),
+                        );
+                      }
+                      final t = items[i];
+                      return DragTarget<PlannerTask>(
+                        onWillAcceptWithDetails: (detail) =>
+                            detail.data.id != t.id &&
+                            detail.data.status == t.status &&
+                            detail.data.status.isEditableByPolicy,
+                        onAcceptWithDetails: (detail) {
+                          if (_sortBy != 'manual') {
+                            setState(() => _sortBy = 'manual');
+                          }
+                          ref
+                              .read(taskBoardViewModelProvider(w).notifier)
+                              .moveTask(
+                                task: detail.data,
+                                topicId: detail.data.topicId,
+                                standalone: detail.data.topicId == null,
+                                beforeId: t.id,
+                              );
+                        },
+                        builder: (_, cardCandidates, _) {
+                          final hovering = cardCandidates.isNotEmpty;
+                          return Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              AnimatedContainer(
+                                duration: const Duration(milliseconds: 140),
+                                curve: Curves.easeOutCubic,
+                                height: hovering ? 4 : 0,
+                                margin: EdgeInsets.only(
+                                  bottom: hovering ? 8 : 0,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: AppColors.tealPrimary,
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                              ),
+                              Draggable<PlannerTask>(
+                                data: t,
+                                feedback: Transform.rotate(
+                                  angle: -0.015,
+                                  child: Material(
+                                    elevation: 14,
+                                    shadowColor: const Color(0x330F172A),
+                                    borderRadius: BorderRadius.circular(10),
+                                    color: Colors.transparent,
+                                    child: SizedBox(
+                                      width: cardWidth,
+                                      child: card(t),
+                                    ),
+                                  ),
+                                ),
+                                childWhenDragging: Opacity(
+                                  opacity: 0.28,
+                                  child: card(t),
+                                ),
+                                child: card(t),
+                              ),
+                            ],
+                          );
+                        },
+                      );
                     },
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                  child: Text('${items.length}', style: AppTypography.labelS),
-                ),
-                const Spacer(),
-                IconButton(
-                  tooltip: AppStrings.tasksLocTheoTrangThai,
-                  onPressed: () => setState(
-                    () => status = status == s.apiValue ? null : s.apiValue,
-                  ),
-                  icon: const PlannerSvgIcon(
-                    PlannerAssets.iconMoreHorizontal,
-                    size: 18,
                   ),
                 ),
               ],
-            ),
-          ),
-          Expanded(
-            child: ListView.builder(
-              itemCount: items.length + 1,
-              itemBuilder: (context, i) {
-                if (i == items.length) {
-                  return TextButton(
-                    onPressed: create,
-                    child: const Text(AppStrings.tasksThemTask),
-                  );
-                }
-                final t = items[i];
-                return DragTarget<PlannerTask>(
-                  onWillAcceptWithDetails: (detail) =>
-                      detail.data.id != t.id &&
-                      detail.data.status == t.status &&
-                      detail.data.status.isEditableByPolicy,
-                  onAcceptWithDetails: (detail) => ref
-                      .read(taskBoardViewModelProvider(w).notifier)
-                      .moveTask(
-                        task: detail.data,
-                        topicId: t.topicId,
-                        standalone: t.topicId == null,
-                        beforeId: t.id,
-                      ),
-                  builder: (_, candidates, _) => Draggable<PlannerTask>(
-                    data: t,
-                    feedback: Material(
-                      child: SizedBox(width: 270, child: card(t)),
-                    ),
-                    childWhenDragging: Opacity(opacity: 0.4, child: card(t)),
-                    child: card(t),
-                  ),
-                );
-              },
-            ),
-          ),
-        ],
-      ),
-    ),
+            );
+          },
+        ),
+      );
+    },
   );
   Widget card(PlannerTask t) => Container(
-    constraints: const BoxConstraints(minHeight: 178),
-    margin: const EdgeInsets.only(bottom: 10),
+    margin: const EdgeInsets.only(bottom: 8),
     decoration: _border(color(t)),
     child: InkWell(
       onTap: () => open(t),
+      borderRadius: BorderRadius.circular(10),
       child: Padding(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(10),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          spacing: 12,
+          mainAxisSize: MainAxisSize.min,
+          spacing: 6,
           children: [
             Row(
               children: [
@@ -884,12 +1236,43 @@ class _Board extends ConsumerState<WorkspaceBoard> {
                           size: 16,
                         ),
                         const SizedBox(width: 8),
+                        if (group != '__none') ...[
+                          Container(
+                            width: 10,
+                            height: 10,
+                            decoration: BoxDecoration(
+                              color:
+                                  (topicColors[topicColorKeys[group]] ??
+                                          topicColors['teal']!)
+                                      .$3,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                        ],
                         Expanded(
                           child: Text(
                             topics[group] ?? AppStrings.tasksChuaCoTopic,
                             style: AppTypography.labelM,
                           ),
                         ),
+                        if (group != '__none')
+                          IconButton(
+                            tooltip: AppStrings.tasksDoiTenTopic,
+                            visualDensity: VisualDensity.compact,
+                            onPressed: () {
+                              final item =
+                                  (ref.read(workspaceTopicsProvider(w)).value ??
+                                          const <Topic>[])
+                                      .where((t) => t.id == group)
+                                      .firstOrNull;
+                              if (item != null) topicForm(item);
+                            },
+                            icon: const PlannerSvgIcon(
+                              PlannerAssets.iconEdit3,
+                              size: 15,
+                            ),
+                          ),
                         Text(
                           AppStrings.tasksTask(
                             tasks.where((t) => t.topicId == group).length,
@@ -930,13 +1313,18 @@ class _Board extends ConsumerState<WorkspaceBoard> {
     );
   }
 
-  Widget queue(List<PlannerTask> tasks, bool owner, String uid) =>
-      TaskReviewQueue(
-        workspace: w,
-        tasks: tasks,
-        owner: owner,
-        user: uid,
-        names: names,
-        tint: color,
-      );
+  Widget queue(List<PlannerTask> tasks, bool owner, String uid) {
+    final activeSpace = ref.watch(activeWorkspaceProvider(w)).value;
+    final canReview =
+        owner || (activeSpace?.reviewerIds.contains(uid) ?? false);
+    return TaskReviewQueue(
+      workspace: w,
+      tasks: tasks,
+      owner: canReview,
+      canManageReviewers: owner,
+      user: uid,
+      names: names,
+      tint: color,
+    );
+  }
 }

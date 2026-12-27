@@ -108,6 +108,7 @@ export interface WorkspaceDb {
   timezone?: string;
   weekStartsOn?: number;
   labels?: string[];
+  reviewerIds?: Types.ObjectId[];
   _id: Types.ObjectId;
   name: string;
   taskPrefix: string;
@@ -146,6 +147,7 @@ export const WorkspaceSchema = new Schema<WorkspaceDb>(
     timezone: { type: String, default: 'Asia/Ho_Chi_Minh' },
     weekStartsOn: { type: Number, enum: [0, 1], default: 1 },
     labels: { type: [String], default: [] },
+    reviewerIds: { type: [Schema.Types.ObjectId], default: [] },
     joinCode: { type: String, required: false },
     joinCodeExpiresAt: { type: Date, required: false },
     nextTaskNumber: { type: Number, required: true, min: 1, default: 1 },

@@ -25,16 +25,80 @@ import '../../../../shared/presentation/widgets/planner_svg_icon.dart';
 import '../../domain/repositories/task_repository.dart';
 import '../view_models/task_board_view_model.dart';
 import '../widgets/assignee_picker.dart';
+import '../widgets/disnote_editor_panel.dart';
+
+Future<PlannerTask?> showCreateTaskDialog(
+  BuildContext context, {
+  required String workspaceId,
+  String? initialTopicId,
+}) {
+  return showGeneralDialog<PlannerTask?>(
+    context: context,
+    barrierDismissible: true,
+    barrierLabel: AppStrings.commonClose,
+    barrierColor: AppColors.slateCharcoal.withValues(alpha: 0.45),
+    transitionDuration: const Duration(milliseconds: 220),
+    pageBuilder: (dialogContext, _, _) {
+      final phone = MediaQuery.sizeOf(dialogContext).width < 640;
+      return SafeArea(
+        child: AnimatedPadding(
+          duration: const Duration(milliseconds: 160),
+          padding: EdgeInsets.fromLTRB(
+            phone ? 10 : 24,
+            phone ? 10 : 24,
+            phone ? 10 : 24,
+            (phone ? 10 : 24) + MediaQuery.viewInsetsOf(dialogContext).bottom,
+          ),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: 1120,
+                maxHeight: MediaQuery.sizeOf(dialogContext).height * 0.9,
+              ),
+              child: Material(
+                color: AppColors.surface,
+                elevation: 16,
+                borderRadius: BorderRadius.circular(18),
+                clipBehavior: Clip.antiAlias,
+                child: CreateTaskView(
+                  workspaceId: workspaceId,
+                  initialTopicId: initialTopicId,
+                  isDialog: true,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    },
+    transitionBuilder: (_, animation, _, child) {
+      final curved = CurvedAnimation(
+        parent: animation,
+        curve: Curves.easeOutCubic,
+        reverseCurve: Curves.easeInCubic,
+      );
+      return FadeTransition(
+        opacity: curved,
+        child: ScaleTransition(
+          scale: Tween<double>(begin: 0.96, end: 1.0).animate(curved),
+          child: child,
+        ),
+      );
+    },
+  );
+}
 
 class CreateTaskView extends ConsumerStatefulWidget {
   const CreateTaskView({
     super.key,
     required this.workspaceId,
     this.initialTopicId,
+    this.isDialog = false,
   });
 
   final String workspaceId;
   final String? initialTopicId;
+  final bool isDialog;
 
   @override
   ConsumerState<CreateTaskView> createState() => _CreateTaskViewState();
@@ -42,7 +106,7 @@ class CreateTaskView extends ConsumerStatefulWidget {
 
 class _CreateTaskViewState extends ConsumerState<CreateTaskView> {
   final _titleCtrl = TextEditingController();
-  final _descCtrl = TextEditingController();
+  final _editorCtrl = DisNoteEditorController();
   String? _selectedTopicId;
   final Set<String> _selectedAssigneeIds = {};
   final Set<String> _mentionedUserIds = {};
@@ -63,7 +127,7 @@ class _CreateTaskViewState extends ConsumerState<CreateTaskView> {
   @override
   void dispose() {
     _titleCtrl.dispose();
-    _descCtrl.dispose();
+    _editorCtrl.dispose();
     super.dispose();
   }
 
@@ -136,8 +200,7 @@ class _CreateTaskViewState extends ConsumerState<CreateTaskView> {
         )
         .toList(growable: false);
 
-    final doc = DisNoteDocumentValue.fromPlainText(
-      _descCtrl.text,
+    final doc = _editorCtrl.buildDocument(
       mentions: mentions,
       timestampUtc: serverNow,
     );
@@ -172,7 +235,51 @@ class _CreateTaskViewState extends ConsumerState<CreateTaskView> {
     if (!mounted) return;
     switch (result) {
       case Success(:final value):
-        context.go(AppRoutes.taskDetail(widget.workspaceId, value.id));
+        var finalTask = value;
+        final staged = _editorCtrl.stagedImages;
+        if (staged.isNotEmpty) {
+          final boardVm = ref.read(
+            taskBoardViewModelProvider(widget.workspaceId).notifier,
+          );
+          final uploadedMap = <String, String>{};
+          for (final item in staged) {
+            final upResult = await boardVm.uploadTaskAsset(
+              taskId: value.id,
+              fileName: item.file.fileName,
+              mimeType: item.file.mimeType,
+              bytes: item.file.bytes,
+            );
+            if (upResult case Success(:final value)) {
+              uploadedMap[item.blockId] = value;
+            }
+          }
+          if (uploadedMap.isNotEmpty) {
+            final updatedDoc = _editorCtrl.buildDocument(
+              mentions: mentions,
+              uploadedAssetIdsByBlockId: uploadedMap,
+              timestampUtc: serverNow,
+            );
+            final patchResult = await ref
+                .read(taskBoardViewModelProvider(widget.workspaceId).notifier)
+                .editTask(
+                  EditTaskCommand(
+                    workspaceId: widget.workspaceId,
+                    taskId: value.id,
+                    expectedVersion: value.version,
+                    description: updatedDoc,
+                  ),
+                );
+            if (patchResult case Success(:final value)) {
+              finalTask = value;
+            }
+          }
+        }
+        if (!mounted) return;
+        if (widget.isDialog) {
+          Navigator.of(context).pop(finalTask);
+        } else {
+          context.go(AppRoutes.taskDetail(widget.workspaceId, finalTask.id));
+        }
       case Failed(:final failure):
         setState(() {
           _submitting = false;
@@ -191,7 +298,14 @@ class _CreateTaskViewState extends ConsumerState<CreateTaskView> {
     final labels =
         ref.watch(activeWorkspaceProvider(widget.workspaceId)).value?.labels ??
         [];
-    void close() => context.go(AppRoutes.workspaceTasks(widget.workspaceId));
+    void close() {
+      if (widget.isDialog) {
+        Navigator.of(context).pop();
+      } else {
+        context.go(AppRoutes.workspaceTasks(widget.workspaceId));
+      }
+    }
+
     Future<void> assignees() async {
       var selected = {..._selectedAssigneeIds};
       final ok = await showDialog<bool>(
@@ -200,8 +314,8 @@ class _CreateTaskViewState extends ConsumerState<CreateTaskView> {
           builder: (_, setDialog) => AlertDialog(
             title: const Text(AppStrings.tasksNguoiThucHien),
             content: SingleChildScrollView(
-              child: SizedBox(
-                width: 440,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 440),
                 child: AssigneePicker(
                   members: members,
                   selectedIds: selected,
@@ -249,307 +363,431 @@ class _CreateTaskViewState extends ConsumerState<CreateTaskView> {
                   ],
                 ),
         );
+    const createTopicSentinel = '__create_topic__';
+    Future<void> createTopicInline() async {
+      final space = await ref.read(
+        activeWorkspaceProvider(widget.workspaceId).future,
+      );
+      if (!context.mounted) return;
+      final created = await showTopicFormDialog(
+        context,
+        ref,
+        workspaceId: widget.workspaceId,
+        expectedWorkspaceVersion: space.version,
+      );
+      if (created != null && mounted) {
+        setState(() => _selectedTopicId = created.id);
+      }
+    }
+
     final phone = MediaQuery.sizeOf(context).width < 600;
+    final header = Padding(
+      padding: EdgeInsets.fromLTRB(
+        phone ? 16 : 24,
+        phone ? 16 : 20,
+        phone ? 12 : 20,
+        14,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(AppStrings.appTaoTaskMoi, style: AppTypography.h2),
+              ),
+              IconButton(
+                tooltip: AppStrings.commonClose,
+                onPressed: close,
+                icon: const PlannerSvgIcon(PlannerAssets.iconX, size: 18),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            AppStrings.tasksThongTinRoRangGiupCaNhom,
+            style: AppTypography.bodyS,
+          ),
+        ],
+      ),
+    );
+    final leftFields = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (!widget.isDialog && !phone) ...[
+          Row(
+            children: [
+              Expanded(
+                child: Text(AppStrings.appTaoTaskMoi, style: AppTypography.h2),
+              ),
+              IconButton(
+                tooltip: AppStrings.commonClose,
+                onPressed: close,
+                icon: const PlannerSvgIcon(PlannerAssets.iconX, size: 18),
+              ),
+            ],
+          ),
+          const SizedBox(height: 24),
+          Text(
+            AppStrings.tasksThongTinRoRangGiupCaNhom,
+            style: AppTypography.bodyS,
+          ),
+          const SizedBox(height: 24),
+        ],
+        field(
+          AppStrings.tasksTieuDe,
+          TextField(
+            controller: _titleCtrl,
+            maxLength: 200,
+            decoration: const InputDecoration(
+              hintText: AppStrings.tasksNhapTieuDeCongViec,
+              counterText: '',
+            ),
+          ),
+        ),
+        pair(
+          field(
+            AppStrings.fieldTopic,
+            DropdownButtonFormField<String?>(
+              initialValue: _selectedTopicId,
+              isExpanded: true,
+              dropdownColor: AppColors.surface,
+              borderRadius: BorderRadius.circular(12),
+              elevation: 4,
+              menuMaxHeight: 280,
+              icon: const PlannerSvgIcon(
+                PlannerAssets.iconChevronDown,
+                size: 16,
+              ),
+              items: [
+                const DropdownMenuItem<String?>(
+                  value: null,
+                  child: Text(AppStrings.tasksChuaCoTopic),
+                ),
+                for (final topic in topics)
+                  DropdownMenuItem(
+                    value: topic.id,
+                    child: Text(topic.title, overflow: TextOverflow.ellipsis),
+                  ),
+                DropdownMenuItem<String?>(
+                  value: createTopicSentinel,
+                  child: Row(
+                    children: [
+                      const PlannerSvgIcon(
+                        PlannerAssets.iconPlus,
+                        size: 15,
+                        color: AppColors.tealDeep,
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        AppStrings.tasksTopicMoi,
+                        style: AppTypography.labelM.copyWith(
+                          color: AppColors.tealDeep,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+              onChanged: (v) {
+                if (v == createTopicSentinel) {
+                  setState(() => _selectedTopicId = _selectedTopicId);
+                  createTopicInline();
+                  return;
+                }
+                setState(() => _selectedTopicId = v);
+              },
+            ),
+          ),
+          field(
+            AppStrings.tasksNguoiThucHien,
+            OutlinedButton(
+              onPressed: assignees,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    _selectedAssigneeIds.isEmpty
+                        ? AppStrings.tasksChonThanhVien
+                        : members
+                              .where((m) => _selectedAssigneeIds.contains(m.id))
+                              .map((m) => m.displayName)
+                              .join(', '),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          stackOnPhone: true,
+        ),
+        pair(
+          field(
+            AppStrings.fieldStatus,
+            DropdownButtonFormField<bool>(
+              initialValue: _started,
+              isExpanded: true,
+              dropdownColor: AppColors.surface,
+              borderRadius: BorderRadius.circular(12),
+              elevation: 4,
+              menuMaxHeight: 240,
+              icon: const PlannerSvgIcon(
+                PlannerAssets.iconChevronDown,
+                size: 16,
+              ),
+              items: const [
+                DropdownMenuItem(
+                  value: false,
+                  child: Text(AppStrings.statusTodo),
+                ),
+                DropdownMenuItem(
+                  value: true,
+                  child: Text(AppStrings.statusInProgress),
+                ),
+              ],
+              onChanged: (v) => setState(() => _started = v!),
+            ),
+          ),
+          field(
+            AppStrings.tasksUuTien,
+            DropdownButtonFormField<String>(
+              initialValue: _priority,
+              isExpanded: true,
+              dropdownColor: AppColors.surface,
+              borderRadius: BorderRadius.circular(12),
+              elevation: 4,
+              menuMaxHeight: 240,
+              icon: const PlannerSvgIcon(
+                PlannerAssets.iconChevronDown,
+                size: 16,
+              ),
+              items: [
+                for (final value in priorities.entries)
+                  DropdownMenuItem(value: value.key, child: Text(value.value)),
+              ],
+              onChanged: (v) => setState(() => _priority = v!),
+            ),
+          ),
+        ),
+        pair(
+          field(
+            AppStrings.tasksNgayBatDau,
+            OutlinedButton(
+              onPressed: () async {
+                final date = await showDatePicker(
+                  context: context,
+                  initialDate: _startAt.toUtc().add(const Duration(hours: 7)),
+                  firstDate: DateTime(2000),
+                  lastDate: DateTime.now().add(const Duration(days: 1095)),
+                );
+                if (date != null && mounted) {
+                  setState(
+                    () => _startAt = DateTime.utc(
+                      date.year,
+                      date.month,
+                      date.day,
+                    ).subtract(const Duration(hours: 7)),
+                  );
+                }
+              },
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(DateTimeFormatter.dayMonthYear(_startAt)),
+                ),
+              ),
+            ),
+          ),
+          field(
+            AppStrings.fieldDeadline,
+            OutlinedButton(
+              onPressed: _pickDeadline,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(DateTimeFormatter.dayMonthYear(_dueAt)),
+                ),
+              ),
+            ),
+          ),
+        ),
+        field(
+          AppStrings.fieldLabel,
+          TextFormField(
+            initialValue: _labels,
+            onChanged: (v) => _labels = v,
+            decoration: const InputDecoration(
+              hintText: AppStrings.tasksChonHoacTaoLabelPhanCachBang,
+            ),
+          ),
+        ),
+        if (labels.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 20),
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final label in labels)
+                  ActionChip(
+                    label: Text(label),
+                    onPressed: () => setState(
+                      () => _labels = {
+                        ..._labels
+                            .split(',')
+                            .map((v) => v.trim())
+                            .where((v) => v.isNotEmpty),
+                        label,
+                      }.join(', '),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ExpansionTile(
+          title: const Text(AppStrings.tasksNhacDenThanhVien),
+          children: [
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final member in members)
+                  FilterChip(
+                    label: Text(AppStrings.tasksFormatted(member.displayName)),
+                    selected: _mentionedUserIds.contains(member.id),
+                    onSelected: (value) => setState(() {
+                      if (value) {
+                        _mentionedUserIds.add(member.id);
+                      } else {
+                        _mentionedUserIds.remove(member.id);
+                      }
+                    }),
+                  ),
+              ],
+            ),
+          ],
+        ),
+        if (_failure != null)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 16),
+            child: Text(
+              _failure!.message,
+              style: const TextStyle(color: AppColors.danger),
+            ),
+          ),
+      ],
+    );
+    final wide = MediaQuery.sizeOf(context).width >= 860;
+    final editorPanel = DisNoteEditorPanel(controller: _editorCtrl);
+    final body = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (wide)
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(width: 440, child: leftFields),
+              const SizedBox(width: 24),
+              Expanded(child: editorPanel),
+            ],
+          )
+        else ...[
+          leftFields,
+          const SizedBox(height: 16),
+          editorPanel,
+        ],
+        const SizedBox(height: 20),
+        if (!phone && !widget.isDialog)
+          Wrap(
+            alignment: WrapAlignment.end,
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              AppButton(
+                label: AppStrings.commonCancel,
+                variant: AppButtonVariant.outline,
+                onPressed: close,
+              ),
+              AppButton(
+                label: AppStrings.tasksTaoTask,
+                isLoading: _submitting,
+                onPressed: () => _submit(members),
+              ),
+            ],
+          ),
+      ],
+    );
+    if (widget.isDialog) {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          header,
+          const Divider(height: 1, color: AppColors.warmDivider),
+          Flexible(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.fromLTRB(
+                phone ? 16 : 24,
+                16,
+                phone ? 16 : 24,
+                16,
+              ),
+              child: body,
+            ),
+          ),
+          Container(
+            padding: EdgeInsets.fromLTRB(
+              phone ? 16 : 24,
+              12,
+              phone ? 16 : 24,
+              phone ? 14 : 16,
+            ),
+            decoration: const BoxDecoration(
+              color: AppColors.surface,
+              border: Border(top: BorderSide(color: AppColors.warmDivider)),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                AppButton(
+                  label: AppStrings.commonCancel,
+                  variant: AppButtonVariant.outline,
+                  onPressed: close,
+                ),
+                const SizedBox(width: 10),
+                if (phone)
+                  Expanded(
+                    child: AppButton(
+                      label: AppStrings.tasksTaoTask,
+                      expand: true,
+                      isLoading: _submitting,
+                      onPressed: () => _submit(members),
+                    ),
+                  )
+                else
+                  AppButton(
+                    label: AppStrings.tasksTaoTask,
+                    isLoading: _submitting,
+                    onPressed: () => _submit(members),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      );
+    }
     return Column(
       children: [
         Expanded(
           child: ListView(
-            padding: EdgeInsets.all(
-              MediaQuery.sizeOf(context).width < 600 ? 16 : 24,
-            ),
+            padding: EdgeInsets.all(phone ? 16 : 24),
             children: [
               Align(
                 alignment: Alignment.topLeft,
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 880),
-                  child: PlannerPanel(
-                    flatOnMobile: true,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        if (!phone) ...[
-                          Row(
-                            children: [
-                              Expanded(
-                                child: Text(
-                                  AppStrings.appTaoTaskMoi,
-                                  style: AppTypography.h2,
-                                ),
-                              ),
-                              IconButton(
-                                tooltip: AppStrings.commonClose,
-                                onPressed: close,
-                                icon: const PlannerSvgIcon(
-                                  PlannerAssets.iconX,
-                                  size: 18,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 24),
-                          Text(
-                            AppStrings.tasksThongTinRoRangGiupCaNhom,
-                            style: AppTypography.bodyS,
-                          ),
-                          const SizedBox(height: 24),
-                        ],
-                        field(
-                          AppStrings.tasksTieuDe,
-                          TextField(
-                            controller: _titleCtrl,
-                            maxLength: 200,
-                            decoration: const InputDecoration(
-                              hintText: AppStrings.tasksNhapTieuDeCongViec,
-                              counterText: '',
-                            ),
-                          ),
-                        ),
-                        pair(
-                          field(
-                            AppStrings.fieldTopic,
-                            DropdownButtonFormField<String?>(
-                              initialValue: _selectedTopicId,
-                              isExpanded: true,
-                              items: [
-                                const DropdownMenuItem<String?>(
-                                  value: null,
-                                  child: Text(AppStrings.tasksChuaCoTopic),
-                                ),
-                                for (final topic in topics)
-                                  DropdownMenuItem(
-                                    value: topic.id,
-                                    child: Text(
-                                      topic.title,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-                              ],
-                              onChanged: (v) =>
-                                  setState(() => _selectedTopicId = v),
-                            ),
-                          ),
-                          field(
-                            AppStrings.tasksNguoiThucHien,
-                            OutlinedButton(
-                              onPressed: assignees,
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 12,
-                                ),
-                                child: Align(
-                                  alignment: Alignment.centerLeft,
-                                  child: Text(
-                                    _selectedAssigneeIds.isEmpty
-                                        ? AppStrings.tasksChonThanhVien
-                                        : members
-                                              .where(
-                                                (m) => _selectedAssigneeIds
-                                                    .contains(m.id),
-                                              )
-                                              .map((m) => m.displayName)
-                                              .join(', '),
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                          stackOnPhone: true,
-                        ),
-                        pair(
-                          field(
-                            AppStrings.fieldStatus,
-                            DropdownButtonFormField<bool>(
-                              initialValue: _started,
-                              isExpanded: true,
-                              items: const [
-                                DropdownMenuItem(
-                                  value: false,
-                                  child: Text(AppStrings.statusTodo),
-                                ),
-                                DropdownMenuItem(
-                                  value: true,
-                                  child: Text(AppStrings.statusInProgress),
-                                ),
-                              ],
-                              onChanged: (v) => setState(() => _started = v!),
-                            ),
-                          ),
-                          field(
-                            AppStrings.tasksUuTien,
-                            DropdownButtonFormField<String>(
-                              initialValue: _priority,
-                              isExpanded: true,
-                              items: [
-                                for (final value in priorities.entries)
-                                  DropdownMenuItem(
-                                    value: value.key,
-                                    child: Text(value.value),
-                                  ),
-                              ],
-                              onChanged: (v) => setState(() => _priority = v!),
-                            ),
-                          ),
-                        ),
-                        pair(
-                          field(
-                            AppStrings.tasksNgayBatDau,
-                            OutlinedButton(
-                              onPressed: () async {
-                                final date = await showDatePicker(
-                                  context: context,
-                                  initialDate: _startAt.toUtc().add(
-                                    const Duration(hours: 7),
-                                  ),
-                                  firstDate: DateTime(2000),
-                                  lastDate: DateTime.now().add(
-                                    const Duration(days: 1095),
-                                  ),
-                                );
-                                if (date != null && mounted) {
-                                  setState(
-                                    () => _startAt = DateTime.utc(
-                                      date.year,
-                                      date.month,
-                                      date.day,
-                                    ).subtract(const Duration(hours: 7)),
-                                  );
-                                }
-                              },
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 12,
-                                ),
-                                child: Align(
-                                  alignment: Alignment.centerLeft,
-                                  child: Text(
-                                    DateTimeFormatter.dayMonthYear(_startAt),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                          field(
-                            AppStrings.fieldDeadline,
-                            OutlinedButton(
-                              onPressed: _pickDeadline,
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 12,
-                                ),
-                                child: Align(
-                                  alignment: Alignment.centerLeft,
-                                  child: Text(
-                                    DateTimeFormatter.dayMonthYear(_dueAt),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                        field(
-                          AppStrings.fieldLabel,
-                          TextFormField(
-                            initialValue: _labels,
-                            onChanged: (v) => _labels = v,
-                            decoration: const InputDecoration(
-                              hintText:
-                                  AppStrings.tasksChonHoacTaoLabelPhanCachBang,
-                            ),
-                          ),
-                        ),
-                        if (labels.isNotEmpty)
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 20),
-                            child: Wrap(
-                              spacing: 8,
-                              runSpacing: 8,
-                              children: [
-                                for (final label in labels)
-                                  ActionChip(
-                                    label: Text(label),
-                                    onPressed: () => setState(
-                                      () => _labels = {
-                                        ..._labels
-                                            .split(',')
-                                            .map((v) => v.trim())
-                                            .where((v) => v.isNotEmpty),
-                                        label,
-                                      }.join(', '),
-                                    ),
-                                  ),
-                              ],
-                            ),
-                          ),
-                        field(
-                          AppStrings.taskReviewsMoTa,
-                          TextField(
-                            controller: _descCtrl,
-                            minLines: 3,
-                            maxLines: 8,
-                            decoration: const InputDecoration(
-                              hintText: AppStrings.tasksNhapMucTieuYeuCauVaTieu,
-                            ),
-                          ),
-                        ),
-                        ExpansionTile(
-                          title: const Text(AppStrings.tasksNhacDenThanhVien),
-                          children: [
-                            Wrap(
-                              spacing: 8,
-                              children: [
-                                for (final member in members)
-                                  FilterChip(
-                                    label: Text(
-                                      AppStrings.tasksFormatted(
-                                        member.displayName,
-                                      ),
-                                    ),
-                                    selected: _mentionedUserIds.contains(
-                                      member.id,
-                                    ),
-                                    onSelected: (value) => setState(() {
-                                      if (value) {
-                                        _mentionedUserIds.add(member.id);
-                                      } else {
-                                        _mentionedUserIds.remove(member.id);
-                                      }
-                                    }),
-                                  ),
-                              ],
-                            ),
-                          ],
-                        ),
-                        if (_failure != null)
-                          Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 16),
-                            child: Text(
-                              _failure!.message,
-                              style: const TextStyle(color: AppColors.danger),
-                            ),
-                          ),
-                        const SizedBox(height: 20),
-                        if (!phone)
-                          Wrap(
-                            alignment: WrapAlignment.end,
-                            spacing: 8,
-                            runSpacing: 8,
-                            children: [
-                              AppButton(
-                                label: AppStrings.commonCancel,
-                                variant: AppButtonVariant.outline,
-                                onPressed: close,
-                              ),
-                              AppButton(
-                                label: AppStrings.tasksTaoTask,
-                                isLoading: _submitting,
-                                onPressed: () => _submit(members),
-                              ),
-                            ],
-                          ),
-                      ],
-                    ),
-                  ),
+                  child: PlannerPanel(flatOnMobile: true, child: body),
                 ),
               ),
             ],

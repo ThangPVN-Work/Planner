@@ -76,7 +76,11 @@ final class TopicRemoteDataSource {
   }) async {
     final raw = await _api.post<Object?>(
       ApiPaths.topics(workspaceId),
-      data: <String, Object?>{'title': title.trim()},
+      data: <String, Object?>{
+        'title': title.trim(),
+        'description': description,
+        'color': color,
+      },
     );
     if (raw is! Map) {
       throw const FormatException(AppStrings.topicsInvalidTopicResponse);

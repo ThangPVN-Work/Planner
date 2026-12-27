@@ -89,13 +89,15 @@ void main() {
 
       await tapTarget(find.text('Task mới'));
       expect(find.text('Tạo task mới'), findsOneWidget);
+      await tapTarget(find.byTooltip('Đóng'));
       await tapTarget(find.text('Board'));
       await tapTarget(find.text('PLN-2'));
       expect(find.textContaining('Lưu tiến độ'), findsOneWidget);
-      await tapTarget(find.text('Board'));
+      await tapTarget(find.byTooltip('Đóng'));
       await tapTarget(find.text('PLN-1'));
       await tapTarget(find.text('Mở lại trực tiếp'));
       await tapTarget(find.text('Quay lại'));
+      await tapTarget(find.byTooltip('Đóng'));
       await tapTarget(find.byTooltip('Thông báo'));
       expect(find.text('Đánh dấu đã đọc'), findsOneWidget);
       await tapTarget(find.text('Đánh dấu đã đọc'));

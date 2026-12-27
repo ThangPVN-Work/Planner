@@ -1,4 +1,5 @@
 abstract final class AppRoutes {
+  static const authGate = '/auth-gate';
   static const welcome = "/welcome";
   static const dashboard = "/dashboard";
   static const login = '/login';

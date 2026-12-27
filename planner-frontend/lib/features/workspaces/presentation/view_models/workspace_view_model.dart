@@ -323,6 +323,24 @@ final class WorkspaceViewModel extends Notifier<WorkspaceActionState> {
     }
   }
 
+  Future<Result<Workspace>> updateReviewers({
+    required Workspace workspace,
+    required List<String> reviewerIds,
+  }) async {
+    final result = await ref
+        .read(workspaceRepositoryProvider)
+        .updateWorkspace(
+          workspaceId: workspace.id,
+          name: workspace.name,
+          expectedVersion: workspace.version,
+          reviewerIds: reviewerIds,
+        );
+    if (result.isSuccess) {
+      ref.invalidate(activeWorkspaceProvider(workspace.id));
+    }
+    return result;
+  }
+
   Future<bool> leaveWorkspace(String workspaceId) async {
     if (state.isBusy) return false;
     state = const WorkspaceActionState(isBusy: true);

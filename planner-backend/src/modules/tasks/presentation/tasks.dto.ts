@@ -30,7 +30,20 @@ import {
 export class CreateTopicDto {
   @IsOptional() @IsString() @MaxLength(2000) description?: string;
   @IsOptional()
-  @IsIn(['butter', 'teal', 'green', 'coral', 'red', 'neutral'])
+  @IsIn([
+    'butter',
+    'teal',
+    'green',
+    'coral',
+    'red',
+    'neutral',
+    'blue',
+    'indigo',
+    'purple',
+    'pink',
+    'orange',
+    'mint',
+  ])
   color?: string;
   @IsString()
   @IsNotEmpty()

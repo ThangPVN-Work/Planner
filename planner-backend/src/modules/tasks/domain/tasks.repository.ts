@@ -102,6 +102,11 @@ export interface TasksRepository {
     workspaceId: string,
     tx?: TransactionContext,
   ): Promise<boolean>;
+  isReviewer(
+    userId: string,
+    workspaceId: string,
+    tx?: TransactionContext,
+  ): Promise<boolean>;
   areActiveMembers(
     userIds: string[],
     workspaceId: string,

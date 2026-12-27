@@ -39,6 +39,12 @@ export class UpdateWorkspaceDto {
   @IsString({ each: true })
   @MaxLength(48, { each: true })
   labels?: string[];
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(50)
+  @ArrayUnique()
+  @Matches(PATTERN.ID, { each: true })
+  reviewerIds?: string[];
   @IsString()
   @IsNotEmpty()
   @MaxLength(LIMITS.NAME)

@@ -6,7 +6,20 @@ import '../../../../app/di/session_provider.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_typography.dart';
 import '../../../../shared/presentation/widgets/app_button.dart';
+import '../../../../shared/presentation/widgets/app_loading.dart';
 import '../../../../shared/presentation/widgets/planner_svg_icon.dart';
+
+class AuthCheckingView extends StatelessWidget {
+  const AuthCheckingView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const Scaffold(
+      backgroundColor: AppColors.canvasWarm,
+      body: AppLoadingView(),
+    );
+  }
+}
 
 class SuspendedAccountView extends ConsumerWidget {
   const SuspendedAccountView({super.key});

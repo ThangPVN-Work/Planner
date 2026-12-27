@@ -23,6 +23,8 @@ COPY . .
 # declared assets still need these files; production uses defines below.
 RUN cp config/development.example.json config/development.json \
     && cp config/production.example.json config/production.json
+ARG APP_ENV=production
+ARG DEMO_MODE=false
 ARG PUBLIC_APP_URL
 ARG FIREBASE_API_KEY
 ARG FIREBASE_APP_ID
@@ -30,13 +32,20 @@ ARG FIREBASE_PROJECT_ID
 ARG FIREBASE_MESSAGING_SENDER_ID
 ARG FIREBASE_AUTH_DOMAIN
 ARG FIREBASE_STORAGE_BUCKET
-RUN test -n "$FIREBASE_API_KEY" && test -n "$FIREBASE_APP_ID" \
-    && test -n "$FIREBASE_PROJECT_ID" && test -n "$FIREBASE_MESSAGING_SENDER_ID" \
-    && case "$PUBLIC_APP_URL" in https://?*) ;; *) echo 'PUBLIC_APP_URL must use HTTPS' >&2; exit 1;; esac \
+RUN if [ "$APP_ENV" = "production" ]; then \
+      test "$DEMO_MODE" = "false" \
+      && case "$PUBLIC_APP_URL" in https://?*) ;; *) echo 'PUBLIC_APP_URL must use HTTPS' >&2; exit 1;; esac; \
+    else \
+      case "$PUBLIC_APP_URL" in http://?*|https://?*) ;; *) echo 'PUBLIC_APP_URL must use HTTP or HTTPS' >&2; exit 1;; esac; \
+    fi \
     && case "$PUBLIC_APP_URL" in */) echo 'PUBLIC_APP_URL must not end with /' >&2; exit 1;; esac \
+    && if [ "$DEMO_MODE" != "true" ]; then \
+      test -n "$FIREBASE_API_KEY" && test -n "$FIREBASE_APP_ID" \
+      && test -n "$FIREBASE_PROJECT_ID" && test -n "$FIREBASE_MESSAGING_SENDER_ID"; \
+    fi \
     && flutter build web --release --no-pub \
-      --dart-define=APP_ENV=production \
-      --dart-define=DEMO_MODE=false \
+      --dart-define="APP_ENV=${APP_ENV}" \
+      --dart-define="DEMO_MODE=${DEMO_MODE}" \
       --dart-define="API_BASE_URL=${PUBLIC_APP_URL}/api/v1" \
       --dart-define="FIREBASE_API_KEY=${FIREBASE_API_KEY}" \
       --dart-define="FIREBASE_APP_ID=${FIREBASE_APP_ID}" \

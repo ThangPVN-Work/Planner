@@ -13,17 +13,27 @@ import { INJECTION_TOKENS } from '../../common/constants/injection-tokens.consta
     {
       provide: INJECTION_TOKENS.GITHUB_APP,
       inject: [ConfigService],
-      useFactory: async (config: ConfigService): Promise<App> => {
-        const privateKeyPath = resolve(
-          config.getOrThrow<string>(ENV.GITHUB_PRIVATE_KEY_PATH),
-        );
+      useFactory: async (config: ConfigService): Promise<App | null> => {
+        const appId = config.get<number>(ENV.GITHUB_APP_ID);
+        const rawKeyPath = config
+          .get<string>(ENV.GITHUB_PRIVATE_KEY_PATH)
+          ?.trim();
+        const webhookSecret = config
+          .get<string>(ENV.GITHUB_WEBHOOK_SECRET)
+          ?.trim();
+
+        if (!appId || !rawKeyPath || !webhookSecret) {
+          return null;
+        }
+
+        const privateKeyPath = resolve(rawKeyPath);
         const privateKey = await readFile(privateKeyPath, 'utf8');
 
         return new App({
-          appId: config.getOrThrow<number>(ENV.GITHUB_APP_ID),
+          appId,
           privateKey,
           webhooks: {
-            secret: config.getOrThrow<string>(ENV.GITHUB_WEBHOOK_SECRET),
+            secret: webhookSecret,
           },
         });
       },

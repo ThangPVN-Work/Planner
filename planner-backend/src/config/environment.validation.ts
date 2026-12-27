@@ -4,6 +4,7 @@ import {
   IsEnum,
   IsInt,
   IsNotEmpty,
+  IsOptional,
   IsPositive,
   IsString,
   Matches,
@@ -43,6 +44,10 @@ function parseBoolean(value: unknown): unknown {
   }
 
   return value;
+}
+
+function emptyToUndefined(value: unknown): unknown {
+  return typeof value === 'string' && value.trim() === '' ? undefined : value;
 }
 
 export class EnvironmentVariables {
@@ -116,9 +121,29 @@ export class EnvironmentVariables {
   @IsNotEmpty()
   FIREBASE_PROJECT_ID!: string;
 
+  @Transform(({ value }) => emptyToUndefined(value))
+  @IsOptional()
   @IsString()
   @IsNotEmpty()
-  GOOGLE_APPLICATION_CREDENTIALS!: string;
+  FIREBASE_CLIENT_EMAIL?: string;
+
+  @Transform(({ value }) => emptyToUndefined(value))
+  @IsOptional()
+  @IsString()
+  @IsNotEmpty()
+  FIREBASE_PRIVATE_KEY?: string;
+
+  @Transform(({ value }) => emptyToUndefined(value))
+  @IsOptional()
+  @IsString()
+  @IsNotEmpty()
+  FIREBASE_SERVICE_ACCOUNT_JSON?: string;
+
+  @Transform(({ value }) => emptyToUndefined(value))
+  @IsOptional()
+  @IsString()
+  @IsNotEmpty()
+  GOOGLE_APPLICATION_CREDENTIALS?: string;
 
   @IsString()
   @IsNotEmpty()
@@ -142,18 +167,24 @@ export class EnvironmentVariables {
   @Max(3600)
   R2_PRESIGNED_URL_TTL_SECONDS = 900;
 
+  @Transform(({ value }) => emptyToUndefined(value))
+  @IsOptional()
   @Type(() => Number)
   @IsInt()
   @IsPositive()
-  GITHUB_APP_ID!: number;
+  GITHUB_APP_ID?: number;
 
+  @Transform(({ value }) => emptyToUndefined(value))
+  @IsOptional()
   @IsString()
   @IsNotEmpty()
-  GITHUB_PRIVATE_KEY_PATH!: string;
+  GITHUB_PRIVATE_KEY_PATH?: string;
 
+  @Transform(({ value }) => emptyToUndefined(value))
+  @IsOptional()
   @IsString()
   @MinLength(32)
-  GITHUB_WEBHOOK_SECRET!: string;
+  GITHUB_WEBHOOK_SECRET?: string;
 }
 
 function formatValidationErrors(errors: ValidationError[]): string {

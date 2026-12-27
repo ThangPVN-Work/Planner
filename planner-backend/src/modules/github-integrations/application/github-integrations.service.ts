@@ -33,8 +33,13 @@ export class GithubIntegrationsService {
     @InjectModel(MODEL_NAMES.WORKSPACE)
     private readonly workspaces: Model<WorkspaceDb>,
     @Inject(INJECTION_TOKENS.REDIS) private readonly redis: Redis,
-    @Inject(INJECTION_TOKENS.GITHUB_APP) private readonly app: App,
+    @Inject(INJECTION_TOKENS.GITHUB_APP) private readonly app: App | null,
   ) {}
+
+  private requireApp(): App {
+    ensure(this.app, ApiErrorCode.DEPENDENCY, 503);
+    return this.app;
+  }
 
   async installationLink(
     identity: AuthenticatedUserType,
@@ -49,7 +54,7 @@ export class GithubIntegrationsService {
       'EX',
       LIMITS.STATE_SECONDS,
     );
-    const appMetadata = await this.app.octokit.request('GET /app');
+    const appMetadata = await this.requireApp().octokit.request('GET /app');
     const slug = appMetadata.data?.slug;
     ensure(slug, ApiErrorCode.DEPENDENCY, 503);
     const expiresAt = new Date(
@@ -161,7 +166,7 @@ export class GithubIntegrationsService {
   }): Promise<void> {
     const dedupeKey = `planner:v1:github-delivery:${input.deliveryId}`;
     if (await this.redis.get(dedupeKey)) return;
-    await this.app.webhooks.verifyAndReceive({
+    await this.requireApp().webhooks.verifyAndReceive({
       id: input.deliveryId,
       name: input.eventName,
       signature: input.signature,
@@ -182,7 +187,7 @@ export class GithubIntegrationsService {
     const repository = required(
       workspace.repositories.find((item) => item.githubId === repositoryId),
     );
-    const octokit = await this.app.getInstallationOctokit(
+    const octokit = await this.requireApp().getInstallationOctokit(
       Number(repository.installationId),
     );
     const [owner, repo] = repository.fullName.split('/');
@@ -203,7 +208,7 @@ export class GithubIntegrationsService {
     installationId: string,
   ): Promise<ConnectedRepository[]> {
     ensure(/^\d+$/.test(installationId), ApiErrorCode.INSTALLATION, 400);
-    const octokit = await this.app.getInstallationOctokit(
+    const octokit = await this.requireApp().getInstallationOctokit(
       Number(installationId),
     );
     const response = await octokit.request('GET /installation/repositories', {

@@ -62,12 +62,7 @@ services:
       GITHUB_PRIVATE_KEY_PATH: /run/secrets/github-app.private-key.pem
       GITHUB_WEBHOOK_SECRET: ${GITHUB_WEBHOOK_SECRET:?Set a webhook secret of at least 32 characters}
     volumes:
-      - type: bind
-        source: ${PLANNER_SECRETS_DIR:?Set the absolute server directory containing the two credential files}
-        target: /run/secrets
-        read_only: true
-        bind:
-          create_host_path: false
+      - /data/planner/secrets:/run/secrets:ro
     depends_on:
       mongodb:
         condition: service_healthy

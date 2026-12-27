@@ -1,0 +1,132 @@
+name: CI/CD (Coolify)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      force_rebuild:
+        description: Force Coolify rebuild without Docker cache
+        type: boolean
+        default: false
+
+concurrency:
+  group: planner-ci-cd-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  backend-ci:
+    name: Backend CI (NestJS)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: planner-backend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22.19.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.19.0"
+          cache: npm
+          cache-dependency-path: planner-backend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      - name: Unit tests
+        run: npm test
+
+  frontend-ci:
+    name: Frontend CI (Flutter Web)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: planner-frontend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter 3.50.1
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.1"
+          channel: stable
+          cache: true
+
+      - name: Install packages
+        run: flutter pub get --enforce-lockfile
+
+      - name: Check string catalog
+        run: |
+          dart run tool/generate_strings.dart --check
+          dart run tool/check_strings.dart
+
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Run tests
+        run: flutter test
+
+  deploy-coolify:
+    name: Deploy to Coolify
+    needs: [backend-ci, frontend-ci]
+    if: >-
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+      && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Coolify deployment webhook
+        env:
+          COOLIFY_WEBHOOK_URL: ${{ secrets.COOLIFY_WEBHOOK_URL }}
+          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+          FORCE_REBUILD: ${{ inputs.force_rebuild == true && 'true' || 'false' }}
+        run: |
+          if [ -z "$COOLIFY_WEBHOOK_URL" ]; then
+            echo "::error::Missing repository secret COOLIFY_WEBHOOK_URL"
+            exit 1
+          fi
+          if [ -z "$COOLIFY_TOKEN" ]; then
+            echo "::error::Missing repository secret COOLIFY_TOKEN"
+            exit 1
+          fi
+
+          DEPLOY_URL="$COOLIFY_WEBHOOK_URL"
+          if [ "$FORCE_REBUILD" = "true" ]; then
+            if echo "$DEPLOY_URL" | grep -q "force="; then
+              DEPLOY_URL=$(echo "$DEPLOY_URL" | sed 's/force=false/force=true/g')
+            elif echo "$DEPLOY_URL" | grep -q "?"; then
+              DEPLOY_URL="${DEPLOY_URL}&force=true"
+            else
+              DEPLOY_URL="${DEPLOY_URL}?force=true"
+            fi
+          fi
+
+          HTTP_CODE=$(curl --silent --show-error --output /tmp/coolify_response.txt --write-out "%{http_code}" \
+            --request GET \
+            --header "Authorization: Bearer ${COOLIFY_TOKEN}" \
+            "$DEPLOY_URL")
+
+          echo "Coolify webhook responded with HTTP ${HTTP_CODE}"
+          cat /tmp/coolify_response.txt
+          echo ""
+
+          if [ "$HTTP_CODE" -lt 200 ] || [ "$HTTP_CODE" -ge 300 ]; then
+            echo "::error::Coolify deployment trigger failed (HTTP ${HTTP_CODE})"
+            exit 1
+          fi

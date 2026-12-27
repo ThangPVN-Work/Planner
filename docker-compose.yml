@@ -95,7 +95,7 @@ services:
     healthcheck:
       test:
         - CMD-SHELL
-        - mongosh --quiet -u "$$MONGO_INITDB_ROOT_USERNAME" -p "$$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin --eval "quit(db.adminCommand({ping: 1}).ok ? 0 : 1)"
+        - 'mongosh --quiet -u "$$MONGO_INITDB_ROOT_USERNAME" -p "$$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin --eval "quit(db.adminCommand({ping: 1}).ok ? 0 : 1)"'
       interval: 5s
       timeout: 5s
       retries: 30
@@ -110,14 +110,14 @@ services:
     command:
       - sh
       - -c
-      - exec redis-server --appendonly yes --requirepass "$$REDIS_PASSWORD"
+      - 'exec redis-server --appendonly yes --requirepass "$$REDIS_PASSWORD"'
     networks: [data]
     volumes:
       - redis-data:/data
     healthcheck:
       test:
         - CMD-SHELL
-        - REDISCLI_AUTH="$$REDIS_PASSWORD" redis-cli ping | grep -q PONG
+        - 'REDISCLI_AUTH="$$REDIS_PASSWORD" redis-cli ping | grep -q PONG'
       interval: 10s
       timeout: 5s
       retries: 5

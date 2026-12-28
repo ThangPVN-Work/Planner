@@ -22,6 +22,7 @@ import '../../../topics/domain/entities/topic.dart';
 import '../../../topics/presentation/view_models/topic_view_model.dart';
 import '../../../workspaces/presentation/view_models/workspace_view_model.dart';
 import '../../domain/entities/planner_task.dart';
+import '../../domain/task_label_parser.dart';
 import '../../domain/entities/task_status.dart';
 import '../states/task_board_state.dart';
 import '../view_models/task_board_view_model.dart';
@@ -1075,7 +1076,10 @@ class _Board extends ConsumerState<WorkspaceBoard> {
               overflow: TextOverflow.ellipsis,
             ),
             Text(
-              [topicName(t), ...t.labels].join(' · '),
+              [
+                topicName(t),
+                for (final label in t.labels) formatTaskHashtags([label]),
+              ].where((s) => s.isNotEmpty).join(' · '),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: AppTypography.labelS,
@@ -1299,7 +1303,7 @@ class _Board extends ConsumerState<WorkspaceBoard> {
                           statusName(t.status),
                           priorities[t.priority] ?? '',
                           names(t),
-                          t.labels.join(' · '),
+                          formatTaskHashtags(t.labels),
                           '${t.progress}%',
                           due(t),
                         ]),

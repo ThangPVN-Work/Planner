@@ -23,6 +23,7 @@ import '../../../../shared/presentation/formatters/date_time_formatter.dart';
 import '../../../../shared/presentation/widgets/app_button.dart';
 import '../../../../shared/presentation/widgets/planner_svg_icon.dart';
 import '../../domain/repositories/task_repository.dart';
+import '../../domain/task_label_parser.dart';
 import '../view_models/task_board_view_model.dart';
 import '../widgets/assignee_picker.dart';
 import '../widgets/disnote_editor_panel.dart';
@@ -106,13 +107,14 @@ class CreateTaskView extends ConsumerStatefulWidget {
 
 class _CreateTaskViewState extends ConsumerState<CreateTaskView> {
   final _titleCtrl = TextEditingController();
+  final _labelsCtrl = TextEditingController();
   final _editorCtrl = DisNoteEditorController();
   String? _selectedTopicId;
   final Set<String> _selectedAssigneeIds = {};
   final Set<String> _mentionedUserIds = {};
   late DateTime _dueAt;
   DateTime _startAt = DateTime.now();
-  String _priority = 'low', _labels = '';
+  String _priority = 'low';
   bool _started = false;
   bool _submitting = false;
   Failure? _failure;
@@ -127,6 +129,7 @@ class _CreateTaskViewState extends ConsumerState<CreateTaskView> {
   @override
   void dispose() {
     _titleCtrl.dispose();
+    _labelsCtrl.dispose();
     _editorCtrl.dispose();
     super.dispose();
   }
@@ -210,6 +213,26 @@ class _CreateTaskViewState extends ConsumerState<CreateTaskView> {
       _failure = null;
     });
 
+    final parsedLabels = parseTaskLabels(_labelsCtrl.text);
+    if (parsedLabels.length > kMaxTaskLabels) {
+      setState(() {
+        _failure = Failure(
+          FailureCodes.validationFailed,
+          AppStrings.tasksLabelQuaGioiHan(kMaxTaskLabels),
+        );
+      });
+      return;
+    }
+    if (parsedLabels.any((l) => l.length > kMaxTaskLabelLength)) {
+      setState(() {
+        _failure = Failure(
+          FailureCodes.validationFailed,
+          AppStrings.tasksLabelQuaDai(kMaxTaskLabelLength),
+        );
+      });
+      return;
+    }
+
     final result = await ref
         .read(taskBoardViewModelProvider(widget.workspaceId).notifier)
         .createTask(
@@ -220,12 +243,7 @@ class _CreateTaskViewState extends ConsumerState<CreateTaskView> {
             dueAt: _dueAt.toUtc(),
             startAt: _startAt,
             priority: _priority,
-            labels: _labels
-                .split(',')
-                .map((e) => e.trim())
-                .where((e) => e.isNotEmpty)
-                .toSet()
-                .toList(),
+            labels: parsedLabels,
             initialProgress: _started ? 0 : null,
             assigneeIds: _selectedAssigneeIds.toList(growable: false),
             topicId: _selectedTopicId,
@@ -616,14 +634,42 @@ class _CreateTaskViewState extends ConsumerState<CreateTaskView> {
         ),
         field(
           AppStrings.fieldLabel,
-          TextFormField(
-            initialValue: _labels,
-            onChanged: (v) => _labels = v,
+          TextField(
+            controller: _labelsCtrl,
+            onChanged: (_) => setState(() {}),
             decoration: const InputDecoration(
               hintText: AppStrings.tasksChonHoacTaoLabelPhanCachBang,
             ),
           ),
         ),
+        if (parseTaskLabels(_labelsCtrl.text).isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final parsed in parseTaskLabels(_labelsCtrl.text))
+                  InputChip(
+                    label: Text(formatTaskHashtags([parsed])),
+                    visualDensity: VisualDensity.compact,
+                    onDeleted: () {
+                      final remaining = parseTaskLabels(_labelsCtrl.text)
+                        ..remove(parsed);
+                      final next = formatTaskHashtags(remaining);
+                      setState(() {
+                        _labelsCtrl.value = TextEditingValue(
+                          text: next,
+                          selection: TextSelection.collapsed(
+                            offset: next.length,
+                          ),
+                        );
+                      });
+                    },
+                  ),
+              ],
+            ),
+          ),
         if (labels.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(bottom: 20),
@@ -633,16 +679,21 @@ class _CreateTaskViewState extends ConsumerState<CreateTaskView> {
               children: [
                 for (final label in labels)
                   ActionChip(
-                    label: Text(label),
-                    onPressed: () => setState(
-                      () => _labels = {
-                        ..._labels
-                            .split(',')
-                            .map((v) => v.trim())
-                            .where((v) => v.isNotEmpty),
+                    label: Text(formatTaskHashtags([label])),
+                    onPressed: () {
+                      final next = formatTaskHashtags([
+                        ...parseTaskLabels(_labelsCtrl.text),
                         label,
-                      }.join(', '),
-                    ),
+                      ]);
+                      setState(() {
+                        _labelsCtrl.value = TextEditingValue(
+                          text: next,
+                          selection: TextSelection.collapsed(
+                            offset: next.length,
+                          ),
+                        );
+                      });
+                    },
                   ),
               ],
             ),

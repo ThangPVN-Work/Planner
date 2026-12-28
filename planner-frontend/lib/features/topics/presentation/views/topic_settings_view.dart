@@ -13,6 +13,7 @@ import '../../../../app/theme/app_typography.dart';
 import '../../../../shared/presentation/widgets/app_button.dart';
 import '../../../../shared/presentation/widgets/planner_page.dart';
 import '../../../tasks/domain/entities/planner_task.dart';
+import '../../../tasks/domain/task_label_parser.dart';
 import '../../../tasks/presentation/view_models/task_board_view_model.dart';
 import '../../../workspaces/domain/entities/workspace.dart';
 import '../../domain/entities/topic.dart';
@@ -114,8 +115,9 @@ class _TopicSettings extends ConsumerState<TopicSettingsView> {
       ),
     );
     text.dispose();
-    if (value != null && value.isNotEmpty && mounted) {
-      setState(() => labels = {...labels, value}.toList());
+    final normalized = value == null ? '' : normalizeSingleTaskLabel(value);
+    if (normalized.isNotEmpty && mounted) {
+      setState(() => labels = {...labels, normalized}.toList());
     }
   }
 

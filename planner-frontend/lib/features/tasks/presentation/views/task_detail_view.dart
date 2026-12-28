@@ -30,6 +30,7 @@ import '../../../../shared/presentation/widgets/app_error_view.dart';
 import '../../../../shared/presentation/widgets/app_loading.dart';
 import '../../../../shared/presentation/widgets/planner_svg_icon.dart';
 import '../../domain/entities/planner_task.dart';
+import '../../domain/task_label_parser.dart';
 import '../../domain/entities/task_status.dart';
 import '../view_models/task_detail_view_model.dart';
 import '../view_models/task_board_view_model.dart';
@@ -91,7 +92,7 @@ class _TaskDetailViewState extends ConsumerState<TaskDetailView> {
     _editTopic = task.topicId;
     _editStart = task.startAt;
     _editDue = task.dueAt;
-    _labelsCtrl.text = task.labels.join(', ');
+    _labelsCtrl.text = formatTaskHashtags(task.labels);
     _hasUnsavedDraft = false;
     _titleEditCtrl.text = task.title;
     _editorCtrl.loadFromDocument(task.description, notify: notifyEditor);
@@ -892,7 +893,7 @@ class _TaskDetailViewState extends ConsumerState<TaskDetailView> {
                       horizontal: 8,
                       vertical: 6,
                     ),
-                    hintText: AppStrings.commonUnavailable,
+                    hintText: AppStrings.tasksChonHoacTaoLabelPhanCachBang,
                     hintStyle: AppTypography.bodyS.copyWith(
                       color: AppColors.slatePlaceholder,
                     ),
@@ -906,7 +907,7 @@ class _TaskDetailViewState extends ConsumerState<TaskDetailView> {
                   child: Text(
                     task.labels.isEmpty
                         ? AppStrings.commonUnavailable
-                        : task.labels.join(' · '),
+                        : formatTaskHashtags(task.labels),
                     style: AppTypography.bodyS,
                   ),
                 ),
@@ -941,6 +942,23 @@ class _TaskDetailViewState extends ConsumerState<TaskDetailView> {
         }
       }
     }
+    final parsedLabels = parseTaskLabels(_labelsCtrl.text);
+    if (parsedLabels.length > kMaxTaskLabels) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppStrings.tasksLabelQuaGioiHan(kMaxTaskLabels)),
+        ),
+      );
+      return;
+    }
+    if (parsedLabels.any((l) => l.length > kMaxTaskLabelLength)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppStrings.tasksLabelQuaDai(kMaxTaskLabelLength)),
+        ),
+      );
+      return;
+    }
     final updatedDoc = _editorCtrl.buildDocument(
       existingId: task.description.id,
       mentions: task.description.mentions,
@@ -953,12 +971,7 @@ class _TaskDetailViewState extends ConsumerState<TaskDetailView> {
           : null,
       startAt: _editStart != task.startAt ? _editStart : null,
       priority: _priority,
-      labels: _labelsCtrl.text
-          .split(',')
-          .map((s) => s.trim())
-          .where((s) => s.isNotEmpty)
-          .toSet()
-          .toList(),
+      labels: parsedLabels,
       description: updatedDoc,
     );
     if (ok && _editTopic != task.topicId) {

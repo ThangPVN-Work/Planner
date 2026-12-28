@@ -14,6 +14,7 @@ import '../../../topics/presentation/view_models/topic_view_model.dart';
 import '../../../workspaces/domain/entities/workspace_member.dart';
 import '../../data/task_import_parser.dart';
 import '../../domain/entities/planner_task.dart';
+import '../../domain/task_label_parser.dart';
 import '../../domain/repositories/task_repository.dart';
 import 'task_board_view_model.dart';
 import 'task_tools_providers.dart';
@@ -72,12 +73,7 @@ class ImportRow {
   DateTime? start, due;
   int? progress;
   bool saved = false;
-  List<String> get labels => (values['labels'] ?? '')
-      .split(',')
-      .map((v) => v.trim())
-      .where((v) => v.isNotEmpty)
-      .toSet()
-      .toList();
+  List<String> get labels => parseTaskLabels(values['labels'] ?? '');
   void validate(
     List<WorkspaceMember> people,
     Set<String> ids,

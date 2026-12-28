@@ -1816,7 +1816,7 @@
   "@tasksNgayBatDau": {
     "description": "Display copy from lib/features/tasks/presentation/views/create_task_view.dart"
   },
-  "tasksChonHoacTaoLabelPhanCachBang": "Chọn hoặc tạo label, phân cách bằng dấu phẩy",
+  "tasksChonHoacTaoLabelPhanCachBang": "Ví dụ: #auth #dev (ngăn bằng dấu cách)",
   "@tasksChonHoacTaoLabelPhanCachBang": {
     "description": "Display copy from lib/features/tasks/presentation/views/create_task_view.dart"
   },
@@ -4062,9 +4062,59 @@
   "@editorMaCode": {
     "description": "Code block button"
   },
-  "editorGoiYNoiDung": "Viết nội dung, checklist hoặc chèn ảnh minh họa…",
+  "editorGoiYNoiDung": "Viết nội dung hoặc gõ / để chèn khối…",
   "@editorGoiYNoiDung": {
     "description": "Placeholder for block editor"
+  },
+  "editorSlashTitle": "Chèn khối",
+  "@editorSlashTitle": {
+    "description": "Slash command menu header"
+  },
+  "editorSlashH1": "Tiêu đề 1",
+  "@editorSlashH1": {
+    "description": "Slash command item for heading level 1"
+  },
+  "editorSlashH2": "Tiêu đề 2",
+  "@editorSlashH2": {
+    "description": "Slash command item for heading level 2"
+  },
+  "editorSlashH3": "Tiêu đề 3",
+  "@editorSlashH3": {
+    "description": "Slash command item for heading level 3"
+  },
+  "editorSlashNumbered": "Danh sách đánh số",
+  "@editorSlashNumbered": {
+    "description": "Slash command item for numbered list"
+  },
+  "editorSlashDivider": "Đường phân cách",
+  "@editorSlashDivider": {
+    "description": "Slash command item for horizontal divider"
+  },
+  "editorSlashEmpty": "Không tìm thấy khối phù hợp",
+  "@editorSlashEmpty": {
+    "description": "Slash command menu empty search state"
+  },
+  "editorXemTruoc": "Xem trước",
+  "@editorXemTruoc": {
+    "description": "Toggle button to preview markdown blocks in editor"
+  },
+  "editorSoanThao": "Soạn thảo",
+  "@editorSoanThao": {
+    "description": "Toggle button to return to editing mode in editor"
+  },
+  "tasksLabelQuaGioiHan": "Tối đa {p0} label cho mỗi công việc.",
+  "@tasksLabelQuaGioiHan": {
+    "description": "Validation message when task has too many labels",
+    "placeholders": {
+      "p0": {}
+    }
+  },
+  "tasksLabelQuaDai": "Mỗi label không được vượt quá {p0} ký tự.",
+  "@tasksLabelQuaDai": {
+    "description": "Validation message when a task label is too long",
+    "placeholders": {
+      "p0": {}
+    }
   },
   "topicsBlue": "Xanh dương",
   "@topicsBlue": {

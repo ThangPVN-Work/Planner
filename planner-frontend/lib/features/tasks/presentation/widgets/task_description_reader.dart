@@ -27,7 +27,14 @@ class TaskDescriptionReader extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final hasAnyText = document.toPlainText(includeMentions: true).isNotEmpty;
     final hasImages = document.images.isNotEmpty;
-    if (!hasAnyText && !hasImages) {
+    final hasStructuralBlocks = document.blocks.any((block) {
+      final type = block['type']?.toString();
+      return type == disnote.DisNoteBlockType.divider ||
+          type == disnote.DisNoteBlockType.codeBlock ||
+          type == disnote.DisNoteBlockType.math ||
+          type == disnote.DisNoteBlockType.checklistItem;
+    });
+    if (!hasAnyText && !hasImages && !hasStructuralBlocks) {
       return Text(
         AppStrings.tasksChuaCoMoTaChiTietCho,
         style: AppTypography.bodyS.copyWith(color: AppColors.slateSecondary),

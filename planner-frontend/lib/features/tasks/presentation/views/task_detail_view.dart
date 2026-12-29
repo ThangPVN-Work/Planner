@@ -947,6 +947,23 @@ class _TaskDetailViewState extends ConsumerState<TaskDetailView> {
   }
 
   Future<void> _saveEdits(PlannerTask task, TaskDetailViewModel vm) async {
+    final parsedLabels = parseTaskLabels(_labelsCtrl.text);
+    if (parsedLabels.length > kMaxTaskLabels) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppStrings.tasksLabelQuaGioiHan(kMaxTaskLabels)),
+        ),
+      );
+      return;
+    }
+    if (parsedLabels.any((l) => l.length > kMaxTaskLabelLength)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppStrings.tasksLabelQuaDai(kMaxTaskLabelLength)),
+        ),
+      );
+      return;
+    }
     final staged = _editorCtrl.stagedImages;
     final uploadedMap = <String, String>{};
     if (staged.isNotEmpty) {
@@ -971,23 +988,6 @@ class _TaskDetailViewState extends ConsumerState<TaskDetailView> {
             return;
         }
       }
-    }
-    final parsedLabels = parseTaskLabels(_labelsCtrl.text);
-    if (parsedLabels.length > kMaxTaskLabels) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppStrings.tasksLabelQuaGioiHan(kMaxTaskLabels)),
-        ),
-      );
-      return;
-    }
-    if (parsedLabels.any((l) => l.length > kMaxTaskLabelLength)) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppStrings.tasksLabelQuaDai(kMaxTaskLabelLength)),
-        ),
-      );
-      return;
     }
     final updatedDoc = _editorCtrl.buildDocument(
       existingId: task.description.id,

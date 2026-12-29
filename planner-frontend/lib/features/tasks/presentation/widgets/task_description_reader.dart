@@ -72,6 +72,28 @@ class TaskDescriptionReader extends ConsumerWidget {
         }
       },
       blockBuilders: <String, disnote.DisNoteBlockBuilder>{
+        disnote.DisNoteBlockType.heading: (context, block) {
+          final level =
+              (block.props['level'] is int ? block.props['level']! as int : 1)
+                  .clamp(1, 3);
+          final style = switch (level) {
+            1 => AppTypography.h2,
+            2 => AppTypography.h3,
+            _ => AppTypography.h4,
+          };
+          final text = block.content.map((node) {
+            if (node is disnote.DisNoteText) return node.text;
+            if (node is disnote.DisNoteMention) return '@${node.label}';
+            if (node is disnote.DisNoteLink) {
+              return node.content.map((c) => c.text).join();
+            }
+            return '';
+          }).join();
+          return Padding(
+            padding: EdgeInsets.only(top: level == 1 ? 8 : 6, bottom: 2),
+            child: SelectableText(text, style: style),
+          );
+        },
         if (imageBuilder != null)
           disnote.DisNoteBlockType.image: (context, block) {
             final assetId = block.props['assetId'] as String? ?? '';

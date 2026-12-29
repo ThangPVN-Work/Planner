@@ -156,9 +156,27 @@ disnote.DisNoteDocument toSdkDisNoteDocument(
         : rawId;
     if (raw['blocks'] is List) {
       var idx = 0;
+      var numberedRun = 0;
       raw['blocks'] = (raw['blocks'] as List)
           .whereType<Map>()
-          .map((b) => _normalizeBlock(Map<String, Object?>.from(b), ++idx))
+          .map((b) {
+            final normalized = _normalizeBlock(
+              Map<String, Object?>.from(b),
+              ++idx,
+            );
+            if (normalized['type'] ==
+                disnote.DisNoteBlockType.numberedListItem) {
+              numberedRun += 1;
+              final props = Map<String, Object?>.from(
+                normalized['props'] as Map? ?? const <String, Object?>{},
+              );
+              props['index'] = numberedRun;
+              normalized['props'] = props;
+            } else {
+              numberedRun = 0;
+            }
+            return normalized;
+          })
           .toList(growable: false);
     } else {
       raw['blocks'] = const <Map<String, Object?>>[];

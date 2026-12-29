@@ -19,13 +19,17 @@ void main() {
     );
   }
 
-  testWidgets('Typing / opens slash command menu and inserts selected block', (
+  testWidgets('Typing / opens slash command menu and creates live checklist', (
     tester,
   ) async {
     final controller = DisNoteEditorController();
     addTearDown(controller.dispose);
 
     await tester.pumpWidget(buildSubject(controller));
+    // No preview/edit toggle button should exist in always-live mode.
+    expect(find.text(AppStrings.editorXemTruoc), findsNothing);
+    expect(find.text(AppStrings.editorSoanThao), findsNothing);
+
     await tester.enterText(find.byType(TextField), '/');
     await tester.pumpAndSettle();
 
@@ -35,11 +39,21 @@ void main() {
     await tester.tap(find.text(AppStrings.editorChecklist));
     await tester.pumpAndSettle();
 
-    expect(controller.textController.text, '- [ ] ');
+    expect(find.byIcon(Icons.check_box_outline_blank), findsOneWidget);
     expect(find.text(AppStrings.editorSlashTitle), findsNothing);
+
+    // Clicking the checkbox toggles it live.
+    await tester.tap(find.byIcon(Icons.check_box_outline_blank));
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.check_box), findsOneWidget);
+    expect(controller.buildDocument().blocks.first['type'], 'checklistItem');
+    expect(
+      (controller.buildDocument().blocks.first['props'] as Map)['checked'],
+      isTrue,
+    );
   });
 
-  testWidgets('Slash query filters items and Enter inserts active item', (
+  testWidgets('Slash query filters items and Enter creates live code block', (
     tester,
   ) async {
     final controller = DisNoteEditorController();
@@ -48,7 +62,7 @@ void main() {
     await tester.pumpWidget(buildSubject(controller));
     await tester.tap(find.byType(TextField));
     await tester.pump();
-    await tester.enterText(find.byType(TextField), 'Intro /code');
+    await tester.enterText(find.byType(TextField), '/code');
     await tester.pumpAndSettle();
 
     expect(find.text(AppStrings.editorMaCode), findsOneWidget);
@@ -57,7 +71,7 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
 
-    expect(controller.textController.text, 'Intro ```\n\n```');
+    expect(controller.buildDocument().blocks.first['type'], 'codeBlock');
   });
 
   testWidgets('Escape dismisses slash menu and URL slash does not open it', (
@@ -81,55 +95,60 @@ void main() {
     expect(find.text(AppStrings.editorSlashTitle), findsNothing);
   });
 
-  testWidgets('Enter continues numbered and checklist items and clears empty', (
+  testWidgets('Typing markdown prefix converts block immediately in place', (
     tester,
   ) async {
     final controller = DisNoteEditorController();
     addTearDown(controller.dispose);
 
     await tester.pumpWidget(buildSubject(controller));
-    await tester.tap(find.byType(TextField));
-    await tester.enterText(find.byType(TextField), '- [ ] Task 1');
-    controller.textController.selection = const TextSelection.collapsed(
-      offset: 12,
-    );
-    await tester.pump();
-    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-    await tester.pump();
-    expect(controller.textController.text, '- [ ] Task 1\n- [ ] ');
-
-    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-    await tester.pump();
-    expect(controller.textController.text, '- [ ] Task 1\n');
-
-    await tester.enterText(find.byType(TextField), '1. First');
-    controller.textController.selection = const TextSelection.collapsed(
-      offset: 8,
-    );
-    await tester.pump();
-    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-    await tester.pump();
-    expect(controller.textController.text, '1. First\n2. ');
-  });
-
-  testWidgets('Preview toggle renders formatted blocks and toggles back', (
-    tester,
-  ) async {
-    final controller = DisNoteEditorController();
-    addTearDown(controller.dispose);
-
-    await tester.pumpWidget(buildSubject(controller));
-    await tester.enterText(find.byType(TextField), '# Heading Demo');
-    await tester.pump();
-
-    await tester.tap(find.text(AppStrings.editorXemTruoc));
+    await tester.enterText(find.byType(TextField), '## Goal');
     await tester.pumpAndSettle();
 
-    expect(find.text('Heading Demo'), findsOneWidget);
-    expect(find.text(AppStrings.editorSoanThao), findsOneWidget);
-
-    await tester.tap(find.text(AppStrings.editorSoanThao));
-    await tester.pumpAndSettle();
-    expect(find.byType(TextField), findsOneWidget);
+    final block = controller.buildDocument().blocks.first;
+    expect(block['type'], 'heading');
+    expect((block['props'] as Map)['level'], 2);
+    expect(find.text('Goal'), findsOneWidget);
   });
+
+  testWidgets(
+    'Pasting multi-line markdown converts to live blocks with 1, 2 numbering',
+    (tester) async {
+      final controller = DisNoteEditorController();
+      addTearDown(controller.dispose);
+
+      await tester.pumpWidget(buildSubject(controller));
+      await tester.enterText(
+        find.byType(TextField),
+        '## Mục tiêu\n'
+        '- [x] Done task\n'
+        '- [ ] Pending task\n'
+        '### Ghi chú\n'
+        '1. First item\n'
+        '2. Second item\n'
+        '> Important quote\n'
+        '```dart\n'
+        'final x = 1;\n'
+        '```\n'
+        '---',
+      );
+      await tester.pumpAndSettle();
+
+      // Numbered list MUST start at 1., 2. (not block index 5., 6.).
+      expect(find.text('1.'), findsOneWidget);
+      expect(find.text('2.'), findsOneWidget);
+      expect(find.byIcon(Icons.check_box), findsOneWidget);
+      expect(find.byIcon(Icons.check_box_outline_blank), findsOneWidget);
+      expect(find.text('dart'), findsOneWidget);
+      expect(find.byType(Divider), findsOneWidget);
+
+      final blocks = controller.buildDocument().blocks;
+      final numbered = blocks
+          .where((b) => b['type'] == 'numberedListItem')
+          .toList();
+      expect(numbered.length, 2);
+      expect((numbered[0]['props'] as Map)['index'], 1);
+      expect((numbered[1]['props'] as Map)['index'], 2);
+    },
+  );
 }

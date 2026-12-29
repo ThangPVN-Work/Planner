@@ -63,6 +63,7 @@ class _TaskDetailViewState extends ConsumerState<TaskDetailView> {
   bool _editingContent = false;
   String? _seededEditTaskId;
   bool _hasUnsavedDraft = false;
+  bool _isSeedingDraft = false;
   int? _draftProgress;
   bool _badPercent = false;
   final _evidenceKey = GlobalKey();
@@ -87,15 +88,20 @@ class _TaskDetailViewState extends ConsumerState<TaskDetailView> {
   }
 
   void _seedDraft(PlannerTask task, {required bool notifyEditor}) {
-    _editingContent = true;
-    _priority = priorities.containsKey(task.priority) ? task.priority : 'low';
-    _editTopic = task.topicId;
-    _editStart = task.startAt;
-    _editDue = task.dueAt;
-    _labelsCtrl.text = formatTaskHashtags(task.labels);
-    _hasUnsavedDraft = false;
-    _titleEditCtrl.text = task.title;
-    _editorCtrl.loadFromDocument(task.description, notify: notifyEditor);
+    _isSeedingDraft = true;
+    try {
+      _editingContent = true;
+      _priority = priorities.containsKey(task.priority) ? task.priority : 'low';
+      _editTopic = task.topicId;
+      _editStart = task.startAt;
+      _editDue = task.dueAt;
+      _labelsCtrl.text = formatTaskHashtags(task.labels);
+      _titleEditCtrl.text = task.title;
+      _editorCtrl.loadFromDocument(task.description, notify: notifyEditor);
+      _hasUnsavedDraft = false;
+    } finally {
+      _isSeedingDraft = false;
+    }
   }
 
   void _startEditing(PlannerTask task) {
@@ -254,152 +260,70 @@ class _TaskDetailViewState extends ConsumerState<TaskDetailView> {
       _submissionSeeded = true;
       _progressSummaryCtrl.text = state.updates.firstOrNull?.summary ?? "";
     }
-    return Material(
-      color: AppColors.surface,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(24, 12, 12, 8),
-            child: Row(
-              children: [
-                Expanded(child: Text(task.key, style: AppTypography.bodyS)),
-                IconButton(
-                  tooltip: AppStrings.tasksChiaSeLinkTask,
-                  icon: const PlannerSvgIcon(PlannerAssets.iconLink2, size: 18),
-                  onPressed: () {
-                    Clipboard.setData(
-                      ClipboardData(
-                        text: Uri.base
-                            .resolve(
-                              AppRoutes.taskDetail(widget.workspaceId, task.id),
-                            )
-                            .toString(),
-                      ),
-                    );
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text(AppStrings.tasksDaSaoChepLienKet),
-                      ),
-                    );
-                  },
-                ),
-                IconButton(
-                  tooltip: AppStrings.commonClose,
-                  icon: const PlannerSvgIcon(PlannerAssets.iconX, size: 18),
-                  onPressed: _handleClose,
-                ),
-              ],
+    return CallbackShortcuts(
+      bindings: <ShortcutActivator, VoidCallback>{
+        const SingleActivator(LogicalKeyboardKey.keyS, control: true): () {
+          if (canEdit && _editingContent && !state.isSubmittingAction) {
+            _saveEdits(task, vm);
+          }
+        },
+        const SingleActivator(LogicalKeyboardKey.keyS, meta: true): () {
+          if (canEdit && _editingContent && !state.isSubmittingAction) {
+            _saveEdits(task, vm);
+          }
+        },
+      },
+      child: Material(
+        color: AppColors.surface,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 12, 12, 8),
+              child: Row(
+                children: [
+                  Expanded(child: Text(task.key, style: AppTypography.bodyS)),
+                  IconButton(
+                    tooltip: AppStrings.tasksChiaSeLinkTask,
+                    icon: const PlannerSvgIcon(
+                      PlannerAssets.iconLink2,
+                      size: 18,
+                    ),
+                    onPressed: () {
+                      Clipboard.setData(
+                        ClipboardData(
+                          text: Uri.base
+                              .resolve(
+                                AppRoutes.taskDetail(
+                                  widget.workspaceId,
+                                  task.id,
+                                ),
+                              )
+                              .toString(),
+                        ),
+                      );
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text(AppStrings.tasksDaSaoChepLienKet),
+                        ),
+                      );
+                    },
+                  ),
+                  IconButton(
+                    tooltip: AppStrings.commonClose,
+                    icon: const PlannerSvgIcon(PlannerAssets.iconX, size: 18),
+                    onPressed: _handleClose,
+                  ),
+                ],
+              ),
             ),
-          ),
-          Expanded(
-            child: LayoutBuilder(
-              builder: (context, box) {
-                final wide = box.maxWidth >= 780;
-                final sidebar = Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    WorkflowActions(
-                      task: task,
-                      owner:
-                          session?.ownsWorkspace(widget.workspaceId) ?? false,
-                      user: session?.id ?? '',
-                      vm: vm,
-                    ),
-                    if (task.currentUpdateId != null &&
-                        (task.status == TaskStatus.inReview ||
-                            task.status == TaskStatus.done)) ...[
-                      const SizedBox(height: 12),
-                      AppButton(
-                        label: task.status == TaskStatus.inReview
-                            ? AppStrings.tasksMoBanNopDeDuyet
-                            : AppStrings.tasksXemLaiBanDaNop,
-                        variant: AppButtonVariant.outline,
-                        onPressed: () => context.go(
-                          AppRoutes.submissionReview(
-                            widget.workspaceId,
-                            task.id,
-                            task.currentUpdateId!,
-                          ),
-                        ),
-                      ),
-                    ],
-                    const SizedBox(height: 16),
-                    _propertiesSidebar(
-                      task: task,
-                      members: membersById,
-                      canEdit: canEdit,
-                      vm: vm,
-                    ),
-                    const Divider(height: 28, color: AppColors.warmDivider),
-                    _buildProgressAndEvidence(
-                      task: task,
-                      workspace: workspace,
-                      membersById: membersById,
-                      canTrackOrSubmit: canTrack,
-                      progressValue: _draftProgress ?? task.progress,
-                      detailState: state,
-                      vm: vm,
-                    ),
-                  ],
-                );
-
-                if (wide) {
-                  return Row(
+            Expanded(
+              child: LayoutBuilder(
+                builder: (context, box) {
+                  final wide = box.maxWidth >= 780;
+                  final sidebar = Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Expanded(
-                        child: SingleChildScrollView(
-                          padding: const EdgeInsets.fromLTRB(32, 12, 28, 28),
-                          child: _buildLeftColumn(
-                            task: task,
-                            workspace: workspace,
-                            membersById: membersById,
-                            canEdit: canEdit,
-                            canTrackOrSubmit: canTrack,
-                            progressValue: _draftProgress ?? task.progress,
-                            detailState: state,
-                            vm: vm,
-                            showInlineProperties: false,
-                            showInlineProgress: false,
-                          ),
-                        ),
-                      ),
-                      Container(
-                        width: 340,
-                        decoration: BoxDecoration(
-                          color: AppColors.canvasWarm.withValues(alpha: 0.45),
-                          border: const Border(
-                            left: BorderSide(color: AppColors.warmBorder),
-                          ),
-                        ),
-                        child: SingleChildScrollView(
-                          padding: const EdgeInsets.all(20),
-                          child: sidebar,
-                        ),
-                      ),
-                    ],
-                  );
-                }
-
-                return SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      _buildLeftColumn(
-                        task: task,
-                        workspace: workspace,
-                        membersById: membersById,
-                        canEdit: canEdit,
-                        canTrackOrSubmit: canTrack,
-                        progressValue: _draftProgress ?? task.progress,
-                        detailState: state,
-                        vm: vm,
-                        showInlineProperties: true,
-                        showInlineProgress: true,
-                      ),
-                      const SizedBox(height: 20),
                       WorkflowActions(
                         task: task,
                         owner:
@@ -425,56 +349,162 @@ class _TaskDetailViewState extends ConsumerState<TaskDetailView> {
                           ),
                         ),
                       ],
+                      const SizedBox(height: 16),
+                      _propertiesSidebar(
+                        task: task,
+                        members: membersById,
+                        canEdit: canEdit,
+                        vm: vm,
+                      ),
+                      const Divider(height: 28, color: AppColors.warmDivider),
+                      _buildProgressAndEvidence(
+                        task: task,
+                        workspace: workspace,
+                        membersById: membersById,
+                        canTrackOrSubmit: canTrack,
+                        progressValue: _draftProgress ?? task.progress,
+                        detailState: state,
+                        vm: vm,
+                      ),
+                    ],
+                  );
+
+                  if (wide) {
+                    return Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(
+                          child: SingleChildScrollView(
+                            padding: const EdgeInsets.fromLTRB(32, 12, 28, 28),
+                            child: _buildLeftColumn(
+                              task: task,
+                              workspace: workspace,
+                              membersById: membersById,
+                              canEdit: canEdit,
+                              canTrackOrSubmit: canTrack,
+                              progressValue: _draftProgress ?? task.progress,
+                              detailState: state,
+                              vm: vm,
+                              showInlineProperties: false,
+                              showInlineProgress: false,
+                            ),
+                          ),
+                        ),
+                        Container(
+                          width: 340,
+                          decoration: BoxDecoration(
+                            color: AppColors.canvasWarm.withValues(alpha: 0.45),
+                            border: const Border(
+                              left: BorderSide(color: AppColors.warmBorder),
+                            ),
+                          ),
+                          child: SingleChildScrollView(
+                            padding: const EdgeInsets.all(20),
+                            child: sidebar,
+                          ),
+                        ),
+                      ],
+                    );
+                  }
+
+                  return SingleChildScrollView(
+                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _buildLeftColumn(
+                          task: task,
+                          workspace: workspace,
+                          membersById: membersById,
+                          canEdit: canEdit,
+                          canTrackOrSubmit: canTrack,
+                          progressValue: _draftProgress ?? task.progress,
+                          detailState: state,
+                          vm: vm,
+                          showInlineProperties: true,
+                          showInlineProgress: true,
+                        ),
+                        const SizedBox(height: 20),
+                        WorkflowActions(
+                          task: task,
+                          owner:
+                              session?.ownsWorkspace(widget.workspaceId) ??
+                              false,
+                          user: session?.id ?? '',
+                          vm: vm,
+                        ),
+                        if (task.currentUpdateId != null &&
+                            (task.status == TaskStatus.inReview ||
+                                task.status == TaskStatus.done)) ...[
+                          const SizedBox(height: 12),
+                          AppButton(
+                            label: task.status == TaskStatus.inReview
+                                ? AppStrings.tasksMoBanNopDeDuyet
+                                : AppStrings.tasksXemLaiBanDaNop,
+                            variant: AppButtonVariant.outline,
+                            onPressed: () => context.go(
+                              AppRoutes.submissionReview(
+                                widget.workspaceId,
+                                task.id,
+                                task.currentUpdateId!,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  );
+                },
+              ),
+            ),
+            if (canEdit || canTrack)
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 12,
+                ),
+                decoration: const BoxDecoration(
+                  color: AppColors.surface,
+                  border: Border(top: BorderSide(color: AppColors.warmBorder)),
+                ),
+                child: SafeArea(
+                  top: false,
+                  child: Wrap(
+                    alignment: WrapAlignment.end,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 10,
+                    runSpacing: 8,
+                    children: [
+                      if (canEdit && _editingContent && _hasUnsavedDraft)
+                        AppButton(
+                          label: AppStrings.commonCancel,
+                          variant: AppButtonVariant.outline,
+                          onPressed: state.isSubmittingAction
+                              ? null
+                              : () => setState(() {
+                                  _seedDraft(task, notifyEditor: true);
+                                }),
+                        ),
+                      if (canEdit && _editingContent)
+                        AppButton(
+                          label: AppStrings.commonSaveChanges,
+                          isLoading: state.isSubmittingAction,
+                          onPressed: () => _saveEdits(task, vm),
+                        ),
+                      if (canTrack)
+                        AppButton(
+                          label: AppStrings.tasksChuanBiNopReview,
+                          variant: canEdit && _editingContent
+                              ? AppButtonVariant.outline
+                              : AppButtonVariant.primary,
+                          onPressed: () => _submitReview(task, workspace, vm),
+                        ),
                     ],
                   ),
-                );
-              },
-            ),
-          ),
-          if (canEdit || canTrack)
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-              decoration: const BoxDecoration(
-                color: AppColors.surface,
-                border: Border(top: BorderSide(color: AppColors.warmBorder)),
-              ),
-              child: SafeArea(
-                top: false,
-                child: Wrap(
-                  alignment: WrapAlignment.end,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  spacing: 10,
-                  runSpacing: 8,
-                  children: [
-                    if (canEdit && _editingContent && _hasUnsavedDraft)
-                      AppButton(
-                        label: AppStrings.commonCancel,
-                        variant: AppButtonVariant.outline,
-                        onPressed: state.isSubmittingAction
-                            ? null
-                            : () => setState(() {
-                                _seedDraft(task, notifyEditor: true);
-                              }),
-                      ),
-                    if (canEdit && _editingContent)
-                      AppButton(
-                        label: AppStrings.commonSaveChanges,
-                        isLoading: state.isSubmittingAction,
-                        onPressed: () => _saveEdits(task, vm),
-                      ),
-                    if (canTrack)
-                      AppButton(
-                        label: AppStrings.tasksChuanBiNopReview,
-                        variant: canEdit && _editingContent
-                            ? AppButtonVariant.outline
-                            : AppButtonVariant.primary,
-                        onPressed: () => _submitReview(task, workspace, vm),
-                      ),
-                  ],
                 ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -1006,8 +1036,9 @@ class _TaskDetailViewState extends ConsumerState<TaskDetailView> {
               .task ??
           task;
       setState(() {
-        _seedDraft(latestTask, notifyEditor: true);
+        _seedDraft(latestTask, notifyEditor: false);
         _editingContent = latestTask.status.isEditableByPolicy;
+        _hasUnsavedDraft = false;
       });
     }
   }
@@ -1079,7 +1110,7 @@ class _TaskDetailViewState extends ConsumerState<TaskDetailView> {
             controller: _editorCtrl,
             flat: true,
             onChanged: () {
-              if (!_hasUnsavedDraft) {
+              if (!_isSeedingDraft && !_hasUnsavedDraft) {
                 setState(() => _hasUnsavedDraft = true);
               }
             },

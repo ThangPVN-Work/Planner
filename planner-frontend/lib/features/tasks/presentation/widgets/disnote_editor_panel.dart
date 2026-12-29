@@ -537,6 +537,7 @@ class DisNoteEditorController {
           (e) => Map<String, Object?>.from(e as Map),
         ),
       );
+      final existingPlainText = domainDoc.toPlainText(includeMentions: true);
       for (final m in mentions) {
         final already = content.any(
           (n) =>
@@ -544,7 +545,9 @@ class DisNoteEditorController {
               n['props'] is Map &&
               (n['props'] as Map)['entityId'] == m.userId,
         );
-        if (already) continue;
+        final alreadyInText =
+            m.label.isNotEmpty && existingPlainText.contains('@${m.label}');
+        if (already || alreadyInText) continue;
         if (content.isNotEmpty) {
           content.add(const <String, Object?>{'type': 'text', 'text': ' '});
         }
